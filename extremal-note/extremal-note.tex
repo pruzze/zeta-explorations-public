@@ -1,0 +1,677 @@
+% extremal-note.tex -- a note separate from latex/family-theorem.tex.
+% The extremal constant of the pair-correlation method at every support
+% in [1,2] in closed form, and a conditional consequence of the Farey
+% constant 16 pi^2/125 of Ye for the weights (1-q/Q)^2.
+% Compile: tectonic or pdflatex (ams*, geometry, booktabs, hyperref).
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.2in]{geometry}
+\usepackage{booktabs}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\dd}{\,\mathrm{d}}
+
+\title[The extremal constant at supports between $1$ and $2$]{A closed
+form for the extremal constant of the pair-correlation method at
+supports between $1$ and $2$}
+
+\author{Fredrik Pr\"uzelius}
+\thanks{Independent researcher, Sweden. ORCID:
+\texttt{0009-0006-9202-9610}. Email: \texttt{fredrik@pruzelius.se}.}
+\thanks{Produced with extensive AI assistance (Anthropic's Claude)
+under the author's direction; Section~\ref{sec:prov} states what was
+checked and how. Nothing in this note has been refereed.}
+
+\date{Working paper, 16 November 2026}
+
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\raggedbottom
+\emergencystretch=3em
+\begin{document}
+\begin{abstract}
+For $1\le\beta\le2$ let $p(\beta)$ be the extremal constant of the
+Montgomery--Taylor problem with form factor $\min(\alpha,1)$ on
+$0\le\alpha\le\beta$. We give $p(\beta)$ in closed form, with the
+minimiser. The end points are the Montgomery--Taylor constant
+$p(1)=0.6725\ldots$ and the constant $p(2)=0.9322\ldots$ of Sono, for
+which the formula reads $\frac43-\frac14\cot\frac12
++\frac{1}{12\sqrt3}\tan\frac{\sqrt3}{2}$; the intermediate values are
+the constants of a theorem of Johns on the zeros of a weighted family
+of Dirichlet $L$-functions at height $T\le Q^{\kappa}$,
+$\beta=(2+\kappa)/(1+\kappa)$. Secondly, by a theorem of Ye the
+constant of Johns's weighted large sieve over Farey fractions is
+$16\pi^2/125$ for the weight $(1-q/Q)^2$. Conditionally on written
+proofs in Johns's paper that are not formalised, this gives weighted
+proportions of simple zeros on the critical line of at least $0.8412$
+for the weights $(1-q/Q)^2q/\varphi(q)$ and at least $0.7942$ for the
+weights $(1-q/Q)^2$.
+\end{abstract}
+\maketitle
+
+\section{Results}\label{sec:results}
+
+\subsection{The extremal constant}
+Let $k(u)=(1-|u|)_+$. For real $h\in L^2(\mathbb R)$ with compact
+support put
+\begin{equation}\label{eq:Q}
+Q(h):=\int h^2+\iint h(x)h(y)\min(|x-y|,1)\dd x\dd y ,
+\end{equation}
+and for $1\le\beta\le2$
+\begin{equation}\label{eq:M}
+M(\beta):=\inf\Big\{Q(f):\ f\in L^2(\mathbb R),\ f\ge0,\
+\operatorname{supp}f\subset[0,\beta],\ \int f=1\Big\},\qquad
+p(\beta):=2-M(\beta).
+\end{equation}
+This is $p(\beta;F_1)$ of \cite[(1.5)]{Johns26}, where $f$ is in
+addition required to be even about the midpoint of its support; the
+minimiser found below is symmetric about $\beta/2$, so the two infima
+agree.
+
+Fix $\beta\in[1,2]$ and put
+\begin{equation}\label{eq:angles}
+\alpha:=\frac{\beta-1}{2},\qquad\gamma:=\frac{\sqrt3\,(\beta-1)}{2},
+\qquad\mu:=\frac{2-\beta}{\sqrt2},
+\end{equation}
+\begin{equation}\label{eq:ab}
+a:=\frac{\sqrt3\cos\mu\cos\gamma-\sqrt2\sin\mu\sin\gamma}
+{\sqrt3\cos\alpha\cos\gamma+\sin\alpha\sin\gamma},\qquad
+b:=\frac{\cos\mu\sin\alpha+\sqrt2\sin\mu\cos\alpha}
+{\sqrt3\cos\alpha\cos\gamma+\sin\alpha\sin\gamma}.
+\end{equation}
+Define $f_\beta$ on $[0,\beta]$ by
+\begin{equation}\label{eq:f}
+f_\beta(x):=\begin{cases}
+a\cos(x-\alpha)+b\sin\big(\sqrt3\,(x-\alpha)\big),&0\le x\le\beta-1,\\[2pt]
+\cos\big(\sqrt2\,(x-\beta/2)\big),&\beta-1\le x\le1,\\[2pt]
+f_\beta(\beta-x),&1\le x\le\beta,
+\end{cases}
+\end{equation}
+and $f_\beta:=0$ outside $[0,\beta]$. The three definitions agree at
+$x=\beta-1$ and $x=1$ by \eqref{eq:match} below.
+
+\begin{theorem}\label{thm:closed}
+Let $1\le\beta\le2$. Then $f_\beta>0$ on $[0,\beta]$, the function
+$f_\beta/\int f_\beta$ is the unique minimiser of $Q$ over all real
+$g\in L^2(\mathbb R)$ with $\operatorname{supp}g\subset[0,\beta]$ and
+$\int g=1$, and
+\begin{equation}\label{eq:p}
+p(\beta)=\frac{10-\beta}{6}
+-\frac{4a\cos\alpha-\cos\mu}{3\,\big(4a\sin\alpha+\sqrt2\sin\mu\big)} .
+\end{equation}
+In particular
+\begin{equation}\label{eq:ends}
+\begin{aligned}
+p(1)&=\frac32-\frac{1}{\sqrt2}\cot\frac{1}{\sqrt2}=0.6725007036\ldots,\\
+p(2)&=\frac43-\frac14\cot\frac12+\frac{1}{12\sqrt3}\tan\frac{\sqrt3}{2}
+=0.9322826239\ldots .
+\end{aligned}
+\end{equation}
+\end{theorem}
+
+\begin{remark}\label{rem:prior}
+(i) The value $p(1)$ is the Montgomery--Taylor constant \cite{Mon75};
+see \cite{CCLM17} for the reproducing-kernel treatment of that case.
+
+(ii) The case $\beta=2$ is due to Sono \cite[Theorem~1.1 and
+Remark~1.2(2)]{Sono16}. He minimises
+$\int g(x)\big(1-(\sin\pi x/\pi x)^2\big)\dd x$ over $g\ge0$ with
+$g(0)=1$ whose Fourier transform is supported in $[-2,2]$, writes
+$g=|S|^2$ with $S$ of exponential type $2\pi$, and obtains the minimum
+as $K(0,0)^{-1}$ for the reproducing kernel of the corresponding
+Hilbert space, in closed form in $\cos1$, $\sin1$, $\cos\sqrt3$,
+$\sin\sqrt3$. Let $h$ be the Fourier transform of $S$, supported in
+an interval of length $2$; after multiplication of $S$ by a unimodular
+constant, $\int h=1$. The integral is
+$P(h):=\int|h|^2-\iint h(x)\overline{h(y)}\,k(x-y)\dd x\dd y$, and
+since $k$ is real and even, $P(h)=P(\Re h)+P(\Im h)\ge P(\Re h)
+=Q(\Re h)-1$ by Lemma~\ref{lem:pos}, with $\int\Re h=1$; conversely
+every real $h\in L^2$ supported in an interval of length $2$ with
+$\int h=1$ arises from an admissible $g=|S|^2$. So Sono's
+minimum is the infimum of $Q(h)-1$ over real $h$ with $\int h=1$ and
+no sign condition, which by Theorem~\ref{thm:closed} is $M(2)-1$, and
+his constant is $p(2)$. The second formula in \eqref{eq:ends} is his
+$1-\sin1/(4c_1(1-\cos1))$: with $u=\frac{\sqrt3}{2}$, his expression
+for $c_1$ gives
+\[
+1-\frac{\cot\frac12}{4c_1}=\frac43-\frac{\sin1+\cot\frac12\cos1}{4}
++\frac{(2+\cos2u)\tan u-\sin2u}{12\sqrt3},
+\]
+and $\sin1+\cot\frac12\cos1=\cot\frac12$,
+$(2+\cos2u)\tan u-\sin2u=\tan u$. His equation (3.7) is the
+fourth-order form of the system \eqref{eq:ode} below for $\beta=2$.
+
+(iii) For $1<\beta<2$ we have not found the value in the literature
+(Section~\ref{sec:prov} lists what was searched). The nearest
+statement we know is \cite[\S7]{Ye26}: at support $\frac32$, for the
+majorant $|\alpha|$ on $[0,1]$ and $C|\alpha|$ on $(1,\frac32]$
+(without the plateau of $\min(\alpha,1)$), exact solutions of the
+Euler--Lagrange equation of the same piecewise trigonometric kind.
+
+(iv) Johns \cite[Theorem~1.4(a)]{Johns26} proves, for the primitive
+characters of conductor $q\in[\eta Q,Q]$ with either of his two
+log-wide weights, $\eta\le\eta_0(\varepsilon)$, and for
+$(\log Q)^{a_0}\le T\le Q^{\kappa_1}$, that the weighted proportion of
+zeros in $(T,2T]$ that are simple and on the critical line is at
+least $p(\beta_T)-\varepsilon-o(1)$ as $Q\to\infty$,
+$\beta_T=\log(Q^2T)/\log(QT)$ (his
+$\bar\lambda_T$); for $T=Q^\kappa$ this is
+$\beta=(2+\kappa)/(1+\kappa)$. He bounds
+$p(\beta)$ from below by exact rational evaluation at step functions
+\cite[Propositions~7.3 and~9.24]{Johns26}, proves strict convexity of
+$Q$ \cite[Remark~7.4]{Johns26}, and identifies $p(2)$ with Sono's
+constant. Table~\ref{tab:values} gives the exact values next to his
+bounds.
+\end{remark}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}cclcc@{}}
+\toprule
+$\kappa$ & $\beta$ & $p(\beta)$ by \eqref{eq:p} & two-sided rational
+enclosure (\S\ref{ssec:check}) & \cite{Johns26}\\
+\midrule
+$0$ & $2$ & $0.9322826239\ldots$ & $[0.9322826239,\ 0.9322827087]$ & $0.932282$\\
+$1/4$ & $9/5$ & $0.9125749972\ldots$ & $[0.9125749972,\ 0.9125751271]$ & $0.912574$\\
+$1/2$ & $5/3$ & $0.8949856997\ldots$ & $[0.8949856997,\ 0.8949858311]$ & $0.894985$\\
+$1$ & $3/2$ & $0.8656742546\ldots$ & $[0.8656742546,\ 0.8656743866]$ & $0.865673$\\
+$2$ & $4/3$ & $0.8243560955\ldots$ & $[0.8243560955,\ 0.8243562263]$ & $0.824355$\\
+$3$ & $5/4$ & $0.7972141529\ldots$ & $[0.7972141529,\ 0.7972142823]$ & $0.797213$\\
+$5$ & $7/6$ & $0.7641500885\ldots$ & $[0.7641500885,\ 0.7641502158]$ & $0.764149$\\
+$10$ & $12/11$ & $0.7274851286\ldots$ & $[0.7274851286,\ 0.7274852531]$ & $0.727484$\\
+$\infty$ & $1$ & $0.6725007036\ldots$ & $[0.6725007036,\ 0.6725008236]$ & $0.6725$\\
+\bottomrule
+\end{tabular}
+\caption{The constants $p(\beta)$ at the supports
+$\beta=(2+\kappa)/(1+\kappa)$ of \cite[Theorem~1.4]{Johns26}. The last
+column is the lower bound printed there for $\kappa\le10$; the row
+$\kappa=\infty$ is not in that table, and $0.6725\ldots$ is the value
+of $p(1;F_1)$ quoted in its text.}\label{tab:values}
+\end{table}
+
+\subsection{The Farey constant}
+Let $\varphi$ be Euler's function and
+\begin{equation}\label{eq:G}
+G(t):=t^2\sum_{k<1/t}\varphi(k)\,(1-kt)^2\qquad(t>0).
+\end{equation}
+
+\begin{theorem}[Ye {\cite[Theorem~3.1]{Ye26}}]\label{thm:farey}
+$\sup_{t>0}G(t)=8/125$, and the supremum is attained at $t=2/5$.
+\end{theorem}
+
+Ye proves more: the same bound for the weighted number of Farey
+fractions in every interval of length $h/Q^2$, with an error term.
+Section~\ref{sec:proof2} contains a proof of
+Theorem~\ref{thm:farey} that was found without knowledge of
+\cite{Ye26} and serves here as an independent check of that
+unrefereed source; it shows in addition that $G(t)<8/125$ for
+$t\ne2/5$.
+
+For a weight $w$ on $(0,1]$, Johns \cite[(6.1), (6.2)]{Johns26} puts
+$P_w(t)=(t^2/c_w)\sum_{k\ge1}\varphi(k)w(kt)$ with
+$c_w=(6/\pi^2)\int_0^1uw(u)\dd u$, and
+$R_w=\operatorname{ess\,sup}_{t>0}P_w(t)$; his Lemma~6.5 is a large
+sieve inequality for the points $b/q$, $(b,q)=1$, with weights
+$w(q/Q)$, on intervals of length at most $Q^{2-\varepsilon}$, with
+constant $(R_w+o(1))\sum_qw(q/Q)\varphi(q)$. For $w_0(u)=(1-u)^2$ one
+has $c_{w_0}=1/(2\pi^2)$ and $P_{w_0}=2\pi^2G$, a continuous function,
+so Theorem~\ref{thm:farey} gives
+\begin{equation}\label{eq:Rw}
+R_{w_0}=\frac{16\pi^2}{125}=1.2633093633\ldots .
+\end{equation}
+This is \cite[(6.2)]{Ye26}; the value $1.2633$ is tabulated in
+\cite[Table~5]{Johns26} as computed in floating point. Alp\"oge and
+Furman \cite[Remark~7.2]{AF26} announce, without proof, a weighted
+large sieve inequality for the modulus weights $(1-q/Q)^2$ with a
+constant ``$1.263\ldots$'', which \cite{Ye26} identifies with
+\eqref{eq:Rw}.
+
+\subsection{A conditional consequence}
+Let $\mathcal E:=\prod_p(1-p^{-2}-p^{-3})=0.4791453444\ldots$ and
+$C_0:=96/(125\,\mathcal E)=1.6028539\ldots$. For $C\ge1$ let
+$F_C(\alpha)=\alpha$ on $[0,1]$ and $F_C(\alpha)=C$ on $(1,2]$, and
+let $p(2;F_C)$ be defined as in \eqref{eq:M} with $\beta=2$ and
+$F_C(|x-y|)$ in place of $\min(|x-y|,1)$, for $f$ even about $1$
+\cite[(1.3)]{Johns26}. Fix $0<a_0<A_0$. For primitive $\chi$ modulo
+$q$, $1\le q<Q$, let $N_\chi$, $N^s_{0,\chi}$, $N_{d,\chi}$ be the
+numbers of zeros $\rho=\sigma+i\gamma$ of $L(s,\chi)$ with
+$T<\gamma\le2T$, respectively all zeros with multiplicity, the simple
+zeros with $\sigma=\frac12$, and the distinct zeros.
+
+\begin{proposition}\label{prop:cond}
+Assume the results of \cite[Sections~4--7]{Johns26} in the form
+stated there. Then, with
+$\liminf$ as $Q\to\infty$ and $\inf$ over
+$(\log Q)^{a_0}\le T\le(\log Q)^{A_0}$:
+\begin{enumerate}
+\item[(a)] for the weights $\omega_\chi=(1-q/Q)^2q/\varphi(q)$,
+\[
+\liminf\,\inf_T\frac{\sum_\chi\omega_\chi N^s_{0,\chi}}
+{\sum_\chi\omega_\chi N_\chi}\ \ge\ p(2;F_{C_0})\ \ge\ 0.841264,
+\qquad
+\liminf\,\inf_T\frac{\sum_\chi\omega_\chi N_{d,\chi}}
+{\sum_\chi\omega_\chi N_\chi}\ \ge\ 0.920632 ;
+\]
+\item[(b)] for the weights $\omega'_\chi=(1-q/Q)^2$, the same holds
+with $0.794203$ and $0.897101$ in place of $0.841264$ and $0.920632$.
+\end{enumerate}
+\end{proposition}
+
+Of the assumed statements, \cite[Lemma~6.5, Corollary~6.8 and
+Theorem~5.16]{Johns26} have written proofs and are not among the
+results formalised there; the others used in
+Section~\ref{sec:proof3} are his Lemmas~4.1, 6.1, 6.7 and~7.1. For a
+truncated weight $w=(1-u)^2\mathbf 1_{[\eta,1]}$ the analogue of the
+first inequality of (a) for the conductors in $[\eta Q,Q)$, with
+$p(2;F_{C_GR_w})$, is the last assertion of
+\cite[Theorem~1.2]{Johns26}; what is added here is the value of $R_w$
+(\eqref{eq:Rw} and Lemma~\ref{lem:Rweta}), the limit $\eta\to0$, and
+(b). The
+number $0.8412$ is in
+\cite[Table~5]{Johns26} (the row $(1-u)^2$: $R_w=1.2633$ computed,
+$C_w=1.603$, $p\ge0.841248$), for a weight that is not admissible in
+the sense of \cite[Definition~2.1]{Johns26} and without a statement;
+\cite[\S8.6]{Johns26} reports about $0.805$ for the weights of (b), in
+floating point. The proportions announced in \cite[Remark~7.2]{AF26}
+are $0.811$ and $0.905$, at bandwidth $\frac32$, whereas
+Proposition~\ref{prop:cond} is at bandwidth $2$; the remark does not
+say whether the factor
+$q/\varphi(q)$ is present or how the average is normalised, and
+Proposition~\ref{prop:cond} neither confirms nor refutes them. Ye
+\cite[\S7]{Ye26} computes $0.7867$, $0.7889$ and $0.8091$ in a model
+at support $\frac32$ with the majorant of
+Remark~\ref{rem:prior}(iii), which is not the functional of
+\cite{Johns26}, and likewise does not reproduce the announced pair.
+
+\section{Proof of Theorem~\ref{thm:closed}}\label{sec:proof1}
+
+For real $h\in L^2(\mathbb R)$ with compact support put
+$(\cA h)(x):=h(x)+\int h-(k*h)(x)$, and for two such functions
+$B(g,h):=\int g\,\cA h$. Since $\min(|u|,1)=1-k(u)$ for all real $u$,
+\begin{equation}\label{eq:Qk}
+Q(h)=\int h^2-\int h\,(k*h)+\Big(\int h\Big)^2=B(h,h),
+\end{equation}
+and $B$ is symmetric because $k$ is even.
+
+\begin{lemma}\label{lem:pos}
+$Q(h)\ge\big(\int h\big)^2$, and $Q(h)>0$ unless $h=0$.
+\end{lemma}
+\begin{proof}
+With $\widehat h(\xi)=\int h(x)e^{-i\xi x}\dd x$ one has
+$\widehat k(\xi)=\big(\sin(\xi/2)/(\xi/2)\big)^2\in[0,1]$, with
+$\widehat k(\xi)<1$ for $\xi\ne0$, and by Plancherel
+$\int h^2-\int h\,(k*h)=\frac{1}{2\pi}\int|\widehat h(\xi)|^2
+\big(1-\widehat k(\xi)\big)\dd\xi$. This is the computation of
+\cite[Remark~7.4]{Johns26}, without the restriction $\int h=0$ made
+there.
+\end{proof}
+
+\begin{lemma}\label{lem:dual}
+Let $I=[0,\beta]$ and let $f\in L^2(\mathbb R)$ be real with
+$\operatorname{supp}f\subset I$.
+\begin{enumerate}
+\item[(i)] If $\cA f\ge m>0$ almost everywhere on $I$, then
+$Q(g)\ge m^2/Q(f)$ for every $g\in L^2(\mathbb R)$ with $g\ge0$,
+$\operatorname{supp}g\subset I$ and $\int g=1$.
+\item[(ii)] If $\cA f=m$ almost everywhere on $I$ with a constant
+$m>0$, then $\int f=Q(f)/m>0$, and for every real
+$g\in L^2(\mathbb R)$ with $\operatorname{supp}g\subset I$ and
+$\int g=1$,
+\[
+Q(g)=Q\Big(g-\frac{f}{\int f}\Big)+\frac{m}{\int f}.
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In both cases $f\ne0$, so $Q(f)>0$ by Lemma~\ref{lem:pos}. For
+$c\ge0$, Lemma~\ref{lem:pos} gives
+$0\le Q(g-cf)=Q(g)-2cB(g,f)+c^2Q(f)$. In (i),
+$B(g,f)=\int g\,\cA f\ge m$, and $c=m/Q(f)$ gives the claim. In (ii),
+$B(g,f)=m\int g=m$ and $Q(f)=B(f,f)=m\int f$; take $c=1/\int f$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:closed}]
+Write $f=f_\beta$ and $\theta=\beta-1$, so that $\alpha=\theta/2$,
+$\gamma=\sqrt3\,\alpha$ and $\mu=(1-\theta)/\sqrt2$. All three angles
+lie in $[0,\sqrt3/2]\subset[0,\pi/2)$, and by Cramer's rule
+\eqref{eq:ab} is the solution of
+\begin{equation}\label{eq:match}
+a\cos\alpha+b\sin\gamma=\cos\mu,\qquad
+-a\sin\alpha+\sqrt3\,b\cos\gamma=\sqrt2\sin\mu .
+\end{equation}
+The left-hand sides are the value and the derivative at $x=\theta$ of
+the first line of \eqref{eq:f}, the right-hand sides those of the
+second line. Hence $f$ is well defined and continuously differentiable
+on $[0,\beta]$: at $x=\theta$ by \eqref{eq:match}, at $x=1$ by the
+symmetry $f(\beta-x)=f(x)$. (For $\beta=2$ the middle interval is the
+point $x=1$, and \eqref{eq:match} reads $f(1)=1$, $f'(1)=0$; for
+$\beta=1$ only the middle interval is present.)
+
+\emph{Positivity.} We use $\tan\frac12<0.547$,
+$\tan\frac1{\sqrt2}<0.855$, $\tan\frac{\sqrt3}{2}<1.176$. The
+denominator in \eqref{eq:ab} is positive, and $b>0$: the two terms of
+its numerator are nonnegative and vanish only at $\beta=1$ and at
+$\beta=2$ respectively. Since
+$\tan\mu\tan\gamma\le0.855\cdot1.176<\sqrt{3/2}$, also $a>0$. On
+$[0,\theta]$ one has $|x-\alpha|\le\alpha$, so
+$\cos(x-\alpha)\ge\cos\alpha$ and
+$\sin(\sqrt3(x-\alpha))\ge-\sin\gamma$, whence
+$f(x)\ge a\cos\alpha-b\sin\gamma=f(0)$. By \eqref{eq:ab}, $f(0)$ is a
+positive multiple of
+\[
+\sqrt3-\tan\alpha\tan\gamma-2\sqrt2\,\tan\mu\tan\gamma .
+\]
+Since $\tan$ is convex on $[0,\pi/2)$ and vanishes at $0$,
+$\tan\mu\le(1-\theta)\tan\frac1{\sqrt2}$ and
+$\tan\gamma\le\theta\tan\frac{\sqrt3}2$, so
+$\tan\mu\tan\gamma\le\frac14\cdot0.855\cdot1.176<0.2514$; and
+$\tan\alpha\tan\gamma\le0.547\cdot1.176<0.6433$. The displayed
+quantity is therefore at least $\sqrt3-0.6433-0.7111>0$. On
+$[\theta,1]$, $f\ge\cos\mu>0$. Hence $f>0$ on $[0,\beta]$.
+
+\emph{The equation.} Extend $f$ by zero. Then $k*f\in C^1(\mathbb R)$
+with $(k*f)'(x)=\int_x^{x+1}f-\int_{x-1}^xf$, and at every $x$ such
+that $f$ is continuous at $x-1$, $x$ and $x+1$,
+$(k*f)''(x)=f(x+1)-2f(x)+f(x-1)$. On each of the open intervals
+$(0,\theta)$, $(\theta,1)$, $(1,\beta)$ this applies, and
+\begin{equation}\label{eq:ode}
+f''(x)=f(x+1)-2f(x)+f(x-1) .
+\end{equation}
+Indeed, for $0<x<\theta$ one has $f(x-1)=0$ and
+$f(x+1)=f(\theta-x)=a\cos(x-\alpha)-b\sin(\sqrt3(x-\alpha))$, while
+$f''(x)=-a\cos(x-\alpha)-3b\sin(\sqrt3(x-\alpha))$; for $\theta<x<1$
+one has $f(x\pm1)=0$ and $f''=-2f$; and \eqref{eq:ode} is invariant
+under $x\mapsto\beta-x$. Therefore $(\cA f)''=0$ on the three open
+intervals. Since $f\in C^1[0,\beta]$ and $k*f\in C^1(\mathbb R)$, the
+function $\cA f$ is continuously differentiable on $(0,\beta)$, hence
+affine there; it is symmetric about $\beta/2$, as $f$ is and $k$ is
+even, hence constant, and by
+continuity $\cA f=m$ on $[0,\beta]$ with $m:=(\cA f)(0)$. By
+Lemma~\ref{lem:pos}, $m\int f=Q(f)\ge(\int f)^2$, so $m>0$.
+
+\emph{Conclusion.} By Lemma~\ref{lem:dual}(ii) and
+Lemma~\ref{lem:pos}, $Q(g)\ge m/\int f$ for every real $g\in L^2$
+supported in $[0,\beta]$ with $\int g=1$, with equality only for
+$g=f/\int f$. This function is nonnegative, so $M(\beta)=m/\int f$.
+
+\emph{The value.} With $s=x-\alpha$ on $[0,\theta]$ and
+$s=x-\beta/2$ on $[\theta,1]$,
+\begin{align*}
+\int f&=4a\sin\alpha+\sqrt2\sin\mu,\\
+\int_0^1(1-y)f(y)\dd y&=2a(1-\alpha)\sin\alpha
+-2b\Big(\frac{\sin\gamma}{3}-\frac{\alpha\cos\gamma}{\sqrt3}\Big)
++\frac{2-\beta}{\sqrt2}\sin\mu .
+\end{align*}
+Since $(k*f)(0)=\int_0^1(1-y)f(y)\dd y$ and
+$f(0)=a\cos\alpha-b\sin\gamma$,
+\[
+m=a\cos\alpha+(\beta+1)\,a\sin\alpha-\frac b3\sin\gamma
+-\frac{\beta-1}{\sqrt3}\,b\cos\gamma+\frac{\beta}{\sqrt2}\sin\mu .
+\]
+Eliminating $b\sin\gamma$ and $b\cos\gamma$ by \eqref{eq:match},
+\[
+m=\frac13\big(4a\cos\alpha-\cos\mu\big)
++\frac{\beta+2}{6}\big(4a\sin\alpha+\sqrt2\sin\mu\big),
+\]
+and $p(\beta)=2-m/\int f$ is \eqref{eq:p}. For $\beta=1$ one has
+$\alpha=0$, $a=\cos\mu$, $\mu=1/\sqrt2$; for $\beta=2$ one has
+$\mu=0$ and
+$1/a=\cos\alpha+\frac{1}{\sqrt3}\sin\alpha\tan\gamma$ with
+$\alpha=\frac12$, $\gamma=\frac{\sqrt3}{2}$. This gives
+\eqref{eq:ends}.
+\end{proof}
+
+\subsection{A check by exact arithmetic}\label{ssec:check}
+Lemma~\ref{lem:dual}(i) gives two-sided bounds from any $f\ge0$ with
+$m:=\operatorname{ess\,inf}_I\cA f>0$:
+\begin{equation}\label{eq:encl}
+2-\frac{Q(f)}{(\int f)^2}\ \le\ p(\beta)\ \le\ 2-\frac{m^2}{Q(f)} .
+\end{equation}
+For $f$ continuous and piecewise linear on a grid of mesh $1/N$ with
+$\beta N\in\mathbb Z$ and integer node values, $k*f$ is a cubic and
+$f\cdot\cA f$ a quartic polynomial on each cell, so $Q(f)$ is given
+exactly by Boole's rule; and $(\cA f)''=2f-f(\cdot+1)-f(\cdot-1)$ is
+linear on each cell, so that on a cell of length $\delta$ with
+$|(\cA f)''|\le B$ at its two ends, $\cA f$ is at least its smaller
+end value minus $B\delta^2/8$. With $N=1320$ and node values proposed
+by a floating-point solution of the collocation equations, this gives
+the enclosures of Table~\ref{tab:values} in exact rational arithmetic,
+with decimals rounded outwards. They were computed before
+\eqref{eq:p} was found and do not use it; each contains the value
+\eqref{eq:p}.
+
+\section{A proof of Theorem~\ref{thm:farey}}\label{sec:proof2}
+
+$G(t)=0$ for $t\ge1$. For an integer $n\ge1$ and
+$1/(n+1)\le t\le1/n$,
+\begin{gather*}
+G(t)=g_n(t):=t^2\big(A_n-2B_nt+C_nt^2\big),\\
+A_n=\sum_{k\le n}\varphi(k),\quad B_n=\sum_{k\le n}k\varphi(k),\quad
+C_n=\sum_{k\le n}k^2\varphi(k).
+\end{gather*}
+
+\emph{The interval $n=1$.} $g_1(t)=t^2(1-t)^2\le1/16<8/125$.
+
+\emph{The interval $n=2$.} $g_2(t)=t^2(2-6t+5t^2)$ and
+\[
+g_2(t)-\frac{8}{125}=\Big(t-\frac25\Big)^2\Big(5t^2-2t-\frac25\Big),
+\]
+where the second factor is negative on $[\frac13,\frac12]$.
+
+\emph{The intervals $3\le n\le199$.} The maximum of $g_n$ on
+$[1/(n+1),1/n]$ is attained at an end point or at a root $t_*$ of
+$2C_nt^2-3B_nt+A_n$, where $g_n(t_*)=t_*^2(A_n-B_nt_*)/2$. With
+rational $t^-\le t_*\le t^+$ from a rational enclosure of the square
+root, $g_n(t_*)\le(t^+)^2(A_n-B_nt^-)/2$. Evaluated in exact rational
+arithmetic, these bounds are below $1/16$ for every $3\le n\le2000$
+(Section~\ref{sec:prov}).
+
+\emph{The range $t\le1/200$.} Let $x=1/t\ge200$ and
+$\Phi(y)=\sum_{k\le y}\varphi(k)$. By partial summation,
+\[
+\sum_{k\le x}\varphi(k)\Big(1-\frac kx\Big)^2
+=\frac2x\int_0^x\Phi(y)\Big(1-\frac yx\Big)\dd y .
+\]
+Write $\Phi(y)=3y^2/\pi^2+r(y)$. For $y<1$, $|r(y)|=3y^2/\pi^2$. For
+$y\ge1$, $\Phi(y)=\sum_{d\le y}\mu(d)\,T(\lfloor y/d\rfloor)$ with
+$T(m)=m(m+1)/2$; since $|T(\lfloor z\rfloor)-z^2/2|\le z/2+1/8$ for
+$z\ge1$ and $\sum_{d>y}d^{-2}\le2/y$,
+\[
+|r(y)|\le\frac{y^2}{2}\cdot\frac2y+\sum_{d\le y}\Big(\frac{y}{2d}
++\frac18\Big)\le y\Big(\frac{13}{8}+\frac{\log y}{2}\Big).
+\]
+The main term contributes $x^2/(2\pi^2)$, so that
+\[
+\big|2\pi^2G(1/x)-1\big|\le\frac{4\pi^2}{x^3}\Big(\int_0^1
+\frac{3y^2}{\pi^2}\dd y+\Big(\frac{13}{8}+\frac{\log x}{2}\Big)
+\int_0^xy\Big(1-\frac yx\Big)\dd y\Big)
+=\frac{4}{x^3}+\frac{2\pi^2}{3x}\Big(\frac{13}{8}+\frac{\log x}{2}
+\Big).
+\]
+The right-hand side is decreasing for $x\ge e$ and is less than
+$0.1407$ at $x=200$, whereas $2\pi^2\cdot\frac{8}{125}-1>0.2633$.
+\qed
+
+\section{Proof of Proposition~\ref{prop:cond}}\label{sec:proof3}
+
+Notation of \cite{Johns26}: for an admissible weight $w$
+\cite[Definition~2.1]{Johns26} (bounded variation,
+$\operatorname{supp}w\subset[\eta,1]$ for some $\eta\in(0,\frac12)$,
+$\int_0^1uw>0$) the family consists of the primitive $\chi$ modulo
+$q$ with $w(q/Q)>0$, with weights $w(q/Q)\,q/\varphi(q)$, and
+$N$, $N^s_0$, $N_d$ are the weighted sums of $N_\chi$,
+$N^s_{0,\chi}$, $N_{d,\chi}$. Let $\varphi^*(q)$ be the number of
+primitive characters modulo $q$, $C_G:=6/(\pi^2\mathcal E)$, and for
+$0<\eta\le\frac1{10}$
+\[
+w_\eta:=w_0\,\mathbf 1_{[\eta,1]},\qquad
+J(\eta):=\int_0^\eta u(1-u)^2\dd u
+=\frac{\eta^2}{2}-\frac{2\eta^3}{3}+\frac{\eta^4}{4}.
+\]
+
+\begin{lemma}\label{lem:Rweta}
+$w_\eta$ is admissible and
+$R_{w_\eta}=\dfrac{16\pi^2}{125\,(1-12J(\eta))}$.
+\end{lemma}
+\begin{proof}
+$c_{w_\eta}=c_{w_0}(1-12J(\eta))$ and $w_\eta\le w_0$, so
+$P_{w_\eta}\le P_{w_0}/(1-12J(\eta))$ pointwise, and
+Theorem~\ref{thm:farey} gives the upper bound. For $t$ near $2/5$
+only $k=1,2$ contribute to both sums and $kt\ge\eta$, so
+$P_{w_\eta}=P_{w_0}/(1-12J(\eta))$ there, a continuous function with
+the value $16\pi^2/(125(1-12J(\eta)))$ at $t=2/5$.
+\end{proof}
+
+\begin{lemma}\label{lem:trunc}
+Let $(\omega_\chi)$ be either family of weights of
+Proposition~\ref{prop:cond}, let $N$, $N^s_0$, $N_d$ be the weighted
+sums over $q<Q$ and $N(\eta)$, $N^s_0(\eta)$, $N_d(\eta)$ those over
+$\eta Q\le q<Q$, and let $H$, $H_\eta$ be the corresponding sums of
+$\omega_\chi$. Uniformly for
+$(\log Q)^{a_0}\le T\le(\log Q)^{A_0}$ and $0<\eta\le\frac1{10}$,
+\[
+N^s_0\ge N^s_0(\eta),\qquad N_d\ge N_d(\eta),\qquad
+N(\eta)\le N\le\big(1+c\,\eta^2+o_\eta(1)\big)\,N(\eta),
+\]
+with an absolute constant $c$, and
+$N=(1+o(1))\,H\,T\log Q/(2\pi)$.
+\end{lemma}
+\begin{proof}
+The first three inequalities hold because the omitted terms are
+nonnegative. For primitive $\chi$ modulo $q\le Q$,
+$N_\chi\ll T\log(QT)\ll T\log Q$ \cite[Ch.~15, 16]{Dav}, and
+$\omega_\chi\le q/\varphi(q)$, $\varphi^*(q)\le\varphi(q)$, so the
+moduli $q<\eta Q$ contribute at most
+$\ll T\log Q\sum_{q<\eta Q}q\le\eta^2Q^2\,T\log Q$ to $N$ and at most
+$\eta^2Q^2$ to $H$. By the Riemann--von Mangoldt formula
+\cite[Ch.~16]{Dav}, as in the proof of \cite[Lemma~4.1]{Johns26}
+(which uses only $\omega_{\overline\chi}=\omega_\chi$ and
+$\log q=\log Q+O(\log(1/\eta))$ on the family),
+$N(\eta)=(1+o_\eta(1))\,H_\eta\,T\log Q/(2\pi)$; and
+$H_\eta\ge H_{1/10}\gg Q^2$. The last two claims follow, the
+asymptotic for $N$ by letting $\eta\to0$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:cond}]
+(a) By \cite[Lemma~6.7]{Johns26} (Gauss transfer),
+\cite[Lemma~6.5]{Johns26} and \cite[Lemma~6.1]{Johns26}, the
+hypothesis $\mathrm{LS}(C_GR_w)$ of \cite[Theorem~5.16]{Johns26} holds
+for every admissible $w$; this is \cite[Corollary~6.8]{Johns26}. By
+Lemma~\ref{lem:Rweta}, $C_GR_{w_\eta}=C_0/(1-12J(\eta))$, so
+\cite[Theorem~5.16]{Johns26} gives
+$\liminf\inf_TN^s_0(\eta)/N(\eta)\ge p(2;F_{C_0/(1-12J(\eta))})$, and
+the same with $(1+p)/2$ for $N_d(\eta)$. By Lemma~\ref{lem:trunc},
+\[
+\liminf\,\inf_T\frac{N^s_0}{N}\ \ge\
+\frac{p\big(2;F_{C_0/(1-12J(\eta))}\big)}{1+c\,\eta^2}
+\]
+for every $\eta\in(0,\frac1{10}]$. Let $\eta\to0$; $C\mapsto p(2;F_C)$
+is nonincreasing and Lipschitz \cite[Lemma~7.1]{Johns26}. Likewise for
+$N_d$. Finally $C_0\le1.60286$, and an explicit step function with
+$400$ cells gives $p(2;F_{1.60286})\ge0.84126449$ in exact rational
+arithmetic (Section~\ref{sec:prov}).
+
+(b) Let primes denote sums with the weights $\omega'_\chi$, and
+$\omega_\chi=\omega'_\chi\,q/\varphi(q)\ge\omega'_\chi$. Since
+$N_\chi-N^s_{0,\chi}\ge0$,
+\[
+N'-N'^s_0=\sum_\chi\omega'_\chi\big(N_\chi-N^s_{0,\chi}\big)\le
+N-N^s_0\le\big(1-p(2;F_{C_0})+o(1)\big)\,N
+\]
+by (a). By Lemma~\ref{lem:trunc}, $N/N'=(1+o(1))\,H/H'$. Here
+$H=\sum_{q<Q}(1-q/Q)^2\,q\varphi^*(q)/\varphi(q)
+\sim\frac{1}{12}\,\mathcal E\,Q^2$ by \cite[Lemma~6.1]{Johns26}
+(applied to $w_\eta$, with $\eta\to0$), and
+$H'=\sum_{q<Q}(1-q/Q)^2\varphi^*(q)\sim\frac{1}{12}\,\zeta(2)^{-2}Q^2$
+by partial summation from
+$\sum_{q\le x}\varphi^*(q)\sim x^2/(2\zeta(2)^2)$. Hence
+\[
+\liminf\,\inf_T\frac{N'^s_0}{N'}\ \ge\
+1-\mathcal E\,\zeta(2)^2\,\big(1-p(2;F_{C_0})\big),
+\]
+and $\mathcal E\,\zeta(2)^2\le1.296475347$. The same argument with
+$N_\chi-N_{d,\chi}\ge0$ gives the bound for distinct zeros.
+\end{proof}
+
+\section{Checks and provenance}\label{sec:prov}
+
+\emph{What was computed.} The script \texttt{closed\_form\_check.py}
+evaluates $\cA f_\beta$ by quadrature at $40$ digits for the nine
+supports of Table~\ref{tab:values}: its oscillation on $[0,\beta]$ is
+below $10^{-40}$, $2-m/\int f_\beta$ agrees with \eqref{eq:p}, the
+values lie in the enclosures of \S\ref{ssec:check}, and at $\beta=2$
+the value agrees with $1-\sin1/(4c_1(1-\cos1))$ of
+\cite[Remark~1.2(2)]{Sono16} to $40$ digits. The enclosures are
+produced by \texttt{pc\_enclosure.py}; the finite range in the proof
+of Theorem~\ref{thm:farey}, the bounds for $\mathcal E$ (product over
+$p\le10^8$ with directed rounding) and $C_0$ by
+\texttt{rw\_certify.py}; the value $p(2;F_{1.60286})\ge0.84126449$ by
+\texttt{pcert.py}. The proofs of Theorems~\ref{thm:closed}
+and~\ref{thm:farey} use a computer only for the intervals
+$3\le n\le199$ of Section~\ref{sec:proof2}.
+
+\emph{What was searched.} For Remark~\ref{rem:prior}(iii) the
+following were read for a value at support strictly between $1$ and
+$2$ with the form factor $\min(\alpha,1)$, and none has one:
+\cite{CCLM17} (type $\pi$ only), \cite{Sono16} (support $2$ only),
+\cite{Ye26}, arXiv:1211.6725, 1810.08843, 2108.09258, 2108.10238,
+2109.10844, 2310.01913 and 2502.05106, and the papers citing
+\cite{Sono16} that a citation index lists; also, in part,
+O.~D'Souza's preprint on the unweighted family
+(\texttt{github.com/Oliverds321/simple-zeros}, release 1.0, October
+2026), which quotes the decimal value at support $2$ only. Not read:
+Cheer and
+Goldston (1993) and Goldston, Gonek, \"Ozl\"uk and Snyder (2000),
+which concern $\zeta$. The search was made on 16 November 2026; the
+file \texttt{README.md} accompanying this note records it.
+
+\emph{Method.} The mathematics and the text were produced by Claude
+(Anthropic) under the author's direction. The proofs of
+Theorem~\ref{thm:closed} and Proposition~\ref{prop:cond} and the
+statements quoted from \cite{Johns26}, \cite{Sono16} and \cite{Ye26}
+were then checked against the sources by a separate instance that did
+not write them, with numerical checks in code of its own. The statements
+of \cite{Johns26} used in Proposition~\ref{prop:cond} were read, not
+audited; of that paper this project has rebuilt and checked only the
+Lean proofs of its Theorems~1.1 and~1.4(a). No human specialist has
+checked this note.
+
+\begin{thebibliography}{9}
+\bibitem{AF26} L.~Alp\"oge, R.~Furman, \emph{More than two thirds of
+the zeros of the Riemann zeta function are simple and on the critical
+line}, arXiv:2608.13637 [math.NT], version~2, 19 August 2026.
+
+\bibitem{CCLM17} E.~Carneiro, V.~Chandee, F.~Littmann,
+M.~B.~Milinovich, \emph{Hilbert spaces and the pair correlation of
+zeros of the Riemann zeta-function}, J.\ Reine Angew.\ Math.\
+\textbf{725} (2017), 143--182.
+
+\bibitem{Dav} H.~Davenport, \emph{Multiplicative number theory},
+3rd ed., Graduate Texts in Mathematics 74, Springer, 2000.
+
+\bibitem{Johns26} N.~Johns, \emph{Simple zeros on the critical line
+for a weighted family of Dirichlet $L$-functions, from
+polylogarithmic to polynomial height}, Zenodo,
+doi:10.5281/zenodo.23070759 (30 September 2026); read at commit
+\texttt{42c1fda} (8 October 2026) of
+\texttt{github.com/nic410/dirichlet-critical-zeros}.
+
+\bibitem{Mon75} H.~L.~Montgomery, \emph{Distribution of the zeros of
+the Riemann zeta function}, Proc.\ Internat.\ Congress of
+Mathematicians (Vancouver, 1974), Vol.~1, Canad.\ Math.\ Congress,
+1975, 379--381.
+
+\bibitem{Sono16} K.~Sono, \emph{A note on simple zeros of primitive
+Dirichlet $L$-functions}, Bull.\ Aust.\ Math.\ Soc.\ \textbf{93}
+(2016), 19--30; doi:10.1017/S0004972715000623.
+
+\bibitem{Ye26} D.~Ye, \emph{Sharp local densities and signed weights
+for quadratically weighted Farey fractions}, Zenodo,
+doi:10.5281/zenodo.24052963 (8 November 2026).
+\end{thebibliography}
+\end{document}

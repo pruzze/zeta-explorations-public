@@ -1,0 +1,17 @@
+beta       kappa  closed form p(beta)      quadrature - closed  osc(A phi)  min phi   in enclosure  >= printed
+2.0        0      0.9322826239352958      0.0                  4.59e-41    0.45894   True          True
+1.8        1/4    0.9125749972837665      -2.3e-41             4.59e-41    0.49754   True          True
+1.6666667  1/2    0.8949856997536312      0.0                  4.59e-41    0.52851   True          True
+1.5        1      0.8656742546766752      0.0                  4.59e-41    0.57375   True          True
+1.3333333  2      0.8243560955187559      0.0                  6.89e-41    0.62692   True          True
+1.25       3      0.7972141529233694      -1.15e-41            4.59e-41    0.65671   True          True
+1.1666667  5      0.7641500885237698      0.0                  4.59e-41    0.68879   True          True
+1.0909091  10     0.7274851286502371      0.0                  2.3e-41     0.72003   True          True
+1.0        inf    0.6725007036794116      1.15e-41             4.59e-41    0.76024   True          True
+
+beta = 1: closed form - Montgomery-Taylor constant = 0.0
+beta = 2: closed form - (4/3 - cot(1/2)/4 + tan(sqrt3/2)/(12 sqrt3)) = 1.15e-41
+beta = 2: Sono's c_1 = 6.75782136  (printed 6.757821...)
+beta = 2: closed form - Sono's M = 1.15e-41   M = 0.9322826239352958477312358
+closed form increasing on the grid beta = 1 + k/1000: True
+ALL CHECKS PASSED

@@ -1,0 +1,137 @@
+\section*{Notes on the two primary sources}
+
+\emph{The released arXiv paper \cite{AF26}.} The paper
+prints its own provenance on p.~1: ``\emph{The mathematical argument
+in this paper was discovered and written by Claude, an AI developed by
+Anthropic. The listed authors verified the proof and take
+responsibility for its content.}'' It is the released,
+human-authored and human-verified form of the source paper's silent
+August~13 revision (v2), and it is the primary reference here for
+every imported statement that survives in it. Its Dirichlet content is
+Theorem~B alone --- Theorem~A verbatim for a single fixed primitive
+$\chi$, with $O_q(\cdot)$ errors and a threshold $T_0(\psi,\chi)$;
+there is no family average, no character orthogonality and no polylog
+window in it. Lean~4 formalisation of Theorems~A and~B: repository
+\texttt{anthropics/zeta-23-lean}, tag \texttt{v1.0}, Mathlib
+\texttt{51e6992efd06}.
+
+\emph{The source preprint \cite{paper} (v1).} That revision retitled
+the paper, merged Theorems A--E into A--B, and removed Remark~7.2
+entirely. Citations here name
+\cite{AF26} first wherever the imported statement survives there, and
+pin v1 alone for the four items that do not: Remark~7.2(iii); the
+general-$c$ form of Lemma~3.2 (the released version states the
+$c = 2$ case); the structured per-character proof of Theorem~E
+($\nu_{X,\chi}$, the parity $\kappa$, $\ell_{1,\chi}$), compressed to
+six lines in \cite{AF26}; and the four separate cross-term bounds of
+Prop.~5.7 ($M[\mu,P_X] \ll l\sqrt X$, $M[\mu,\Pi_X] \ll lL\sqrt X$,
+$M[P_X,\Pi_X] \ll LX$, $M[\Pi_X,\Pi_X] \ll LX/T$), which
+\cite[Prop.~5.5]{AF26} states as the single bound
+$\ll_\chi L^2\sqrt X$ --- this article imports the four separate
+bounds. Renumbering used here, v1 $\to$ \cite{AF26}: Prop.~2.1 $\to$
+(2.2); Lemma~2.2 $\to$ Lemma~2.1; (2.8) $\to$ (2.3); Lemma~3.2 $\to$
+Lemma~3.2 (at $c = 2$, (3.1)); Prop.~4.1(ii) $\to$ Prop.~4.1;
+Prop.~4.2 $\to$ Prop.~4.3; (4.5) $\to$ a step in the proof of
+Prop.~4.3; Prop.~4.4 $\to$ inline steps of \S6; Lemma~5.2 $\to$
+Lemma~2.2; Prop.~5.3 $\to$ Prop.~4.2 (reproved on the zero side);
+(5.6) $\to$ the unnumbered display opening \S5.2; (5.7) $\to$ (5.9);
+Lemma~5.4 $\to$ Prop.~5.2 (hypotheses unchanged); Prop.~5.5 $\to$
+Prop.~5.3; Prop.~5.6 $\to$ Prop.~5.4; (5.10) $\to$ (5.12)
+(byte-identical); Prop.~5.7 $\to$ Prop.~5.5; \S7.3/Theorem~E $\to$
+Theorem~B; App.~B.1 $\to$ App.~A. A full v1/v2 import diff is
+maintained in the repository
+(\texttt{source-paper-v1v2-diff.md}); its verdict is that no statement
+this article imports changed mathematically.
+
+\begin{thebibliography}{9}\enlargethispage{4\baselineskip}
+\bibitem{AF26} L.~Alp\"oge, R.~Furman, \emph{More than two thirds of
+the zeros of the Riemann zeta function are simple and on the critical
+line} (running head: \emph{More than two thirds of the zeta zeros are
+simple and on the critical line}), arXiv:2608.13637 [math.NT],
+submitted 13 August 2026; title page dated August 17, 2026; repository
+copy \texttt{external-review/alpoge-furman-2608.13637.pdf}. This is the
+released, human-authored and human-verified form of the source
+paper's silent August~13 revision (v2), and it is the primary
+reference here for every imported statement that survives in it;
+provenance and scope in ``Notes on the two primary sources'' above.
+
+\bibitem{paper} Claude (Anthropic), \emph{More than two thirds of
+the zeros of the Riemann zeta function lie on the critical line},
+August 10, 2026 — \textbf{v1}; version lock:
+\texttt{sha256 6792988e6cd0e176\ldots}, archived copy in the
+repository (\texttt{claude-2026-more-than-two-thirds.pdf}) and
+still served at its original Anthropic CDN URL. This is the preprint
+the present article was written against; its released successor is
+\cite{AF26}. Citation policy, the v1-only items and the full v1/v2
+renumbering are in ``Notes on the two primary sources'' above.
+\bibitem{CLLR} V.~Chandee, Y.~Lee, S.-C.~Liu, M.~Radziwi\l\l,
+\emph{Simple zeros of primitive Dirichlet $L$-functions and the
+asymptotic large sieve}, Q. J. Math. 65 (2014), 63--87;
+arXiv:1211.6725.
+\bibitem{Ozluk} A.~E.~\"Ozl\"uk, \emph{On the $q$-analogue of the
+pair correlation conjecture}, J. Number Theory 59 (1996), 319--351.
+\bibitem{CIS} J.~B.~Conrey, H.~Iwaniec, K.~Soundararajan,
+\emph{Asymptotic large sieve}, arXiv:1105.1176.
+\bibitem{CIS2} J.~B.~Conrey, H.~Iwaniec, K.~Soundararajan,
+\emph{Critical zeros of Dirichlet $L$-functions}, J. reine angew.
+Math. 681 (2013), 175--198; arXiv:1105.1177.
+\bibitem{Dickinson} G.~Dickinson, \emph{Zeros of Dirichlet
+$L$-functions near the critical line}, Mathematika \textbf{70}
+(2024), e12239; arXiv:2211.06264.
+
+\bibitem{Wu2019} X.~Wu, \emph{The twisted mean square and
+critical zeros of Dirichlet $L$-functions}, Math.\ Z.\
+\textbf{293} (2019), 825--865.
+
+\bibitem{Wu2016} X.~Wu, \emph{Distinct zeros and simple zeros
+for the family of Dirichlet $L$-functions}, Q.\ J.\ Math.\
+\textbf{67} (2016), 683--699.
+
+\bibitem{QinWu} X.~Qin, X.~Wu, \emph{Proportion of distinct
+zeros of a Dirichlet $L$-series}, 2022.
+
+\bibitem{RS62} J.~B.~Rosser, L.~Schoenfeld, \emph{Approximate
+formulas for some functions of prime numbers}, Illinois J. Math.
+\textbf{6} (1962), 64--94. Cited for Thms.~6, 12 and~15; statements
+verified against the paper.
+
+\bibitem{Bauer} P.~J.~Bauer, \emph{Zeros of Dirichlet $L$-series
+on the critical line}, Acta Arith.\ \textbf{93} (2000), 37--52.
+
+\bibitem{HY26} Z.~Hua, X.~Yang, \emph{Simple and distinct zeros in
+a prime-modulus Dirichlet family at mesoscopic shrinking height},
+arXiv:2608.16034 (17 August 2026). See the note after Table~3.
+
+\bibitem{HR} C.~P.~Hughes, Z.~Rudnick, \emph{Linear statistics
+of low-lying zeros of $L$-functions}, Q.\ J.\ Math.\ \textbf{54}
+(2003), 309--333.
+
+\bibitem{SS} S.~Sugiyama, A.~I.~Suriajaya, \emph{Weighted
+one-level density of low-lying zeros of Dirichlet $L$-functions},
+arXiv:2201.00326.
+
+\bibitem{Sono} K.~Sono, \emph{Zeros of Dirichlet $L$-functions on
+the critical line}, J. Number Theory \textbf{271} (2025), 348--388;
+doi:10.1016/j.jnt.2024.12.005 (arXiv:2105.07422).
+
+\bibitem{Bom00} E.~Bombieri, \emph{Remarks on Weil's quadratic
+functional in the theory of prime numbers, I}, Atti Accad.\ Naz.\
+Lincei Cl.\ Sci.\ Fis.\ Mat.\ Natur.\ Rend.\ Lincei (9) Mat.\
+Appl.\ \textbf{11} (2000), no.~3, 183--233;
+\texttt{eudml.org/doc/252338}.
+
+\bibitem{GP25} R.~Garunk\v{s}tis, J.~Paliulionyt\.e, \emph{Pair
+correlation of zeros of Dirichlet $L$-functions and proportion of
+simple zeros}, Glasnik Mat.\ \textbf{60} (2025), no.~2, 207--227;
+doi:10.3336/gm.60.2.03.
+
+\bibitem{CCLM17} E.~Carneiro, V.~Chandee, F.~Littmann,
+M.~B.~Milinovich, \emph{Hilbert spaces and the pair correlation of
+zeros of the Riemann zeta-function}, J.\ Reine Angew.\ Math.\
+\textbf{725} (2017), 143--182. Cited here only through
+\cite[Lemma~5.6 and \S7.2]{AF26}, for the optimality of the
+Montgomery--Taylor window among windows (its Cor.~14);
+Appendix~\ref{app:mt} does not use it directly.
+\end{thebibliography}
+
+\end{document}

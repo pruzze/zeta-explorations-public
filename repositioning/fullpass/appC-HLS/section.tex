@@ -1,0 +1,152 @@
+\section{The hybrid large sieve constant $C_{\mathrm{HLS}} = 16$}
+\label{app:hls}
+
+\emph{Purpose.} The block assembly of Theorem~\ref{thm:strip}
+(Section~\ref{sec:stripthm}) invokes a hybrid large sieve with an
+explicit constant. The usual citation (Iwaniec--Kowalski Thm.~7.17)
+states the inequality with an unspecified $\ll$, so no numerical
+constant can be read off; the constant is therefore \emph{derived}, from three
+classical steps — Gallagher-type window smoothing, the Gauss-sum
+reduction of the multiplicative sieve to the additive one, and the
+\emph{sharp} additive large sieve (constant exactly $1$). Full numerics, the
+mismatch ledger against the use site, and the independent
+recomputation record: repository, \texttt{chls-resolution.md}.
+
+\begin{thmHLS}[explicit hybrid large sieve, dyadic support]
+Let $X \ge 1$, $K \ge 1$, $T_0 \ge 1$, and let $(a_n)$ be arbitrary
+complex numbers supported on $X < n \le 2X$ (any support inside
+$[1,2X]$ works verbatim). Then
+\[
+\sum_{k \le K}\;\sideset{}{^*}\sum_{\chi \,(k)}
+\int_{-T_0}^{T_0}\Bigl|\sum_n a_n\chi(n)n^{-it}\Bigr|^2 dt
+\;\le\; 16\,(K^2T_0 + X)\sum_n |a_n|^2 ,
+\]
+where $\sum^*$ runs over primitive characters ($k = 1$ contributing
+the trivial character, i.e.\ the pure mean-value term).
+\end{thmHLS}
+
+The left side is unweighted; since $k/\varphi(k) \ge 1$ the same
+bound holds a fortiori with the classical $k/\varphi(k)$-weights
+inserted. The sign of the exponent is immaterial ($|F(-t)| =
+|\bar F(t)|$, the window is symmetric).
+
+\emph{Proof.} Fix a primitive $\chi \bmod k$, $k \le K$, and write
+$F_\chi(t) = \sum_n a_n\chi(n)n^{-it} = \sum_n c_n\e^{-it\nu_n}$
+with $c_n = a_n\chi(n)$, $\nu_n = \log n$.
+
+\emph{Step 1 (window smoothing; explicit Gallagher lemma).} For a
+window half-width $h > 0$ put $G_\chi(x) := \sum_{|\nu_n - x| \le h}
+c_n$. With the
+convention $\hat g(t) = \int g(x)\e^{ixt}dx$ (Plancherel
+$\int|\hat g|^2 = 2\pi\int|g|^2$),
+\[
+\widehat{G_\chi}(t) = \sum_n c_n \e^{i\nu_n t}\cdot
+\frac{2\sin(ht)}{t} = F_\chi(-t)\cdot 2h\operatorname{sinc}(ht),
+\qquad \operatorname{sinc}(u) = \frac{\sin u}{u},
+\]
+so $\int_{\mathbb R}|F_\chi(-t)|^2\,4h^2\operatorname{sinc}^2(ht)\,dt
+= 2\pi\int_{\mathbb R}|G_\chi(x)|^2dx$. Now
+$\operatorname{sinc}^2$ is decreasing on $[0,\pi]$, so if
+$hT_0 \le \pi$ then $\operatorname{sinc}^2(ht) \ge
+\operatorname{sinc}^2(hT_0)$ for $|t| \le T_0$, and (the integrand
+being nonnegative)
+\[
+\int_{-T_0}^{T_0}|F_\chi(t)|^2dt \;\le\;
+\frac{\pi}{2h^2\operatorname{sinc}^2(hT_0)}
+\int_{\mathbb R}|G_\chi(x)|^2dx . \tag{C.1}
+\]
+
+\emph{Step 2 (Gauss-sum reduction; multiplicative to additive, with
+constant exactly $1$).} Fix $x$. The coefficients $b_n := a_n
+\mathbf 1_{|\log n - x| \le h}$ are supported on the consecutive
+integers of $[\e^{x-h}, \e^{x+h}]$, which — when it meets the
+support $(X,2X]$ — contains
+$N_x \le (\e^{x+h} - \e^{x-h}) + 1 = \e^x\,2\sinh h + 1 \le
+2X(\e^{2h} - 1) + 1$ integers. For primitive $\chi \bmod k$ one has
+$\chi(n)\tau(\bar\chi) = \sum_{a\,(k)}\bar\chi(a)e(an/k)$ for
+\emph{all} $n$, and $|\tau(\bar\chi)|^2 = k$, so with
+$S(\alpha) = \sum_n b_n e(n\alpha)$ character orthogonality gives
+\[
+\sideset{}{^*}\sum_{\chi\,(k)}\frac{k}{\varphi(k)}
+\Bigl|\sum_n b_n\chi(n)\Bigr|^2 \;\le\;
+\sum_{\substack{a\,(k)\\ (a,k)=1}}|S(a/k)|^2 .
+\]
+Summing over $k \le K$, the points $a/k$ are the Farey fractions of
+order $K$, which are $\delta$-well-spaced mod $1$ with $\delta =
+K^{-2}$ (distinct $a/k \ne a'/k'$ differ by $\ge 1/(kk') \ge
+1/K^2$). The \emph{sharp} additive large sieve — Selberg;
+Montgomery--Vaughan, \emph{Hilbert's inequality}, J. LMS 1974:
+$\sum_r|\sum_{M < n \le M+N}b_n e(nt_r)|^2 \le (N - 1 +
+\delta^{-1})\sum|b_n|^2$, constant exactly $1$ — gives, since
+$k/\varphi(k) \ge 1$,
+\begin{multline*}
+\sum_{k \le K}\sideset{}{^*}\sum_{\chi\,(k)}
+\Bigl|\sum_n b_n\chi(n)\Bigr|^2 \le (K^2 + N_x - 1)
+\sum_{|\log n - x| \le h}|a_n|^2 \\
+\le \bigl(K^2 + 2X(\e^{2h}-1)\bigr)\sum_{|\log n - x| \le h}|a_n|^2 .
+\tag{C.2}
+\end{multline*}
+
+\emph{Step 3 (assemble and optimize).} Sum (C.1) over $k \le K$ and
+primitive $\chi$, insert (C.2) under the $x$-integral, and use
+$\int_{\mathbb R}\sum_{|\log n - x| \le h}|a_n|^2dx = 2h\sum_n
+|a_n|^2$:
+\[
+\text{LHS} \;\le\; \frac{\pi}{h\operatorname{sinc}^2(hT_0)}
+\bigl(K^2 + 2X(\e^{2h}-1)\bigr)\sum_n |a_n|^2 .
+\]
+Choose $h = 1/(5T_0)$, so that $hT_0 = 1/5 \le \pi$ and — the fixed
+value being what makes the $K^2$-coefficient exactly linear in $T_0$
+— the $K^2$-coefficient is
+\[
+\frac{\pi\cdot\frac15}{\sin^2(1/5)}\,K^2T_0 = 15.9191\ldots
+\,K^2T_0 ,
+\]
+while, using that $u \mapsto (\e^{cu}-1)/u$ is increasing, so that
+$T_0(\e^{2/(5T_0)} - 1) \le \e^{2/5} - 1$ for $T_0 \ge 1$, the
+$X$-coefficient is
+$2\pi\cdot\frac15(\e^{2/5}-1)/\sin^2(1/5)\cdot X = 15.6589\ldots\,X$.
+Both are $< 16$. $\square$
+
+\emph{Remarks.} (i) The method's optimum is $\approx 15.7103$ (at
+$hT_0 \approx 0.202733$); $16$ is chosen for a clean statement and
+nothing downstream is sensitive to the value. (ii) For coefficients
+supported on $[1,N]$ the same proof gives
+$\le 16(K^2T_0 + N/2)\sum|a_n|^2$ (the
+$X$-coefficient there is $7.829 < 8$). (iii) All three
+ingredients are classical: Step~1 is Gallagher (Mathematika~14
+(1967), Lemma~1) with the window optimized instead of his
+$h = 1/(2T_0)$; Step~2 is Iwaniec--Kowalski Thm.~7.13 or Montgomery,
+\emph{Topics}, Ch.~3; the sharp additive sieve is
+Montgomery--Vaughan 1974 and Selberg (unpublished; see Montgomery,
+\emph{The analytic principle of the large sieve}, BAMS 1978).
+
+(iv) \emph{The sharp Selberg form is necessary}: the clean constant
+$16$ \emph{requires} $N - 1 + \delta^{-1}$, since with the weaker
+$N + \delta^{-1}$ the bound fails for $K \le 14$. That sharp form is
+available as Iwaniec--Kowalski Thm.~7.7 and Montgomery, BAMS 1978,
+Thm.~3; whether Montgomery--Vaughan 1974 itself yields the $N-1$ is a
+citation nuance, so Selberg should be cited alongside Montgomery's
+survey.
+
+\emph{Instantiation at the use site.} In
+Section~\ref{sec:stripthm}'s dyadic block: $K = K_1 = 2\kappa$,
+$T_0 = 2T$ (the symmetric window $[-2T,2T]$ contains the shifted
+$(T,2T]$, the $\tau$-twist's effective ordinates stay
+inside; $T_0 \ge 1$ since
+$T = (\log Q)^{2+\varepsilon_0}$), coefficients
+$a_m = \Lambda(m)w(m)m^{-1/2}$ on $(X,2X]$ so that
+$\sum_m|a_m|^2 = M_2$; the block $\kappa \le k < 2\kappa$ is bounded
+by the full sum $k \le K_1$ (all terms nonnegative), primitivity
+matches $\sum^*_\chi$, and the unweighted statement is the safe
+direction. Hence $\sum_{\kappa \le k < 2\kappa}\sum^*_\chi
+\int_{-2T}^{2T}|A_\chi|^2dt \le 16(8\kappa^2T + X)M_2 =
+(128\kappa^2T + 16X)M_2$, and with \cite[Thm.~15]{RS62}
+$1/\varphi(k) \le (C_0\log\log 4\kappa)/\kappa$,
+$C_0 = \e^{\gamma}+o(1) \le 2$ in our range (the $\log\log$ is a
+polylog and is carried), the weighted block obeys $\le
+C_0\log\log(4\kappa)(128\kappa T + 16X/\kappa)M_2$ and the dyadic
+summation $\le C_0\log\log(4K)(256KT + 32X/\kappa_+)M_2$. The module
+ledger's placeholder constants $16/32/4$ become $128/256/32$; no
+exponent moves, and its conclusion
+$\ll Q^{1+\varepsilon-\varepsilon_C}(\log Q)^A$ stands verbatim.

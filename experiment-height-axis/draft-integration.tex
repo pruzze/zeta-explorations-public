@@ -1,0 +1,124 @@
+% draft-integration.tex — CANDIDATE paste-ready fragments for the
+% integration edition (v2.5/v3). NOT part of any build. Every statement
+% below transcribes hostilely-verified content (VERDICT-V1/V2/TAIL/W1,
+% delta round 23 Aug); transcription itself is unverified until the
+% integration edition's own review round. Mirror obligations: none of
+% these environments is in the thmE/corbridge/lemRT/lemOD mirrored set,
+% but the package will need parallel updates (rule 1e discipline).
+% Constants provenance: envelope_constants.py, v2_pending_check.py,
+% q0_exact.py; W-optimization of Q0-RESULTS.md still to be applied.
+
+% ---------- 1. Envelope hypotheses (replaces lem:gevrey's role) ------
+\begin{definition}[admissible envelope]\label{def:envelope}
+An \emph{admissible envelope} for the window $\varphi$ is a pair
+$(C_E, F)$, $C_E \ge 1$, $F : [1,\infty) \to (0,\infty)$, together
+with a nondecreasing suppression exponent $\Phi : [1,\infty) \to
+[0,\infty)$, such that
+\textup{(E1)} $|\widehat\varphi(x-iy)|^2 \le \e^{L|y|}C_E^2F(|x|)$
+for $|x| \ge 1$, $|y| \le 1/2$;
+\textup{(E2)} $F$ is nonincreasing on $[1,\infty)$ and
+$F(D) \le C_{\mathrm{dbl}}F(D+1)$ for $D \ge D_0$;
+\textup{(E3)} with $G(D) := \int_D^\infty F$, the sums
+$C_4 := \sum_{j\ge1}\log(5j)G(j)^{1/2}$ and
+$C_5 := \sum_{j\ge1}G(j)^{1/2}$ are finite;
+\textup{(E4)} $G(D) + \int_D^\infty G \le C_{\mathrm{col}}
+\e^{-2\Phi(D)}$ for $D \ge D_{\mathrm{col}}$.
+\end{definition}
+
+% ---------- 2. Tail lemma, envelope-generic (replaces lem:tail) ------
+\begin{lemma}[tail, envelope-generic]\label{lem:tailE}
+Assume \textup{(E1)}--\textup{(E3)}, A3, A6 \textup{($D_0 \le T$)} and
+$D_0 \ge 1$. Then
+\[
+\lVert\widehat E_\chi\rVert_1 \;\ll\; A_0C_{\mathrm{dbl}}C_E^2
+X^{1/2}L\Bigl[\log(qT)\bigl(G(D_0) + \int_{D_0}^\infty G\bigr)
++ G(T)^{1/2}\bigl((C_4 + \log\tfrac65\,C_5) + C_5\log(qT)\bigr)\Bigr],
+\]
+the $\ll$ absolute.
+\end{lemma}
+% Proof: transcribe TAIL-REWRITE v2.1 §2 verbatim (one-sided Step 3
+% with (1+\pi C_dbl); far block j >= floor(T)+1 >= 2 via
+% 2T+D_0+j+3 <= 6j and log(6qj) <= log(qT) + log(6j)).
+
+% ---------- 3. Tail corollary (replaces cor:tail for new windows) ----
+\begin{corollary}[tail size]\label{cor:tailE}
+Assume additionally \textup{(E4)} at $D_0 \ge D_{\mathrm{col}}$, the
+suppression condition \textup{(S)}: $2\Phi(D_0) \ge
+(\lambda l/2)(1+\varepsilon_0/4)$, and \textup{(A6$''$)}:
+$\Phi(T) \ge 2\Phi(D_0)$ \textup{(not implied by A6; verified per
+instantiation)}. Then
+\[
+\theta_0 \;\ll\; A_0C_{\mathrm{dbl}}C_E^2\bigl[C_{\mathrm{col}} +
+C_{\mathrm{col}}^{1/2}(C_4+2C_5)\bigr]\,L\log(qT)\,
+\e^{-\lambda\varepsilon_0 l/8}.
+\]
+For the Gevrey window the article's original corollary stands
+unchanged \textup{((E4) fails there; the $D_0$-prefactor is genuine
+for that envelope)}.
+\end{corollary}
+
+% ---------- 4. The two windows ---------------------------------------
+\begin{lemma}[K-box window]\label{lem:kbox}
+Let $K := \lceil(\lambda l/4)(1+\varepsilon_0/4)\rceil$ and let
+$\varphi := \mathbf 1_{[-P,P]} \ast \mu_K$, $P = L/2 - w$, with
+$\mu_K$ the $K$-fold convolution of $(2w/K)^{-1}
+\mathbf 1_{[-w/K, w/K]}$. Then $\varphi$ satisfies every window
+hypothesis of Section~1 with $a \ge 1 - 4w/L$ \textup{(A3 read as
+$L \ge 8w$)}, and $(C_E, F) = (1,\,4x^{-2}\min(1,(K/(wx))^{2K}))$
+with $\Phi(D) = K\log^+(wD/K)$ is an admissible envelope with
+$C_{\mathrm{dbl}} \le \e^{2w/\e(1+1/K)} \le 3.1$,
+$C_{\mathrm{col}} \le 1$, $C_5 \le 4\sqrt{K/w}$,
+$C_4 \le 4\sqrt{K/w}(\log(5K/w)-1)$; \textup{(S)} holds at
+$D_0 = \e K/w$ \textup{(linear in $l$)} and \textup{(A6$''$)} at
+$T \ge \e D_0$. \textup{[Smoothness ledger: $\|\varphi''\|_1 \asymp
+\sqrt K/w$ — admissible by the consumer audit; the main-term
+functional $(a, b, J) \to H$ recomputation is $O(w/L)$ and is
+printed at the point of use.]}
+\end{lemma}
+
+\begin{lemma}[Ingham window]\label{lem:ingham}
+Let $\mu := \ast_{k\ge1}(2a_k)^{-1}\mathbf 1_{[-a_k,a_k]}$,
+$a_k := c_0w/(k\log^2(k+2))$, $\sum a_k = w$ \textup{(numerically
+$c_0 = 0.5297$)}, and $\varphi := \mathbf 1_{[-P,P]} \ast \mu$. Then
+$\varphi$ is $C^\infty$, satisfies every window hypothesis including
+$\|\varphi''\|_1 \le 4.56/w$, and
+$(1,\,4x^{-2}\e^{-2\Phi(x)})$ with
+$\Phi(x) = \max(0,\,c_0wx/(\e\log^2(2+wx)) - 1)$ is an admissible
+envelope with $C_{\mathrm{dbl}} = 4$, $C_{\mathrm{col}} \le 10$ at
+$D_{\mathrm{col}} = 500$, $C_4 = 275.9$, $C_5 = 51.1$;
+\textup{(S)} holds at the implicit root $D_0 \asymp l(\log l)^2$ and
+\textup{(A6$''$)} at $T \ge 2.4\,D_0$.
+\end{lemma}
+
+% ---------- 5. Proposition W1 ----------------------------------------
+\begin{proposition}[same-sign congruence sum]\label{prop:W1}
+Let $q$ be prime, $2 \le X < q/2$, and for $m \in [2, X]$ let
+$r_\pm(m)$ be the least positive residue of $\pm\bar m \pmod q$.
+Then
+\[
+\sum_{\varepsilon = \pm}\;\sum_{2 \le m \le X}
+\Lambda(m)\,m^{-1/2}\,r_\varepsilon(m)^{-1/2}
+\;\le\; (8+6\sqrt2)\,(1+o(1))\,\log 2X ,
+\]
+uniformly in $X < q/2$; the only external inputs are Weil's bound
+$|S(a,b;q)| \le 2\sqrt q$ \textup{($q$ prime, $q \nmid a$)} and the
+Nicolas--Robin divisor bound. \textup{[Proof: the product-dyadic
+decomposition of the repository's \texttt{WALL1-EXPLORATION.md} with
+its post-verification errata; empty bottom $mr \ge q-1$; divisor
+lens to $qW$, $W = (2+\log q)^9$; double completion in the bulk.
+$W$-optimization per \texttt{Q0-RESULTS.md} to be applied here.]}
+\end{proposition}
+
+% ---------- 6. Lemma 4.4's display, restated -------------------------
+% Replace the standalone (log qX)^3 term of lem:offdiag's display by
+% the endgame-true form: in the regime X < q/2 the four classes
+% contribute
+%   << X(log X)^3/q + (log X)^2((X/q+1)(2+log q))^{1/2}(1+o(1))
+%      + (log q)^2 q^{-1/2}
+% (VERDICT-V1), and with Proposition W1 the middle term improves to
+%   << 4\pi b (8+6\sqrt2)(1+o(1)) (log q)^2      [pair convention:
+%      pin 4\pi b vs 8\pi b against VERDICT-V1's C_b at integration],
+% so the passage to o(Tl) holds for every T >> log q; the theorem's
+% window hypothesis becomes (log q)^{1+eps} <= T <= (log q)^A with
+% thresholds per the admissibility table (q0_exact.py + the
+% W-optimization).

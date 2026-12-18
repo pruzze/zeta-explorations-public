@@ -1,0 +1,454 @@
+\section{Setup and statement}\label{sec:setup}
+
+Let $q$ be prime, $q \ge 5$, $q \to \infty$; all $q-2$ non-principal characters
+$\chi$ mod $q$ are primitive. Fix $\varepsilon_0 > 0$ and put
+\[
+T := (\log q)^{2+\varepsilon_0}, \quad
+l := \log\frac{qT}{2\pi}, \quad
+\lambda = \lambda(q) := 1 - \frac{1}{\log\log q}, \quad
+L := \lambda l, \quad X := \e^{L}.
+\]
+The bandwidth $\lambda$ is a \emph{free parameter} of the argument:
+Sections~\ref{sec:zero}--\ref{sec:reduction} run at an arbitrary fixed
+$\lambda \in (0,1)$, and the specialisation $\lambda =
+\lambda(q)$ is made only in Section~\ref{sec:assembly}; ``fix
+$\lambda < 1$'' there and below names that free parameter and does
+not re-fix $\lambda(q)$.
+Window $I := (T, 2T]$ with margins $D_0 \asymp l^2$
+(Corollary~\ref{cor:tail}); Gabor lattice $\tau_k = T + 2\pi k/L$,
+$0 \le k < d = \lfloor LT/2\pi\rfloor$. The window function $\varphi$
+is the Gevrey flat-top with the \emph{integral-of-bump} ramp
+\[
+\varrho_B(x) := I_b^{-1}\int_0^x h(t)h(1-t)\,dt, \qquad
+h(t) := \e^{-1/t}\mathbf{1}_{t>0}, \quad
+I_b = 7.0299\cdot 10^{-3},
+\]
+chosen so that the Gevrey-2 constants of Appendix~A are provable by
+Cauchy's formula and the Leibniz rule alone. The ramp occupies the two
+end intervals of length $w$, and throughout $w = 1$: the ramp width is
+an \emph{absolute} constant, not a fixed fraction of $L$. For each $\chi$ let
+$G_\chi$ be the $d \times d$ Gram matrix of the Weil Hermitian form
+against the lattice states $f_k = \varphi(u)\e^{-i\tau_k u}$, and
+$\Ghat_\chi := G_\chi/(aL^2)$, $a := L^{-1}\int\varphi^2$. Let
+$N_\chi(I)$, $N^{s}_{0,\chi}(I)$ count zeros in $I$ (with
+multiplicity; simple on the line), written $N_\chi(T,2T)$ resp.\
+$N^{s}_{0,\chi}(T,2T)$ wherever the endpoints are displayed --- the
+interval is the half-open $I = (T,2T]$ in either notation;
+$s_1(\chi), s_2(\chi)$ count
+simple resp.\ double on-line zeros in the buffered window
+$I' := (T - D_0, 2T + D_0]$, $N_{\mathrm{on},\chi}$ counts on-line
+zeros there, and $p(\chi)$ the off-line pairs. $\widehat A_\chi$
+denotes the near-window truncation of $\Ghat_\chi$ (zeros with
+$\gamma \in I'$), so that $\Ghat_\chi = \widehat A_\chi +
+\widehat E_\chi$ with $\widehat E_\chi$ the tail block of
+Lemma~\ref{lem:tail}.
+
+\emph{The ramp-width convention.} Only because $w$ is
+held fixed does the ramp occupy a vanishing share $2w/L \to 0$ of the
+window, so that $a \to 1$ and the second-moment functional of
+Lemma~\ref{lem:diag} converges to $m(\lambda) = 1/\lambda + \lambda/3$,
+from which $H(\lambda)$ is built. Under the proportional taper
+$w = \eta L/2$ with $\eta$ fixed, the ratio $2w/L \equiv \eta$ is
+frozen, and the
+same finite-$L$ computation converges instead to a different constant:
+$1.5038$ against $m(0.9) = 1.4111$ at $\eta = 0.2$; the
+proportional taper thus does not have $H(\lambda)$ as its limit.
+Both conventions satisfy the inequality of
+Lemma~\ref{lem:ranktrace} at every finite $q$, and the proportional one
+returns the \emph{larger} right-hand side at accessible $q$,
+its $2w/L$ being the smaller there. The $O(w/L)$ gap between the raw finite-$L$ second
+moment and $m(\lambda)$ is measured, and the two conventions are
+computed side by side, in the repository.\footnote{The numerical
+records cited in this section --- the two ramp conventions computed
+side by side, the roots of conditions A1--A8 with the crossover
+moduli, and the $T$-range audit --- are
+\texttt{certificate-empirical-check.md}~\S6,
+\texttt{boundary-conditions-audit.md}~\S1 and
+\texttt{proof-audit.md}~\S{}C4(i) in the repository.} (The two statements
+``$a \to 1$'' and ``$m(\lambda) = 1/\lambda + \lambda/3$'' are
+statements about the \emph{flat} profile carried by this fixed-width
+ramp. Under the Montgomery--Taylor profile of
+Appendix~\ref{app:mt}, on the very same ramp and with the same fixed
+$w$, they become $a \to \sqrt2\sin(\lambda/\sqrt2)/\lambda$ and
+$m^*(\lambda) = (\cot\theta+\theta)/\sqrt2$, $\theta = \lambda/\sqrt2$;
+the ramp-width convention itself is what both readings share.)
+
+\begin{theoremstar}[family-averaged Theorem E]\label{thm:main}
+\textup{(Status: claimed by this draft; no analytic item is
+self-declared open. The three items declared open in earlier
+versions — the matching of the source paper's Lemma~5.4 to a
+function-valued majorant, the (5.10) weight-import audit at the
+source node of the chain (R5) $\to$ Lemma~\ref{lem:offdiag}, and
+the diagonal import matching of
+Lemma~\ref{lem:diag}, on which $m(\lambda)$ and hence both
+constants rest — were each derived and independently re-verified in
+the repository on 17 August 2026 and carry dated closure notes, the
+first of them closed by two independent blind re-derivations with a
+blind adjudication; see Section~\ref{sec:gaps}, Appendix~B.5 and
+Appendix~B.6. The closures are internal to this project, not
+external validation: nothing is yet externally
+refereed, and the analytic \S3--\S6 are not formalized in Lean.)}\;
+With the above choices, as $q \to \infty$,
+\[
+\frac{1}{q-2}\sum_{\chi \ne \chi_0} N^{s}_{0,\chi}(T, 2T)
+\;\ge\;
+\Bigl(\tfrac{2}{3} - O\bigl(\tfrac{1}{\log\log q}\bigr)\Bigr)
+\cdot \frac{1}{q-2}\sum_{\chi \ne \chi_0} N_\chi(T, 2T),
+\]
+and the analogous bound with $5/6$ holds for distinct zeros.
+\end{theoremstar}
+
+\emph{A variant, deliberately kept separate.} The pair $2/3$, $5/6$
+belongs to the \emph{flat} profile, not to the taper: the ramp
+provides the Gevrey tail control at a cost of $O(1/L)$
+(Lemma~\ref{lem:diag}). Replacing the flat profile by the
+Montgomery--Taylor profile $\cos(\sqrt2\lambda u/L)^{1/2}$ under the
+same ramp lifts the pair permanently to $0.6725007\ldots$ and
+$0.8362503\ldots$ --- the \cite{AF26} Theorem~A constants, and the
+optimum over windows. That variant
+is stated and its window constants derived in
+Appendix~\ref{app:mt}; it is \emph{not} the theorem above, and the
+$2/3$ form remains primary here.
+
+\subsection*{Conditional admissibility audit}
+
+Theorem~1.1 is asymptotic and its $o(1)$ is not effective as written.
+The following collects the smallness and positivity conditions the
+proof uses, each with the step that uses it;
+$q_0(\varepsilon_0)$ denotes the least prime beyond which all of them
+hold simultaneously. For $q \ge q_0(\varepsilon_0)$ the enumerated
+side conditions of Theorem~1.1 and of Corollary~\ref{cor:bridge} hold
+under the constants currently recorded; $q_0(\varepsilon_0)$ becomes
+an effective threshold for Theorem~1.1 itself only once the imported
+implied constants are discharged (parts of the tail estimates
+still carry implicit $\ll$-constants), so what Table~1
+delivers is a boundary audit, not a rigorous effective threshold.
+Here
+$\ell := \log q$, $LL := \log\log q$, and $l$, $\lambda$, $L$, $X$,
+$T$, $D_0$, $d$ are as defined above.
+
+\begin{center}
+{\small\textbf{Table 1.} Standing admissibility conditions
+A1--A8.}\\*[2pt]
+\small
+\begin{tabular}{p{0.04\linewidth}p{0.40\linewidth}p{0.46\linewidth}}
+\hline
+\emph{\#} & \emph{condition} & \emph{where it is used} \\
+\hline
+A1 & $q \ge 5$ &
+$q = 2$ degenerates the normalization ($q - 2 = 0$); at $q = 3$ the
+even non-principal block is empty, so the parity count and the
+$(q-3)$-denominators of Lemma~F(ii) fail. Lemma~F is stated for
+$q \ge 5$ \\
+A2 & $LL > 1$, hence $0 < \lambda < 1$ &
+the bandwidth is a genuine bandwidth: $\lambda \le 0$ gives $X \le 1$
+and an empty prime sum \\
+A3 & $L \ge 4$ &
+the flat top of $\varphi$ is non-empty and
+$a = L^{-1}\int\varphi^2 \ge 1/2$ (Lemma~\ref{lem:tail}, Step~1) \\
+A4 & $d = \lfloor LT/2\pi\rfloor \ge 1$ &
+the Gabor lattice, hence the Gram matrix, is non-empty \\
+A5 & $2 \le X$ and $\lambda l < \ell - \log 2$, i.e.\ $X < q/2$;
+sufficient for the second: $\ell > (2+\varepsilon_0)LL^2$ &
+the class $m \equiv -n \pmod q$ is empty on $[1,X]^2$ (the class
+$m \equiv n$, $m \ne n$, is already empty at $X < q$; only the
+opposite-sign one needs the factor $2$ --- Appendix~B.3, Step~2);
+both hypotheses of Lemma~F, $2 \le X < q/2$, and hence of the
+\textup{(R2)} decoupling (Appendix~\ref{app:decouple}, parts B.2,
+B.4); and the scope hypothesis of Lemma~\ref{lem:offdiag}, whose
+case~(iv)(a) same-sign diagonal --- one class representative in
+$[1,X]$ --- is its largest single consumer \\
+A6 & $D_0 \le T$ &
+the three-block split of the shell sum (Lemma~\ref{lem:tail}, Step~4)
+\\
+A7 & $C_\varrho^2\,L\,D_0\log(qT)\,
+\e^{-\lambda\varepsilon_0 l/8} \le 1$, with
+$C_\varrho = 2\e^{9/2}/I_b$ &
+$\theta_0 = o(1)$ with the constants of
+Appendix~\ref{app:gevrey} restored rather than absorbed into
+$\ll l^4$ (Corollary~\ref{cor:tail}) \\
+A8 & $16\pi(\log q)^{-\varepsilon_0} + 4D_0/T + 4l/T + 4q^{-1/2}
+< H(\lambda(q))$ &
+the assembled error stays below the certificate's budget
+(Section~\ref{sec:assembly}) \\
+\hline
+\end{tabular}
+\end{center}
+
+Numerically (largest root of each condition; computed in the
+repository): A1--A4 hold
+for $q \ge 10^4$; A5's size half $X < q/2$ holds for every
+$q \ge \e^3$ when
+$\varepsilon_0 < 1.50981$ and from $q > 10^{13.98}$ on when
+$\varepsilon_0 = 2$, and its $X \ge 2$ half from $\log q > 3.34$ on
+for every $\varepsilon_0 \le 2$ --- far below the A1--A4 threshold,
+so it never binds; A6 holds throughout: $D_0/T \to 0$ for every
+fixed $\varepsilon_0 > 0$, and even in the $\varepsilon_0 = 0$
+limit the ratio approaches only $(3/8)^2 = 9/64 = 0.1407$,
+inside the $D_0 \le T$ that A6 asks;
+A7 and A8 are the binding conditions:
+
+\begin{center}
+{\small\textbf{Table 2.} Binding condition and threshold
+$q_0(\varepsilon_0)$.}\\*[2pt]
+\small
+\begin{tabular}{lll}
+\hline
+$\varepsilon_0$ & \emph{binding condition} & $q_0(\varepsilon_0)$ \\
+\hline
+$0.5$ & A8 (through the $16\pi(\log q)^{-1/2}$ off-diagonal term)
+& $10^{3357}$ \quad ($10^{3356.95}$) \\
+$1$ & A7 (the Gevrey tail, with
+$C_\varrho^2 = 6.56\cdot 10^{8}$ restored) & $10^{170}$ \quad
+($10^{169.45}$) \\
+$2$ & A7 & $10^{78}$ \quad ($10^{77.14}$) \\
+\hline
+\end{tabular}
+\end{center}
+
+The exact largest roots are given in parentheses; the quoted
+thresholds round them \emph{up}, and the crossover moduli below are
+quoted under the same convention. One correction of a previously
+printed constant is recorded: versions through 1.9 carried the
+off-diagonal constant as $8\pi$; the derived constant is $16\pi$
+(Lemma~\ref{lem:offdiag}, whose scope note records the derivation),
+and the $\varepsilon_0 = 0.5$ threshold moves from $10^{914}$ to
+$10^{3357}$ accordingly, while at
+$\varepsilon_0 = 1, 2$ the A8 roots ($10^{47.42}$, $10^{6.77}$)
+stay far below the binding A7. Condition A8 charges the trace error
+\emph{four}
+times, through $4\tr\widehat A_\chi/\avg N = 4(1 + O(\mathcal T_q))$
+with $\mathcal T_q \ll l/T + q^{-1/2+o(1)}$
+(Lemma~\ref{lem:trace}, Step~4), exactly as it charges the buffer
+four times through $2N_\chi(I')/\avg N = 2(1 + 2D_0/T)$; both terms
+are numerically negligible at the roots.
+
+Corollary~\ref{cor:bridge} inherits these thresholds, and the two
+forms of it inherit them differently. In the $W$-weighted form
+$W$ is supported in $[1,2]$, so every modulus in the support has
+$q \ge Q$ and $Q > q_0(\varepsilon_0)$ already suffices: $Q >
+10^{3357}$, $10^{170}$, $10^{78}$ at $\varepsilon_0 = 0.5, 1, 2$. The
+unweighted raw-count form splits at $\sqrt Q$ and therefore needs
+the square, $Q > q_0(\varepsilon_0)^2$: $Q > 10^{6714}$,
+$10^{339}$, $10^{155}$ (the squares of the exact roots
+$10^{6713.91}$, $10^{338.89}$, $10^{154.27}$, again rounded up,
+which is why they are not twice the rounded exponents above).
+
+\emph{The error term, made explicit.} The display below carries the
+same qualification as Table~1: an error budget under the constants
+currently recorded. The $O(1/\log\log q)$ of
+Theorem~1.1 is the term
+$2/3 - H(\lambda(q)) = (2/3)/\log\log q + O((\log\log q)^{-2})$; the
+assembled error also carries the off-diagonal rate of
+Lemma~\ref{lem:offdiag}, so that
+\[
+\tfrac23 - \frac{\avg s_1}{\avg N} \;\le\;
+\frac{2/3}{\log\log q} \;+\; \frac{16\pi}{(\log q)^{\varepsilon_0}}
+\;+\; O\bigl((\log q)^{-1-\varepsilon_0}\bigr),
+\]
+where the last term also carries the
+\textup{(R2)} end-effect error of Appendix~B.6, of
+size $O\bigl((2+\varepsilon_0)(\log\log q)^2(\log
+q)^{-(2+\varepsilon_0)}\bigr)$ — smaller than
+$(\log q)^{-1-\varepsilon_0}$ by a full
+power of $\log q$, hence absorbed. The second term dominates the
+first until
+$(\log q)^{\varepsilon_0} > 24\pi\log\log q$ — the comparison being
+$16\pi(\log q)^{-\varepsilon_0}$ against $(2/3)/\log\log q$, so the
+criterion carries $16\pi\cdot\tfrac32 = 24\pi$ — i.e.\ until
+$q > 10^{7}$ ($\varepsilon_0 = 2$), $10^{201}$
+($\varepsilon_0 = 1$), $10^{477769}$ ($\varepsilon_0 = 0.5$);
+the exact largest roots are $10^{6.137}$, $10^{200.961}$,
+$10^{477768.96}$, rounded \emph{up} here. Both
+terms are $o(1)$ for every fixed $\varepsilon_0 > 0$. At
+$\varepsilon_0 = 0$ neither is: the second is constant, and the
+buffer return $N(I'\setminus I) \asymp D_0 l$ has ratio to the budget
+tending to $(3/8)^2 = 9/64$ rather than to $0$, which degrades the
+bound from $2/3$ to $2 - 9/16 - 4/3 = 0.104$ and makes it
+vacuous once $D_0/T \ge 1/6$. The hypothesis $\varepsilon_0 > 0$ is
+therefore not cosmetic.
+
+\emph{What the constant is at accessible $q$.} Theorem~1.1 is a
+liminf statement: the proportion it delivers at a given $q$ is
+$H(\lambda(q))$ less the errors above, not $2/3$, and the approach to
+$2/3$ is governed by $\log\log q$ alone,
+$H(\lambda(q)) = 2/3 - (2/3)/\log\log q + O((\log\log q)^{-2})$. It is
+correspondingly slow: $H(\lambda(q)) \ge 0.5$ needs
+$\log\log q \ge 5.37$ ($q \ge 10^{93.5}$); $H(\lambda(q)) \ge 0.6044$,
+the value of Sono's conductor-averaged theorem, needs
+$\log\log q \ge 12.15$ ($q \ge 10^{81905}$; the exact requirement is
+$\log_{10} q \ge 81904.13$); and
+$H(\lambda(q)) \ge 2/3 - 0.01$ needs $\log\log q \ge 68.16$, i.e.\
+$q \ge 10^{10^{29.24}}$ (the exact requirement is
+$\log_{10} q \ge 1.7276\cdot10^{29} = 10^{29.238}$). At $q_0(\varepsilon_0)$ itself the effective
+proportion is therefore far below $2/3$: the constant $2/3$ is the
+limit, and what $q_0$ provides is that the statement is
+non-vacuous. The
+$5/6$ distinct-zero variant approaches its constant twice as fast,
+$5/6 - H_{\mathrm{dist}} = (1/3)/\log\log q + O((\log\log q)^{-2})$,
+and is vacuous only for $\lambda \le (9-\sqrt{69})/2 = 0.3467$.
+
+\emph{Robustness in $T$ (the $T$-range audit).}
+Section~\ref{sec:setup} fixes $T := (\log q)^{2+\varepsilon_0}$ and
+every numerical threshold above is computed at that exact value; the
+proof, however, does not consume the exact value, and the class
+actually covered is a range: for every fixed
+$\varepsilon > 0$ and every constant $A \ge 2 + \varepsilon$, the
+conclusion of Theorem~1.1 holds, with the same $O(1/\log\log q)$
+rate, uniformly over every choice $T = T(q)$ with
+$(\log q)^{2+\varepsilon} \le T \le (\log q)^A$, the threshold $q_0$
+and the implied constants now depending on $(\varepsilon, A)$; the
+slack parameter written $\varepsilon_0$ in $D_0$ stays any fixed
+positive constant --- its coincidence with the exponent of $T$ is
+notational, and the two roles are independent. In particular the
+constant-factor class $T \asymp (\log q)^{2+\varepsilon_0}$ is
+covered. The audit behind this paragraph (in the repository) finds
+that
+$T$ enters the chain only through three gates, each range-tolerant.
+\emph{(a) The density scale:} every lemma is stated in
+$l = \log(qT/2\pi)$, and across the whole range
+$l = \log q + O_A(\log\log q)$ --- an additive perturbation absorbed
+by every $l$-generic bound; the tail (Lemma~\ref{lem:tail},
+Corollary~\ref{cor:tail}) reads $T$ only through $l$ and through the
+split at condition A6's $D_0 \le T$, which needs only $T \gg l^2$,
+and condition A7 reads it through $l$ alone. \emph{(b) The divisions by the budget $Tl$:}
+Lemma~\ref{lem:offdiag} is already stated with exactly the
+lower-range hypothesis $T \ge (\log q)^{2+\varepsilon}$ (its
+counting is uniform in $T \ge 1$); the off-diagonal rate generalizes
+to $2\pi(\log qX)^3/(Tl) \le 16\pi(1+o(1))(\log q)^{-\varepsilon}$,
+and the buffer $4D_0/T$, the trace error $4l/T$
+(Lemma~\ref{lem:trace}, Step~2) and Appendix~B.6's ratio
+$\asymp (\log T)(\log L)/T \le
+A(\log\log q)^2(\log q)^{-(2+\varepsilon)}$ are decreasing in $T$
+and controlled at the lower endpoint --- this is where the constants
+of a $\asymp$-class are absorbed. \emph{(c) The two upper-side
+constraints:} condition A5 ($X < q/2$) is exactly
+$\log T < l/\log\log q + \log\pi$, satisfied for
+$T \le (\log q)^A$ once $\ell > A(\log\log q)^2(1+o(1))$ --- indeed
+for every $\log T = o(\log q/(\log\log q)^2)$, far beyond polylog
+--- and Lemma~\ref{lem:trace}, Step~4's
+$\sqrt X/q \le q^{-1/2}T^{1/2}$ needs only $T = q^{o(1)}$. The
+estimates of Section~\ref{sec:gaps} are $T$-generic in the same
+sense --- Appendix~B.6
+carries $\log T$ as a named factor, and the side condition of the
+diagonal import (Lemma~\ref{lem:diag}) is
+$T^2 \gg \ell_{1,\chi}$ --- and the Montgomery--Taylor variant of
+Appendix~\ref{app:mt} inherits the identical class, its D.6 ledger
+being $T$-free. What does move with $T$ is the admissibility table:
+its $q_0(\varepsilon_0)$ values are quoted at the exact
+$T := (\log q)^{2+\varepsilon_0}$, and replacing $T$ by $cT$
+multiplies the binding A8 term by $1/c$ --- moving $\log q_0$ by the
+factor $c^{-1/\varepsilon_0}$ where A8 binds --- while entering A7
+only through $l \to l + \log c$; the thresholds are not recomputed
+here.
+
+\begin{corollary}[prime-conductor bridge]\label{cor:bridge}
+Let $W \ge 0$ be supported in $[1,2]$, and for each prime $q$ let
+$(T_q, 2T_q]$ be the window of Theorem~1.1 for that modulus.
+Then, as $Q \to \infty$,
+\[
+\sum_{q \text{ prime}} W\!\Bigl(\frac qQ\Bigr)
+\sum_{\chi \ne \chi_0 \, (q)} N^{s}_{0,\chi}(T_q, 2T_q)
+\;\ge\;
+\Bigl(\tfrac23 - O\bigl(\tfrac{1}{\log\log Q}\bigr)\Bigr)
+\sum_{q \text{ prime}} W\!\Bigl(\frac qQ\Bigr)
+\sum_{\chi \ne \chi_0 \, (q)} N_\chi(T_q, 2T_q),
+\]
+and the same inequality holds with $W(q/Q)$ replaced by
+$\mathbf 1_{q \le Q}$ (raw-count sums over all primes $q \le Q$;
+this reading provides the closest raw-count analogue within the
+prime-conductor subfamily). The $5/6$
+distinct-zero statement of Theorem~1.1 aggregates identically.
+Throughout, $\varepsilon_0$ of Section~\ref{sec:setup} is fixed
+and enters via $T_q$ and the threshold $q_0$: the $W$-weighted form
+requires $Q > q_0(\varepsilon_0)$, since $W$ is supported in $[1,2]$
+and hence $q \ge Q$ on the support, while the unweighted form,
+which splits at $\sqrt Q$, requires $Q > q_0(\varepsilon_0)^2$.
+\end{corollary}
+
+\begin{proof}
+Write $A_q := \sum_{\chi \ne \chi_0} N^s_{0,\chi}(T_q,2T_q)$
+and $B_q := \sum_{\chi \ne \chi_0} N_\chi(T_q,2T_q)$, both
+$\ge 0$. Theorem~1.1 gives $A_q \ge (\tfrac23 -
+\varepsilon_q) B_q$ for $q \ge q_0$, with $\varepsilon_q \le
+C/\log\log q$ for a constant uniform in $q$ (Table~4 of
+Section~\ref{sec:assembly}; ``uniform'' here means a single
+function $\varepsilon(q) \to 0$ with no hidden dependence on
+$\lambda$ or the character — the table argues $q$-freeness, not a
+numerical constant). Aggregation: for any weights $w_q \ge 0$,
+\[
+\sum_q w_q A_q \;\ge\; \tfrac23 \sum_q w_q B_q
+- \bigl(\sup_{w_q > 0} \varepsilon_q\bigr) \sum_q w_q B_q,
+\]
+with implied constant uniform in the weight. The corollary's display
+is written in raw character
+sums --- $A_q$ and $B_q$ are the unnormalised sums over $\chi \ne
+\chi_0$ just defined --- so the aggregation
+weight is $w_q = W(q/Q)$ throughout this proof; the
+per-modulus-average reading is discussed in the closing remark.
+On the support of $W$ one has $q \ge Q$,
+so $\sup \varepsilon_q \le C/\log\log Q$, and $Q > q_0$ already puts
+every modulus in the support above the threshold. For the unweighted
+version, split at $\sqrt Q$: per modulus the family carries
+$\asymp q\,(\log q)^{3+\varepsilon_0}$ zeros ($q-2$ characters,
+$\asymp T_q \log(qT_q)$ zeros each), so the moduli $q \le \sqrt Q$
+contribute $\ll Q^{1+o(1)}$ against a total $\gg Q^{2-o(1)}$ and,
+since $A_q, B_q \ge 0$, are discarded at a relative cost
+$O(Q^{-1+o(1)})$, far below the main error. Above $\sqrt Q$ the
+threshold is absorbed
+($q > \sqrt Q > q_0$ for $Q > q_0^2$) and
+$\log\log \sqrt Q = \log\log Q - \log 2$, so the
+rate does not degrade. If Theorem~1.1's rate is
+weakened to a bare $o(1)$, the corollary's rate weakens to $o(1)$
+with the aggregation unchanged.
+\end{proof}
+
+\begin{remark}[what the bridge does and does not say]
+Corollary~\ref{cor:bridge} places the result in the
+conductor-averaged \emph{normalization} of
+Conrey--Iwaniec--Soundararajan and Sono, restricted to the
+subfamily of prime conductors (both parities of characters
+included). It neither follows from nor competes with their
+full-family theorems: a full-family average controls no individual
+subfamily, so their $56\%$--$60.44\%$ says nothing about prime
+conductors specifically, and our $2/3$ says nothing about the full
+conductor family — whose treatment by the present method would
+require the family trace and second moment over composite moduli
+(where imprimitive characters enter). Two further points. The
+first is a matter of representation: the display above is in raw
+character sums, and there the aggregation weight is $w_q = W(q/Q)$;
+it is only when the inner sums are read as per-modulus averages that
+the weight becomes $W(q/Q)(q-2)$, each modulus entering with its
+character count, which is the Conrey--Iwaniec--Soundararajan
+convention and the sense in which the placement above is the
+standard one. The same inequality, written two ways; the proof
+uses the first. The second is that the
+windows are per-conductor ($T_q = (\log q)^{2+\varepsilon_0}$),
+not a single common $t$-window across the family. On the support of
+$W$ this is immaterial ($T_q/T_Q = 1 + O(1/\log Q)$, far below the
+$1/\log\log Q$ error); in the unweighted version $T_q$ spans a
+bounded factor between $q \approx \sqrt Q$ and $q \approx Q$, so
+the aggregate is a ratio of sums over non-aligned windows —
+mathematically fine, but not literally a common-window family
+proportion as displayed. By the $T$-range audit above, Theorem~1.1
+holds
+for every $T$ with $(\log q)^{2+\varepsilon} \le T \le (\log q)^A$
+— a window hypothesis of the same \emph{shape} as the comparison
+class's $(\log Q)^6 \le T \le (\log Q)^A$ — and the
+corollary therefore admits a common-window variant: fix one
+$T = T(Q)$ with $(\log Q)^{2+\varepsilon} \le T \le (\log Q)^A$ and
+replace every $(T_q, 2T_q]$ by the common $(T, 2T]$; on the support
+of $W$ the common $T$ lies in
+$[(\log q)^{2+\varepsilon'}, (\log q)^A]$ for any fixed
+$\varepsilon' < \varepsilon$ once $Q$ is large in terms of
+$(\varepsilon, \varepsilon', A)$, and in the unweighted form the
+same holds above the $\sqrt Q$ split with $A + 1$ in place of $A$
+at the bottom of the range. The displayed corollary is kept in its
+per-conductor form, which is the form the proof above establishes.
+Alignment does not affect the family axis — the comparison class
+averages over all conductors, this corollary over prime conductors
+only — and the position of the polylog window relative to the
+fixed-modulus and conductor-averaged literatures is set out in the
+positioning paragraph of the extended summary and in
+Section~\ref{sec:prior}.
+\end{remark}

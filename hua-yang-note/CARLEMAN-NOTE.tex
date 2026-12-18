@@ -1,0 +1,1106 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% --- notation, following Hua--Yang arXiv:2608.16034v2 throughout ---
+\newcommand{\HY}[1]{HY\,#1}                 % references into their paper
+\newcommand{\Hh}{\mathcal{H}}               % H = TQ
+\newcommand{\Kk}{\mathcal{K}}               % lattice index set
+\newcommand{\Nn}{\mathcal{N}}               % zero counts
+\newcommand{\Jj}{\mathcal{J}}               % their variational functional J(v)
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\CMT}{C_{\mathrm{MT}}}
+\newcommand{\Cc}{\mathcal{C}}               % the Carleman class
+\newcommand{\Om}{\Omega}                    % suppression exponent Omega(D)=D/log^2(2+D)
+                                            % (Phi is taken: HY (2.14) uses Phi for the
+                                            % transform of phi^2, so we write Omega here)
+
+\title{A Carleman window class for the height floor in\\
+Hua--Yang, arXiv:2608.16034:\\
+\large explicit cutoffs, the Fourier--Laplace estimate,\\
+and the modified Proposition~9.2}
+\author{Fredrik Pr\"uzelius}
+\date{25 August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+In referee correspondence on \cite{HY} we proposed replacing the Gevrey
+window class $G^{\mathfrak{s}}_c$ of \HY{\S2.2} by a Carleman class with
+weight sequence $M_m = m!\,(\log(m+2))^{2m}$, lowering the height floor
+of \HY{Theorem 2.1} from $T \ge (\log Q)^{1+\eta}/Q$ to
+$T \ge (\log Q)(\log\log Q)^{2+\eta}/Q$ with the constants $\CMT$ and
+$C_d$ unchanged.  This note supplies the complete details the authors
+asked for: the explicit cutoff construction (\S3), the modified
+Fourier--Laplace sampled-vector estimate replacing \HY{Lemma 9.1}
+(\S4), and the modified proof of \HY{Proposition 9.2} including the
+interlock and the Siegel-zero coverage (\S5), together with the class
+facts that keep \HY{\S11} verbatim (\S2), the two changed rows of the
+\HY{\S12} table (\S6), and an explicit statement of what is proved
+here, what is imported, what is machine-verified, and where our
+confidence is weakest (\S7).  Notation is that of \cite{HY} throughout;
+references of the form \HY{(9.2.4)} point into that paper.
+\end{abstract}
+
+\section{Statement and scope of the modification}\label{sec:statement}
+
+Throughout, $q$ is an odd prime, $Q = \log q$, $\Hh = TQ$,
+$I = (T, 2T]$, and $\eta, A_0, \lambda, \theta$ and the window are
+fixed before $q \to \infty$, exactly as in \HY{\S2}.  The result is:
+
+\begin{theorem}[\HY{Theorem 2.1} with a lower floor]\label{thm:main}
+For every fixed $\eta > 0$ and $A_0 > 0$, uniformly for all $T$
+satisfying
+\begin{equation}\label{eq:newrange}
+\frac{(\log Q)(\log\log Q)^{2+\eta}}{Q} \;\le\; T \;\le\; Q^{A_0},
+\end{equation}
+the conclusions \HY{(2.4)}, \HY{(2.4a)} and \HY{(2.5)} hold verbatim:
+\[
+\frac{\Nn^{s}_{0,q}}{\Nn_q} \ge \CMT - o_{\eta,A_0}(1), \qquad
+\frac{\Nn^{*}_{0,q}}{\Nn_q} \ge \CMT - o_{\eta,A_0}(1), \qquad
+\frac{\Nn_{d,q}}{\Nn_q} \ge C_d - o_{\eta,A_0}(1),
+\]
+with the same constants
+$\CMT = \tfrac32 - \tfrac{1}{\sqrt2}\cot\!\big(\tfrac{1}{\sqrt2}\big)$
+and $C_d = (1+\CMT)/2$, and
+$\Nn_q = \frac{qT\log q}{2\pi}\{1 + o_{\eta,A_0}(1)\}$.
+\end{theorem}
+
+In physical height the floor \eqref{eq:newrange} reads
+$T \ge (\log\log q)(\log\log\log q)^{2+\eta}/\log q$, replacing
+$(\log\log q)^{1+\eta}/\log q$.  The parameter $\eta$ survives only as
+the margin $(\log\log Q)^{\eta}$; the coupling
+$\mathfrak{s} = 1 + \eta/2$ between the window class and the floor
+disappears, because the class defined in \S\ref{sec:class} below is one
+fixed class for all $\eta$.
+
+\subsection*{What changes and what does not}
+
+The proof of Theorem~\ref{thm:main} is the proof of \cite{HY} with the
+following, and only the following, modifications.
+
+\begin{enumerate}
+\item[(a)] \textbf{\HY{\S2.2}.}  The line
+``$\mathfrak{s} = 1 + \eta/2$'' and the class
+$G^{\mathfrak{s}}_c((-1/2,1/2))$ with \HY{(2.5.1)} are replaced by the
+Carleman class $\Cc_c((-1/2,1/2))$ of
+Definition~\ref{def:class}; in \HY{(2.6)} one requires
+$0 \ne \psi \in \Cc_c((-1/2,1/2))$, real and even.  The closing
+sentence of \HY{\S2.2} becomes ``$B$ is fixed after the Carleman window
+and before $q$ tends to infinity.''  Cosmetically, the display
+$d \gg_{\eta,\lambda,\theta} (\log Q)^{1+\eta}$ in \HY{(2.13)} and
+\HY{(5.4)} becomes $d \gg (\log Q)(\log\log Q)^{2+\eta}$.
+\item[(b)] \textbf{\HY{Lemma 9.1}} is replaced by
+Lemma~\ref{lem:sampled} below: the decay
+$\exp[-c\{L\dist(r,J)\}^{1/\mathfrak{s}}]$ becomes
+$\exp[-c\,\Om(L\dist(r,J))]$ with
+$\Om(D) = D/\log^2(2+D)$, and the optimization over the number of
+integrations by parts changes accordingly.
+\item[(c)] \textbf{\HY{Proposition 9.2}.}  The statement
+\HY{(9.2.1)} is unchanged.  In the proof, the definitions
+$\alpha = 1/\mathfrak{s}$, $\beta = (1+\eta)/\mathfrak{s}$ and the
+display ``$\Hh^{\alpha} \ge (\log Q)^{\beta}$, $\beta > 1$'' are
+replaced by the interlock \eqref{eq:interlock} and
+Lemma~\ref{lem:floor}; the four-piece local/remote, near-line/far-line
+structure, the margins \HY{(9.2.2)}, the count \HY{(9.2.3)}, the remote
+separation \HY{(9.2.6)}, and the Siegel-zero sentence are unchanged
+(\S\ref{sec:prop92}).
+\item[(d)] \textbf{\HY{\S11}.}  The Gevrey cutoffs
+$g_{\mathfrak{s}}, \Theta_{\mathfrak{s}}, \zeta_n$ on \HY{p.~30},
+together with the Fa\`a di Bruno estimate, are replaced by the
+box-convolution cutoffs of Proposition~\ref{prop:cutoff}, which have
+the same support, plateau, range and parity.  Everything else in
+\HY{\S11} --- the Euler equation, the extremizer \HY{(11.2)}, the value
+\HY{(11.3)}, the convexity argument, the convergence
+$a(v_n), b(v_n), \Jj(v_n) \to$ optimum, and the passages
+\HY{(11.4)--(11.5)} --- is verbatim (Proposition~\ref{prop:s11}).  This
+is what preserves $\CMT$ and $C_d$.
+\item[(e)] \textbf{\HY{\S12}.}  The two exterior-tail rows of the table
+and the closing paragraph change as recorded in \S\ref{sec:table};
+every other row is untouched.
+\item[(f)] \textbf{Floor and standing-assumption housekeeping.}  In
+the justification of \HY{(3.4)} and in the proof of
+\HY{Proposition 7.2}, the old-floor comparison
+$O((TQ)^{-1}) \ll (\log Q)^{-1-\eta}$ becomes
+$O(\Hh^{-1}) \le (\log Q)^{-1}(\log\log Q)^{-2-\eta} = o(1)$.  The
+standing-assumption displays opening \HY{\S5} and \HY{\S8}, and the
+window hypothesis of \HY{Proposition 2.3}, read
+$0 \ne \psi \in \Cc_c((-\tfrac12,\tfrac12))$, real and even, in place
+of $\psi \in G^{\mathfrak{s}}_c$, $\mathfrak{s} = 1 + \eta/2$.
+\end{enumerate}
+
+Nothing else changes.  \HY{\S\S3--8} and \HY{\S10} use the window only
+through: $\psi \in C^\infty_c((-1/2,1/2))$, real, even, $\psi \ne 0$;
+the functionals $a, b, \Jj$ of $v = \psi^2$; and the polynomial
+envelope \HY{(5.8)}, which holds for every $C^\infty_c$ window (``for
+every $A>0$, repeated integration by parts'', \HY{p.~16}).  In particular the counting and deletion input (\HY{\S3}), the
+Poisson--Gabor layer and both moments (\HY{\S\S5--7}), the rank--trace
+certificate (\HY{\S8}), and the assembly (\HY{\S10}) are imported with
+no change beyond the substitutions recorded in (f), as are the
+polarization identity \HY{(9.1)}, the unit-shell count \HY{(9.2)}, and
+the definition \HY{(9.4)} of $E_\chi$.  The
+completeness of this enumeration is discussed honestly in
+\S\ref{sec:status}.
+
+\section{The window class}\label{sec:class}
+
+\begin{definition}\label{def:class}
+For $m \ge 0$ put
+\begin{equation}\label{eq:Mm}
+M_m \;=\; m!\,\big(\log(m+2)\big)^{2m}, \qquad M_0 = 1 .
+\end{equation}
+For $C, R > 0$ let $\Cc(C,R)$ be the set of $f \in C^\infty(\mathbb R)$
+with $\|f^{(m)}\|_\infty \le C R^m M_m$ for all $m \ge 0$, and let
+\[
+\Cc_c\big((-\tfrac12,\tfrac12)\big)
+\;=\;
+\Big\{\, \psi \in C^\infty_c(\mathbb R) :
+\supp\psi \subset (-\tfrac12,\tfrac12), \
+\psi \in \Cc(C_\psi, R_\psi) \text{ for some } C_\psi, R_\psi > 0 \,\Big\}.
+\]
+This replaces \HY{(2.5.1)}: the Gevrey weight $(m!)^{\mathfrak{s}}$ is
+replaced by $M_m$.  Since $M_m \le C_{\mathfrak{s}}(m!)^{\mathfrak{s}}$
+eventually for every $\mathfrak{s} > 1$, the constraint is
+\emph{tighter} and the class is \emph{smaller}:
+\[
+\{\text{analytic near } [-\tfrac12,\tfrac12]\}
+\;\subset\; \Cc \;\subset\; G^{\mathfrak{s}}
+\quad\text{for every } \mathfrak{s} > 1
+\]
+(the first inclusion on a real neighbourhood of
+$[-\tfrac12,\tfrac12]$, in the sense of Lemma~\ref{lem:analytic}; the
+second as classes on $\mathbb R$, by $M_m \le
+A_{\mathfrak{s}}(m!)^{\mathfrak{s}}$ uniformly in $m$ --- see
+\S\ref{sec:status}).
+Every window admissible here is admissible in \cite{HY} for every
+$\eta$; the gain is the stronger Fourier--Laplace decay available to
+the smaller class (\S\ref{sec:FL}), and the nontrivial point --- the
+reason the Gevrey classes are used at all --- is that the smaller
+class still contains cutoffs.  That is Remark~\ref{rem:DC} in general
+and Proposition~\ref{prop:cutoff} explicitly.
+\end{definition}
+
+\begin{lemma}[algebra property]\label{lem:algebra}
+If $f \in \Cc(C_f, R_f)$ and $g \in \Cc(C_g, R_g)$, then
+$fg \in \Cc\big(C_f C_g,\, 2\max(R_f, R_g)\big)$.
+\end{lemma}
+
+\begin{proof}
+Since $\log$ is increasing, for $0 \le j \le m$,
+\begin{equation}\label{eq:logmono}
+\big(\log(j+2)\big)^{2j}\big(\log(m-j+2)\big)^{2(m-j)}
+\;\le\;
+\big(\log(m+2)\big)^{2j}\big(\log(m+2)\big)^{2(m-j)}
+\;=\;
+\big(\log(m+2)\big)^{2m},
+\end{equation}
+Hence, by Leibniz,
+\begin{align*}
+\|(fg)^{(m)}\|_\infty
+&\le \sum_{j=0}^{m}\binom{m}{j}\|f^{(j)}\|_\infty\|g^{(m-j)}\|_\infty
+\\
+&\le C_f C_g \max(R_f,R_g)^m \sum_{j=0}^{m}\binom{m}{j}\,
+j!\,(m-j)!\;\big(\log(m+2)\big)^{2m},
+\end{align*}
+using \eqref{eq:logmono} in each term.  The sum has $m+1 \le 2^m$
+equal terms $m!\,(\log(m+2))^{2m} = M_m$, whence
+$\|(fg)^{(m)}\|_\infty \le C_f C_g\,(2\max(R_f,R_g))^m M_m$.
+\end{proof}
+
+\begin{lemma}[contains the analytic functions]\label{lem:analytic}
+Let $r > 0$ and let $f$ be bounded and holomorphic on the open
+$r$-neighbourhood
+$U_r = \{z : \dist(z, [-\tfrac12,\tfrac12]) < r\}$ of
+$[-\tfrac12,\tfrac12]$ in $\mathbb C$.  Then the restriction of $f$ to
+a real neighbourhood of $[-\tfrac12,\tfrac12]$ satisfies
+$\|f^{(m)}\|_{\infty,[-1/2,1/2]} \le C_f\, (2/r)^m\, M_m$ with
+$C_f = \sup_{U_r}|f|$; in particular any function analytic near
+$[-\tfrac12,\tfrac12]$ lies in $\Cc(C_f, 2/r)$ there.
+\end{lemma}
+
+\begin{proof}
+Cauchy's estimate on the disc of radius $r/2$ about $s \in [-1/2,1/2]$
+gives $|f^{(m)}(s)| \le C_f\, m!\,(2/r)^m$, and $m! \le M_m$ because
+$(\log(m+2))^{2m} \ge 1$ for all $m \ge 0$ ($= 1$ at $m = 0$, and
+$\log(m+2) \ge \log 3 > 1$ for $m \ge 1$).
+\end{proof}
+
+\begin{remark}[position in the Denjoy--Carleman scale]\label{rem:DC}
+Since $M_{m+1}/M_m = (m+1)(\log(m+3))^{2(m+1)}/(\log(m+2))^{2m}
+\ge (m+1)\log^2(m+3)$, one has
+\[
+\sum_{m\ge0} \frac{M_m}{M_{m+1}}
+\;\le\; \sum_{m\ge0} \frac{1}{(m+1)\log^2(m+3)} \;<\; \infty .
+\]
+By the Denjoy--Carleman theorem (see \cite[\S\S1.3--1.4]{Hor}) the
+class therefore contains nonzero compactly supported functions; the
+convergence of this sum is exactly what fails for $M_m = m!$
+(quasianalyticity) and what holds with room for
+$(m!)^{\mathfrak{s}}$, $\mathfrak{s} > 1$.  We record this only for
+orientation: the theorem is invoked nowhere.  Section~\ref{sec:cutoff}
+constructs the needed cutoffs explicitly, with computed constants,
+which is what the quantitative estimates require anyway.
+\end{remark}
+
+\subsection{Why \HY{\S11} runs verbatim}\label{subsec:s11}
+
+The only place \HY{\S11} touches the window class is the construction
+of the cutoffs $\zeta_n$ and the verification
+$\psi_n = (v^*_\lambda)^{1/2}\zeta_n \in G^{\mathfrak{s}}_c$.  We
+replace exactly that.
+
+\begin{proposition}[\HY{\S11} compatibility]\label{prop:s11}
+Let $\zeta_n$ ($n \ge 5$) be the cutoffs of
+Proposition~\ref{prop:cutoff} with $\delta = \tfrac1{2n}$,
+$p = \tfrac12 - \tfrac3{2n}$, so that $\zeta_n$ is even,
+$0 \le \zeta_n \le 1$,
+$\supp \zeta_n \subseteq [-\tfrac12+\tfrac1n, \tfrac12-\tfrac1n]$, and
+$\zeta_n = 1$ on $[-\tfrac12+\tfrac2n, \tfrac12-\tfrac2n]$ --- the same
+support, plateau, range and parity as \emph{HY's} $\zeta_n$ on
+\emph{\HY{p.~30}}.  Set $\psi_n = (v^*_\lambda)^{1/2}\zeta_n$ with
+$v^*_\lambda(s) = \cos(\sqrt2\,\lambda s)$ as in \emph{\HY{(11.2)}}.
+Then:
+\begin{enumerate}
+\item[(i)] $\psi_n \in \Cc_c((-\tfrac12,\tfrac12))$, real and even,
+$\psi_n \ne 0$; explicitly
+$\psi_n \in \Cc\big(2,\, 4n/c_0\big)$ with $c_0$ as in
+\eqref{eq:c0}.
+\item[(ii)] With $v_n = \psi_n^2 = v^*_\lambda \zeta_n^2$:
+$v_n \to v^*_\lambda$ in $L^1 \cap L^2$, hence
+$a(v_n) \to a(v^*_\lambda)$, $b(v_n) \to b(v^*_\lambda)$,
+$\Jj(v_n) \to \Jj(v^*_\lambda)$ and
+$c_\lambda(v_n) \to c^*_\lambda$, the supremum \emph{\HY{(11.3)}}.
+\item[(iii)] Consequently \emph{\HY{Proposition 11.1}} and the passage
+\emph{\HY{(11.4)--(11.5)}} hold with the class $\Cc_c$ in place of
+$G^{\mathfrak{s}}_c$, with the same constants $\CMT$ and $C_d$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) On the real interval, $v^*_\lambda(s) = \cos(\sqrt2\lambda s) > 0$
+for $|s| \le \tfrac12$ since
+$\sqrt2\lambda/2 \le \sqrt2/2 = 0.708\ldots < \pi/2$; the nearest real
+zero of $v^*_\lambda$ is at $|s| = \pi/(2\sqrt2\lambda) \ge
+\pi/(2\sqrt2) = 1.1107\ldots$ for $\lambda \le 1$.  On the
+$r$-neighbourhood $U_r$ with $r = \tfrac12$, every point has
+$|{\Re z}| \le 1 < 1.1107$, and for $z = s+it$,
+\[
+\Re \cos(\sqrt2\lambda z)
+= \cos(\sqrt2\lambda s)\cosh(\sqrt2\lambda t) > 0 ,
+\]
+so $\cos(\sqrt2\lambda z)$ takes values in the right half-plane and the
+principal square root $(v^*_\lambda)^{1/2}$ is holomorphic and bounded
+on $U_{1/2}$, with
+$\sup_{U_{1/2}}|(v^*_\lambda)^{1/2}|
+\le \cosh(\sqrt2/2)^{1/2} \le 1.13 \le 2$.
+By Lemma~\ref{lem:analytic}, $(v^*_\lambda)^{1/2} \in \Cc(2, 4)$ on
+$[-\tfrac12,\tfrac12]$.  Proposition~\ref{prop:cutoff}(iv) gives
+$\zeta_n \in \Cc(1, 2n/c_0)$, and $2n/c_0 \ge 10/c_0 > 4$ for
+$n \ge 5$, so Lemma~\ref{lem:algebra} yields
+$\psi_n \in \Cc(2, 4n/c_0)$.
+\emph{One point of care.}  Lemma~\ref{lem:algebra} is stated for
+functions in the class on the whole real line, whereas $(v^*_\lambda)^{1/2}$
+lies in $\Cc(2,4)$ only on $[-\tfrac12,\tfrac12]$ --- indeed
+$\cos(\sqrt2\lambda s)$ changes sign outside a neighbourhood of that
+interval, so the square root is not globally defined.  The application
+is nonetheless legitimate: $\supp\zeta_n \Subset (-\tfrac12,\tfrac12)$,
+the Leibniz estimate in the proof of Lemma~\ref{lem:algebra} is
+pointwise, and every derivative of $\psi_n$ vanishes off
+$\supp\zeta_n$.  The product bound therefore holds at every real
+point, which is what $\psi_n \in \Cc(2,4n/c_0)$ asserts.  Support, parity, realness and
+nonvanishing are clear ($\psi_n = (v^*_\lambda)^{1/2} > 0$ on the
+plateau, which is nonempty for $n \ge 5$).
+
+(ii) This is \emph{exactly} the argument on \HY{p.~31} and uses no
+property of the class: $0 \le v_n \le v^*_\lambda$ pointwise, and
+$v_n = v^*_\lambda$ off two intervals of total length $\le 4/n$, so
+$\|v_n - v^*_\lambda\|_{L^1}, \|v_n - v^*_\lambda\|_{L^2}^2 \le
+\|v^*_\lambda\|_\infty^2\,(4/n) \to 0$; $a$ and $b$ are continuous
+along this convergence, and $\Jj$ by HY's own display
+$|\Jj(f) - \Jj(g)| \le \|f-g\|_{L^1}(\|f\|_{L^1} + \|g\|_{L^1})$
+(valid since $|s-t| \le 1$).  Since
+$b(v^*_\lambda) + \lambda^2\Jj(v^*_\lambda) > 0$, the quotient
+$c_\lambda(v_n)$ converges to $c_\lambda(v^*_\lambda) = c^*_\lambda$.
+
+(iii) The proof of \HY{Proposition 11.1} uses only: fix
+$\eta, A_0, \lambda$, take $\varepsilon > 0$, choose $\theta$, then
+choose \emph{one} window from the approximating sequence with
+$c_\lambda(v_n)$ within $\varepsilon$ of the supremum, and apply
+\HY{Proposition 2.3} for that fixed window.  With the class $\Cc_c$,
+\HY{Proposition 2.3} holds because its four inputs hold: \HY{\S3},
+\HY{\S\S5--7} and \HY{\S8} are class-insensitive as recorded in
+\S\ref{sec:statement}, and the tail input \HY{Proposition 9.2} is
+Proposition~\ref{prop:tail} below.  The order of limits ($q \to \infty$
+first, for fixed data; then $\theta \downarrow 0$; then the window
+along $n$; finally $\lambda \uparrow 1$) is exactly HY's, and no
+auxiliary parameter depends on $q$ or $T$.  The endpoint computation
+\HY{(11.4)--(11.5)} is arithmetic in $c^*_1$ and is untouched; hence
+$\CMT$ and $C_d$ are unchanged.
+\end{proof}
+
+\section{The cutoff construction}\label{sec:cutoff}
+
+This is the construction communicated in our referee notes; it is of
+the type introduced by Ingham \cite{Ingham} and underlying the
+sufficiency half of the Denjoy--Carleman theorem
+\cite[\S1.4]{Hor}.  The specific weights, the normalizer $c_0$, and the
+constants below are from our repository \cite{Zenodo}, recomputed for
+this note (\S\ref{sec:status}).
+
+\begin{proposition}[box-convolution cutoff]\label{prop:cutoff}
+Fix $\delta > 0$ and $p > \delta$.  Put
+\begin{equation}\label{eq:c0}
+a_k = \frac{c_0\,\delta}{k\,\log^2(k+2)} \quad (k \ge 1),
+\qquad
+c_0 = \Big(\sum_{k\ge1} \frac{1}{k\log^2(k+2)}\Big)^{-1}
+    = 0.5296605\ldots,
+\end{equation}
+so that $\sum_{k\ge1} a_k = \delta$.  Let
+$\beta_k = (2a_k)^{-1}\mathbf 1_{[-a_k,a_k]}$, let
+$\mu = \beta_1 * \beta_2 * \cdots$ be the infinite convolution, and set
+\[
+\zeta \;=\; \mathbf 1_{[-p,\,p]} * \mu .
+\]
+Then:
+\begin{enumerate}
+\item[(i)] $\mu$ is a probability measure supported in
+$[-\delta,\delta]$;
+\item[(ii)] $\zeta \in C^\infty_c(\mathbb R)$, $\zeta$ is even,
+$0 \le \zeta \le 1$, $\supp\zeta \subseteq [-p-\delta,\, p+\delta]$,
+and $\zeta \equiv 1$ on $[-p+\delta,\, p-\delta]$;
+\item[(iii)] for every $m \ge 1$,
+\begin{equation}\label{eq:derivbound}
+\|\zeta^{(m)}\|_\infty \;\le\; \prod_{k=1}^{m} a_k^{-1};
+\end{equation}
+\item[(iv)] consequently
+\begin{equation}\label{eq:classbound}
+\|\zeta^{(m)}\|_\infty
+\;\le\; (c_0\delta)^{-m}\, m! \prod_{k=1}^m \log^2(k+2)
+\;\le\; (c_0\delta)^{-m}\, m!\,\big(\log(m+2)\big)^{2m},
+\end{equation}
+i.e.\ $\zeta \in \Cc\big(1, (c_0\delta)^{-1}\big)$.
+\end{enumerate}
+With $\delta = \tfrac1{2n}$ and $p = \tfrac12 - \tfrac3{2n}$
+($n \ge 5$) this produces the $\zeta_n$ of
+Proposition~\ref{prop:s11}, with
+$\zeta_n \in \Cc(1,\, 2n/c_0)$.
+\end{proposition}
+
+\begin{proof}
+(i) The partial convolutions $\nu_m = \beta_1 * \cdots * \beta_m$ are
+the laws of $S_m = \sum_{k\le m} a_k U_k$ with $U_k$ independent and
+uniform on $[-1,1]$.  Since $\sum a_k = \delta < \infty$, $S_m$
+converges uniformly (the tail is bounded by
+$\sum_{k>m} a_k \to 0$) to $S = \sum_k a_k U_k$, whose law $\mu$ is a
+probability measure supported in $[-\delta,\delta]$, and
+$\nu_m \to \mu$ weakly.
+
+(ii), support and plateau: $\zeta(x) = \mu([x-p,\, x+p])$.  If
+$|x| > p+\delta$ the interval misses $[-\delta,\delta]$, so
+$\zeta(x) = 0$ there, and hence $\supp\zeta \subseteq
+[-p-\delta,\, p+\delta]$, the support being closed; if
+$|x| \le p-\delta$ the interval contains $[-\delta,\delta]$, so
+$\zeta(x) = 1$.  Evenness follows since every $\beta_k$ and
+$\mathbf 1_{[-p,p]}$ is even, and $0 \le \zeta \le 1$ since $\mu$ is a
+probability measure.
+
+Smoothness and (iii): for $a > 0$ and $F$ bounded and continuous,
+$(\beta_a * F)(x) = (2a)^{-1}\int_{x-a}^{x+a} F$ is $C^1$ with
+\begin{equation}\label{eq:centraldiff}
+(\beta_a * F)'(x) = \frac{F(x+a) - F(x-a)}{2a}.
+\end{equation}
+For $m \ge 0$ write $\mu = \beta_1 * \cdots * \beta_m * \mu_{>m}$ with
+$\mu_{>m} = \beta_{m+1} * \beta_{m+2} * \cdots$, and put
+$H_m = \mathbf 1_{[-p,p]} * \mu_{>m}$, so that
+$\zeta = \beta_1 * \cdots * \beta_m * H_m$.  Each $H_m$ is Lipschitz
+(it is $\beta_{m+1} *$ a bounded function, so \eqref{eq:centraldiff}
+applies with a bounded difference quotient) and $0 \le H_m \le 1$ by
+the argument of the previous paragraph.  By induction on $j \le m$,
+using \eqref{eq:centraldiff} once per box,
+\[
+\zeta^{(j)}(x)
+= \prod_{k=1}^{j}(2a_k)^{-1}
+\sum_{\varepsilon \in \{\pm1\}^{j}}
+\Big(\prod_{i=1}^{j}\varepsilon_i\Big)\,
+\big(\beta_{j+1} * \cdots * \beta_m * H_m\big)
+\Big(x + \sum_{k=1}^{j}\varepsilon_k a_k\Big),
+\]
+each step legitimate because the convolved function remaining is
+continuous.  Taking $j = m$:
+\[
+\big|\zeta^{(m)}(x)\big|
+\;\le\; \prod_{k=1}^{m}(2a_k)^{-1}\cdot 2^m \cdot \sup|H_m|
+\;\le\; \prod_{k=1}^{m} a_k^{-1}.
+\]
+Since $m$ was arbitrary, $\zeta \in C^\infty$, and
+\eqref{eq:derivbound} holds.
+
+(iv): $\prod_{k\le m} a_k^{-1}
+= (c_0\delta)^{-m}\prod_{k\le m} k\log^2(k+2)
+= (c_0\delta)^{-m}\, m!\prod_{k\le m}\log^2(k+2)$, and
+$\log(k+2) \le \log(m+2)$ for $k \le m$.
+
+Finally, with $\delta = \tfrac1{2n}$, $p = \tfrac12 - \tfrac3{2n}$:
+$p + \delta = \tfrac12 - \tfrac1n$ and $p - \delta = \tfrac12 -
+\tfrac2n$, giving exactly the support and plateau of HY's $\zeta_n$,
+and $(c_0\delta)^{-1} = 2n/c_0$.
+\end{proof}
+
+\subsection*{The constant $c_0$}
+
+House rule: no constant without a computation.  Let
+$S_0 = \sum_{k\ge1} \frac{1}{k\log^2(k+2)}$ and
+$f(x) = \frac{1}{x\log^2(x+2)}$, which is decreasing.  Direct summation
+gives $\sum_{k\le 10^7} f(k) = 1.8259598\ldots$, and the tail is
+bracketed by
+\begin{align*}
+\frac{1}{\log(N+3)}
+= \int_{N+1}^{\infty}\frac{dx}{(x+2)\log^2(x+2)}
+&\;\le\; \sum_{k>N} f(k)
+\\
+&\;\le\; f(N+1) + \int_{N+1}^{\infty}\frac{dx}{x\log^2 x}
+= f(N+1) + \frac{1}{\log(N+1)}
+\end{align*}
+at $N = 10^7$, i.e.\ tail $\in [0.0620420,\, 0.0620421]$.  Hence
+$S_0 = 1.8880019 \pm 2\cdot10^{-7}$ and
+$c_0 = 1/S_0 = 0.5296605 \pm 10^{-7}$.  Only the lower bound
+$c_0 > 0.5296$ is ever used (it enters through the upper bound
+$R_{\zeta_n} = 2n/c_0 < 2n/0.5296$); the identity
+$\sum a_k = \delta$ holds exactly by the definition of $c_0$,
+independently of its decimal value.
+
+\section{The Fourier--Laplace estimate}\label{sec:FL}
+
+This section replaces \HY{Lemma 9.1}.  We keep HY's notation: the
+window is $\phi(u) = \psi(u/L)$ with $L = \lambda Q$, the Fourier
+convention is \HY{(2.11)} ($\widehat f(t) = \int f(u)e^{itu}\,du$), the
+lattice is $\tau_k = \tau_0 + 2\pi k/L$ with retained centres
+$\Kk = \{k : \tau_k \in J\}$, and for $z \in \mathbb C$ the sampled
+vector is $u(z) = \big(\widehat\phi(z - \tau_k)\big)_{k\in\Kk}$, so
+that the zero-side vectors of \HY{\S9} are $u(z_\rho)$ with
+$z_\rho = \gamma - i\delta$ as in \HY{(4.6)}.
+
+Throughout, the \emph{suppression exponent} is
+\begin{equation}\label{eq:Omega}
+\Om(D) \;=\; \frac{D}{\log^2(2+D)}, \qquad D \ge 0 .
+\end{equation}
+(HY use $\Phi = \widehat{\phi^2}$ in \HY{(2.14)}; we therefore write
+$\Om$, avoiding the collision.)
+
+\begin{lemma}[properties of $\Om$]\label{lem:Omega}
+\begin{enumerate}
+\item[(i)] $\Om$ is strictly increasing on $[0,\infty)$.
+\item[(ii)] $\Om(aD) \ge a\,\Om(D)$ for $0 \le a \le 1$, $D \ge 0$.
+\item[(iii)] $2\,\Om(\max(x,y)) \ge \Om(x) + \Om(y)$ for
+$x, y \ge 0$; in particular
+$2\,\Om(x+y) \ge \Om(x) + \Om(y)$, and
+$2\,\Om(xy) \ge \Om(x) + \Om(y)$ whenever $x, y \ge 1$.
+\item[(iv)] $\Om(D)/\log(2+D) \to \infty$; hence for every $c > 0$ and
+$A > 0$ there is $C_{A,c}$ with
+$e^{-c\,\Om(D)} \le C_{A,c}\,(2+D)^{-A}$ for all $D \ge 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) $\Om'(D) = \dfrac{h(D)}{(2+D)\log^3(2+D)}$ with
+$h(D) = (2+D)\log(2+D) - 2D$.  Then $h'(D) = \log(2+D) - 1$, so $h$
+decreases on $[0, e-2]$ and increases thereafter; its minimum is
+$h(e-2) = e - 2(e-2) = 4 - e > 0$.  Hence $\Om' > 0$.
+(A numerical corroboration: $\sup_{u>0} 2u/((2+u)\log(2+u)) =
+0.74673\ldots < 1$, attained near $u = 3.36$.)
+
+(ii) $\log^2(2+aD) \le \log^2(2+D)$.
+
+(iii) By (i), $\Om(\max(x,y)) \ge \max(\Om(x), \Om(y)) \ge
+\tfrac12(\Om(x)+\Om(y))$, and $x+y \ge \max(x,y)$, while
+$xy \ge \max(x,y)$ for $x, y \ge 1$.
+
+(iv) $\Om(D)/\log(2+D) = D/\log^3(2+D) \to \infty$; the stated
+consequence follows since
+$c\,\Om(D) - A\log(2+D) \to \infty$.
+\end{proof}
+
+\begin{lemma}[single-transform bound; replaces \HY{(9.1.3)}]
+\label{lem:single}
+Let $\psi \in \Cc(C_0, R_0)$ with $\supp\psi \subset
+(-\tfrac12,\tfrac12)$, and assume without loss of generality
+$R_0 \ge 1$.  Put
+\begin{equation}\label{eq:c1}
+c_1 = \frac{1}{3eR_0}, \qquad C_1 = e\,\big(C_0 + \|\psi\|_{L^1}\big).
+\end{equation}
+Then for all real $r, \delta, \tau$ and all $L > 0$,
+\begin{equation}\label{eq:singlebound}
+\big|\widehat\phi(r - i\delta - \tau)\big|
+\;\le\; C_1\, L\, e^{L|\delta|/2}\,
+\exp\!\big[-c_1\,\Om\big(L|r-\tau|\big)\big].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $\supp\psi \subset (-\tfrac12,\tfrac12)$ has length $\le 1$,
+$\|\psi^{(m)}\|_{L^1} \le \|\psi^{(m)}\|_\infty \le C_0 R_0^m M_m$.
+For $z \in \mathbb C$, $m$ integrations by parts (all boundary terms
+vanish) give
+$\widehat\psi(z) = (-1)^m (iz)^{-m}\int \psi^{(m)}(s)\,e^{izs}\,ds$,
+and $|e^{izs}| \le e^{|s|\,|\Im z|} \le e^{|\Im z|/2}$ on the support,
+so
+\[
+|\widehat\psi(z)| \;\le\; e^{|\Im z|/2}\,
+\min\Big\{ \|\psi\|_{L^1},\ \frac{C_0 R_0^m\, M_m}{|z|^m} \Big\}
+\qquad (m \ge 0).
+\]
+Scaling, $\widehat\phi(w) = L\,\widehat\psi(Lw)$ exactly.  With
+$w = r - i\delta - \tau$ one has $|\Im(Lw)| = L|\delta|$ and
+$|Lw| \ge L|r-\tau| =: D'$ (the modulus is at least the modulus of the
+real part; this is HY's ``the denominator may be weakened to
+$L|r-\tau|$'').  Hence
+\begin{equation}\label{eq:minbound}
+|\widehat\phi(r - i\delta - \tau)|
+\;\le\; L\, e^{L|\delta|/2}
+\min\Big\{ \|\psi\|_{L^1},\
+\frac{C_0 R_0^m\, m!\,(\log(m+2))^{2m}}{(D')^m} \Big\}.
+\end{equation}
+Choose $m = \lfloor c_1 \Om(D') \rfloor$.
+
+\emph{Case $m \ge 1$.}  Then, using $m! \le m^m$,
+\[
+\frac{C_0 R_0^m\, m!\,(\log(m+2))^{2m}}{(D')^m}
+\;\le\; C_0 \Big(\frac{R_0\, m\, \log^2(m+2)}{D'}\Big)^{m}.
+\]
+Since $c_1 \le \tfrac1{3e}$ and $\log^2(2+D') \ge \log^2 2 > 0.48$,
+\[
+m \;\le\; c_1\,\frac{D'}{\log^2(2+D')} \;\le\;
+\frac{1}{3e\cdot 0.48}\,D' \;<\; D',
+\]
+so $m + 2 < D' + 2$ and $\log^2(m+2) \le \log^2(2+D')$.  Therefore
+\[
+\frac{R_0\, m\, \log^2(m+2)}{D'}
+\;\le\; R_0\, c_1\,
+\frac{\log^2(m+2)}{\log^2(2+D')}
+\;\le\; R_0 c_1 = \frac{1}{3e} \;<\; e^{-1},
+\]
+whence the bracket in \eqref{eq:minbound} is at most
+$C_0\, e^{-m} \le C_0\, e\cdot e^{-c_1\Om(D')}$ (using
+$m > c_1\Om(D') - 1$).
+
+\emph{Case $m = 0$}, i.e.\ $c_1\Om(D') < 1$.  Then the trivial branch
+of the minimum gives
+$\|\psi\|_{L^1} \le \|\psi\|_{L^1}\, e \cdot e^{-c_1\Om(D')}$.
+
+In both cases \eqref{eq:singlebound} holds with
+$C_1 = e(C_0 + \|\psi\|_{L^1})$.
+\end{proof}
+
+\begin{lemma}[Carleman complex sampled-vector bound; replaces
+\HY{Lemma 9.1}]\label{lem:sampled}
+There exist constants $c, C > 0$, depending only on the fixed window
+and the lattice spacing, such that, uniformly for $r, \delta \in
+\mathbb R$,
+\begin{equation}\label{eq:911}
+\|u(r - i\delta)\|_2^2
+\;\le\; C\, L^2\, e^{L|\delta|}\,
+\exp\!\big[-c\,\Om\big(L\dist(r,J)\big)\big],
+\end{equation}
+and consequently
+\begin{equation}\label{eq:912}
+\|u(r - i\delta)\|_2\,\|u(r + i\delta)\|_2
+\;\le\; C\, L^2\, e^{L|\delta|}\,
+\exp\!\big[-c\,\Om\big(L\dist(r,J)\big)\big].
+\end{equation}
+One may take $c = c_1 = 1/(3eR_0)$ and $C = C_1^2\, C_2$ with
+\begin{equation}\label{eq:C2}
+C_2 \;=\; 2\sum_{j\ge0} e^{-c_1 \Om(2\pi j)} \;<\; \infty
+\end{equation}
+(finite by Lemma~\ref{lem:Omega}(iv); computed, $C_2 = 101.85$, when
+$R_0 = 1$).
+\end{lemma}
+
+\begin{proof}
+The scaled lattice points $L\tau_k$ have spacing $2\pi$.  Put
+$D = L\dist(r, J)$.  The retained centres $\tau_k \in J$ lie on at most
+two sides of $r$; on each side, order them by distance: the $j$-th
+nearest has scaled distance $\ge D + 2\pi j$ ($j \ge 0$), because the
+nearest one is at scaled distance $\ge D$ and consecutive points differ
+by $2\pi$.  (If $r \notin J$ all centres are on one side and the count
+is one-sided; if $r \in J$ then $D = 0$ and both sides occur; the bound
+below covers both.)  Squaring \eqref{eq:singlebound} and summing,
+\[
+\|u(r-i\delta)\|_2^2
+\;\le\; C_1^2 L^2 e^{L|\delta|}
+\sum_{k\in\Kk} \exp\!\big[-2c_1\Om(L|r - \tau_k|)\big]
+\;\le\; C_1^2 L^2 e^{L|\delta|}\cdot
+2\sum_{j\ge0} \exp\!\big[-2c_1\Om(D + 2\pi j)\big].
+\]
+By Lemma~\ref{lem:Omega}(iii),
+$2\Om(D + 2\pi j) \ge \Om(D) + \Om(2\pi j)$, so the sum is at most
+$e^{-c_1\Om(D)}\sum_{j\ge0} e^{-c_1\Om(2\pi j)}$, which proves
+\eqref{eq:911} with the stated constants.  Applying \eqref{eq:911} to
+both signs of $\delta$ and taking square roots proves \eqref{eq:912};
+this is HY's own final step.
+\end{proof}
+
+\begin{remark}\label{rem:comparison}
+Estimate \eqref{eq:911} is the exact analogue of \HY{(9.1.1)} with
+$\exp[-c\{L\dist(r,J)\}^{1/\mathfrak{s}}]$ replaced by
+$\exp[-c\,\Om(L\dist(r,J))]$.  Since
+$\Om(D) / D^{1/\mathfrak{s}} \to \infty$ for every fixed
+$\mathfrak{s} > 1$, the new bound is asymptotically stronger at every
+sufficiently large distance, for every Gevrey order; the price is
+that the window must lie in the smaller class, whose members (the
+cutoff-based windows of \S\S2--3) may carry a large constant $R_0$ ---
+fixed with the window, exactly as HY's constants are.  The statement is uniform in $r, \delta \in \mathbb R$ and
+holds for every $L > 0$; no lower bound on $L$ is used.
+\end{remark}
+
+\section{The modified Proposition 9.2}\label{sec:prop92}
+
+We now prove \HY{Proposition 9.2} for the Carleman window, in the new
+height range \eqref{eq:newrange}, following HY's proof piece by piece.
+Recall their objects: the good--bad decomposition and $\delta_0$ with
+$q^{\delta_0/24} = Q$ from \HY{Lemma 3.4}; for a zero
+$\rho = \tfrac12 + \delta_\rho + i\gamma$ (in the convention
+$z_\rho = \gamma - i\delta$ of \HY{(4.6)}) \emph{goodness} means
+$|\gamma| > q^{|\delta|/24}$ whenever $|\delta| \ge \delta_0$; $E_\chi$
+is the trace-norm sum over $\gamma \notin I$ as in \HY{(9.4)}.
+
+\begin{proposition}[good-character Carleman zero tail; replaces
+\HY{Proposition 9.2}]\label{prop:tail}
+Fix $B > 0$ after $\eta, A_0, \lambda, \theta, \psi$.  Uniformly for
+good characters and for $T$ satisfying \eqref{eq:newrange},
+\begin{equation}\label{eq:921}
+\Big\|\frac{E_\chi}{aL^2}\Big\|_1
+\;\ll_{\eta, A_0, B, \lambda, \theta, \psi}\; Q^{-B}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We follow \HY{pp.~26--28}; each numbered piece states explicitly
+whether it is changed or not.
+
+\emph{Block bound (replaces \HY{(9.3)}).}  By \eqref{eq:912} and
+$\|xy^*\|_1 = \|x\|_2\|y\|_2$, an on-line block or a full off-line
+orbit block of multiplicity $m$ contributes trace norm
+\begin{equation}\label{eq:93}
+\ll\; m\, L^2\, e^{L|\delta|}\,
+\exp\!\big[-c_1\,\Om\big(L\dist(\gamma, J)\big)\big],
+\end{equation}
+the orbit factor two absorbed in the implied constant, exactly as in
+HY.
+
+\emph{Absolute convergence (unchanged in substance).}  For fixed $q$:
+$|\delta| < \tfrac12$, the unit-shell count \HY{(9.2)} is
+$\ll \log(q(|t|+3))$, and by Lemma~\ref{lem:Omega}(iv) the factor
+$\exp[-c_1\Om(L\dist(\gamma,J))]$ decays faster than any fixed power of
+$|\gamma|$, so the trace-norm sum over all orbits converges and
+$E_\chi$ in \HY{(9.4)} is well defined.
+
+\emph{Margins (unchanged).}  For every exterior ordinate
+$\gamma \notin I$, \HY{(9.2.2)} holds:
+$\dist(\gamma, J) \ge \theta T$ and hence
+$L \dist(\gamma, J) \ge \lambda\theta\Hh$.  By
+Lemma~\ref{lem:Omega}(i)--(ii),
+\begin{equation}\label{eq:margintrans}
+\Om\big(L\dist(\gamma,J)\big) \;\ge\; \Om(\lambda\theta\Hh)
+\;\ge\; \lambda\theta\,\Om(\Hh),
+\end{equation}
+so \eqref{eq:93} carries the uniform factor $e^{-c\,\Om(\Hh)}$ with
+\begin{equation}\label{eq:cdef}
+c := c_1 \lambda\theta = \frac{\lambda\theta}{3eR_0}.
+\end{equation}
+
+\emph{Local count (unchanged).}  Summing \HY{(9.2)} over unit
+intervals, \HY{(9.2.3)} holds:
+$\sum_{|\gamma| \le 4T+1} m_\rho \ll_{A_0} (T+1)Q$.
+
+\emph{Piece 1: local near-line ($|\gamma| \le 4T+1$,
+$|\delta| < \delta_0$).}  As in HY, $e^{L|\delta|} \le e^{L\delta_0} =
+q^{\lambda\delta_0} = Q^{24\lambda}$, so the normalized contribution is
+\begin{equation}\label{eq:924}
+\ll_{A_0}\; (T+1)\, Q^{24\lambda + 1}\,
+\exp\!\big[-c\,\Om(\Hh)\big].
+\end{equation}
+
+\emph{Piece 2: local far-line ($|\gamma| \le 4T+1$,
+$|\delta| \ge \delta_0$).}  Goodness gives
+$|\gamma| > q^{|\delta|/24} \ge Q$ and
+$e^{L|\delta|} < |\gamma|^{24\lambda} \le (4T+1)^{24\lambda}$, so
+\begin{equation}\label{eq:925}
+\ll_{A_0}\; (T+1)\,(4T+1)^{24\lambda}\, Q\,
+\exp\!\big[-c\,\Om(\Hh)\big].
+\end{equation}
+
+\emph{The interlock (this is the one line of the proof that moves).}
+Using $T \le Q^{A_0}$ (so $T + 1 \le 2Q^{A_0}$ and
+$4T+1 \le 5Q^{A_0}$),
+\[
+(T+1)\,Q^{24\lambda+1} \le 2\,Q^{A_0 + 24\lambda + 1},
+\qquad
+(T+1)(4T+1)^{24\lambda} Q \le 2\cdot5^{24\lambda}\,
+Q^{(1+24\lambda)A_0 + 1},
+\]
+and both exponents are at most $K_B - B$ where
+\[
+K_B := (1 + 24\lambda)(A_0 + 1) + B .
+\]
+Hence \eqref{eq:924} and \eqref{eq:925} are both $O(Q^{-B})$ as soon as
+\begin{equation}\label{eq:interlock}
+c\,\Om(\Hh) \;=\;
+c\,\frac{\Hh}{\log^2(2+\Hh)}
+\;\ge\; K_B \log Q + \kappa_\lambda,
+\qquad
+\kappa_\lambda := \log 2 + 24\lambda\log 5 .
+\end{equation}
+This replaces HY's display
+``$\Hh^\alpha \ge (\log Q)^{(1+\eta)/\mathfrak{s}} = (\log Q)^\beta$,
+$\beta > 1$''.
+
+\begin{lemma}[the new floor closes the interlock]\label{lem:floor}
+Assume \eqref{eq:newrange}.  For every fixed
+$\eta, A_0, B, \lambda, \theta, \psi$ there is
+$q_0(\eta, A_0, B, \lambda, \theta, \psi)$ such that
+\eqref{eq:interlock} holds for all $q \ge q_0$, uniformly in $T$.
+\end{lemma}
+
+\begin{proof}[Proof of the lemma]
+By Lemma~\ref{lem:Omega}(i), $\Om(\Hh) \ge \Om(\Hh_0)$ with
+$\Hh_0 := (\log Q)(\log\log Q)^{2+\eta}$, so it suffices to treat the
+floor; monotonicity of $\Om$ covers the entire range
+\eqref{eq:newrange} at once, which is where the $T$-uniformity comes
+from.  Fix $\varepsilon \in (0,1)$.  Since
+\[
+\log(2 + \Hh_0) \;\le\; \log(3\Hh_0)
+\;=\; \log 3 + \log\log Q + (2+\eta)\log\log\log Q
+\;\le\; (1+\varepsilon)\log\log Q
+\]
+for $Q \ge Q_1(\varepsilon, \eta)$, we get
+\[
+\Om(\Hh_0) \;\ge\;
+\frac{(\log Q)(\log\log Q)^{2+\eta}}{(1+\varepsilon)^2 (\log\log Q)^2}
+\;=\; \frac{(\log Q)(\log\log Q)^{\eta}}{(1+\varepsilon)^2},
+\]
+hence
+$c\,\Om(\Hh)/\log Q \ge c\,(1+\varepsilon)^{-2}(\log\log Q)^{\eta}
+\to \infty$, which exceeds $K_B + \kappa_\lambda/\log Q$ for
+$q \ge q_0$.  All thresholds depend only on the fixed data; $B$ is
+fixed after the window, as in HY.
+\end{proof}
+
+Where HY's margin over the needed $\log Q$ was the power
+$(\log Q)^{\beta - 1}$, ours is the factor $(\log\log Q)^{\eta}$; this
+is the entire mechanism of the improvement, and it is why the floor
+$(\log Q)(\log\log Q)^{2+\eta}$ with exponent $2 + \eta$ (and not $2$)
+is needed.
+
+\emph{Piece 3: remote near-line ($|\gamma| > 4T+1$,
+$|\delta| < \delta_0$).}  The separation \HY{(9.2.6)},
+$\dist(\gamma, J) \ge c_\theta |\gamma|$, is unchanged.  Sum over unit
+shells: the $n$-th shell ($n \ge 1$) holds the ordinates with
+$|\gamma| \in (4T+n,\, 4T+1+n]$, so $\dist(\gamma, J) \ge c_\theta n$
+and, by \HY{(9.2)}, it holds $\ll Q + \log(4T+n+3) \ll_{A_0}
+Q + \log(n+3)$ zeros (the second bound by $T \le Q^{A_0}$ and
+$\log Q \ll Q$).  With
+$c_4 := c_1 \min(c_\theta, 1)$ and Lemma~\ref{lem:Omega}(ii)
+(and $L = \lambda Q \ge 1$, true for $q \ge q_1(\lambda)$, assumed
+from here on), the contribution is
+\[
+\ll\; Q^{24\lambda} \sum_{n\ge1}\big(Q + \log(n+3)\big)\,
+\exp\!\big[-c_4\,\Om(Ln)\big].
+\]
+Since $L \ge 1$ and $n \ge 1$, Lemma~\ref{lem:Omega}(iii) gives
+$\Om(Ln) \ge \tfrac12\{\Om(L) + \Om(n)\}$, so
+\begin{equation}\label{eq:927}
+\ll\; Q^{24\lambda + 1}\,
+e^{-\frac{c_4}{2}\Om(\lambda Q)}
+\sum_{n\ge1}\big(1 + \log(n+3)\big)\, e^{-\frac{c_4}{2}\Om(n)}
+\;=\; O_B\big(Q^{-B}\big),
+\end{equation}
+because the $n$-sum converges (Lemma~\ref{lem:Omega}(iv)) and
+\[
+\Om(\lambda Q) \;=\; \frac{\lambda Q}{\log^2(2+\lambda Q)}
+\;\ge\; \frac{\lambda Q}{\log^2(2+Q)},
+\qquad
+\frac{Q}{\log^2(2+Q)\,\log Q} \to \infty,
+\]
+so $e^{-\frac{c_4}{2}\Om(\lambda Q)}$ beats every fixed power of $Q$.
+This replaces HY's sentence ``the first exponential already begins with
+$e^{-cQ^\alpha}$''.
+
+\emph{Piece 4: remote far-line ($|\gamma| > 4T+1$,
+$|\delta| \ge \delta_0$).}  Goodness forces $|\gamma| > Q$ and
+$e^{L|\delta|} < |\gamma|^{24\lambda}$.  On the shell at scaled
+separation $n$ one has $|\gamma| \le 4T + 1 + n$, so
+\[
+|\gamma|^{24\lambda} \;\le\; (4T+1+n)^{24\lambda}
+\;\le\; \big(5Q^{A_0}\big)^{24\lambda} (n+1)^{24\lambda},
+\]
+and the contribution is
+\begin{equation}\label{eq:928}
+\ll\; 5^{24\lambda} Q^{24\lambda A_0 + 1}\,
+e^{-\frac{c_4}{2}\Om(\lambda Q)}
+\sum_{n \ge 1}\big(1 + \log(n+3)\big)(n+1)^{24\lambda}\,
+e^{-\frac{c_4}{2}\Om(n)}
+\;=\; O_B\big(Q^{-B}\big),
+\end{equation}
+again by Lemma~\ref{lem:Omega}(iv) for the convergence and the
+super-polynomial decay of $e^{-\frac{c_4}{2}\Om(\lambda Q)}$ for the
+$Q$-power.  (The factor $(T+1)^{24\lambda}$ is an artefact of our shell index,
+which measures separation beyond the local region $|\gamma| \le 4T+1$.
+\HY{(9.2.8)} indexes shells by absolute ordinate and starts its
+far-line sum at $n \ge Q-1$, so its $(n+1)^{24\lambda}$ bounds
+$|\gamma|^{24\lambda}$ directly and needs no $T$-factor; both
+bookkeepings are correct, and ours pays only the harmless polynomial
+$(5Q^{A_0})^{24\lambda}$, killed by
+$e^{-\frac{c_4}{2}\Om(\lambda Q)}$.)  Negative ordinates are included in
+the same estimates, as in HY.
+
+\emph{Siegel-zero coverage (unchanged; no property of the window
+enters).}  A real zero has $\gamma = 0$.  If
+$|\delta| \ge \delta_0$ and $\chi$ were good, goodness would give
+$|\gamma| > q^{|\delta|/24} \ge Q \ge 1 > 0 = |\gamma|$, a
+contradiction --- so such a character is bad and deleted; otherwise
+$|\delta| < \delta_0$ and the zero belongs to the local near-line
+count, Piece 1.  This is HY's sentence verbatim.
+
+Summing the four pieces proves \eqref{eq:921}.
+\end{proof}
+
+\begin{remark}[behaviour in the old range]\label{rem:oldrange}
+At the old floor $\Hh \ge (\log Q)^{1+\eta}$ the same computation gives
+$\Om(\Hh) \ge (1-o(1))\,(\log Q)^{1+\eta}/((1+\eta)^2(\log\log Q)^2)$,
+which is larger than the Gevrey exponent $\Hh^{1/\mathfrak{s}} =
+(\log Q)^{(1+\eta)/(1+\eta/2)}$ for all large $Q$: the class change
+strictly strengthens the tail suppression at every height in HY's
+original range, and \HY{\S12}'s ``Uniformity through $T \asymp Q$''
+paragraph applies unchanged, since the local/remote decomposition and
+\HY{(9.2.6)} were not touched.
+\end{remark}
+
+\section{The \S12 table}\label{sec:table}
+
+Exactly two rows of the table on \HY{p.~32} change, and the closing
+paragraph.
+
+\medskip
+\begin{center}
+\begin{tabular}{ll}
+\hline
+Source & Uniform relative bound, unless marked per character \\
+\hline
+Local Carleman exterior tail &
+per character: $Q^{C_{\lambda,A_0}}
+\exp\!\big[-c\,\Hh/\log^2(2+\Hh)\big]$ \\[2pt]
+Remote Carleman exterior tail &
+per character: $O_B(Q^{-B})$ \\
+\hline
+\end{tabular}
+\end{center}
+\medskip
+
+The first row replaces
+``$Q^{C_{\lambda,A_0}}\exp[-c\Hh^{1/\mathfrak{s}}]$''; the constant
+$c$ is \eqref{eq:cdef} and $C_{\lambda,A_0}$ is unchanged.  The second
+row's \emph{entry} is unchanged ($O_B(Q^{-B})$, per character); only
+its justification changes, as in \eqref{eq:927}--\eqref{eq:928}.  The
+closing paragraph of \HY{\S12} becomes:
+
+\begin{quote}
+Because $\Hh \ge (\log Q)(\log\log Q)^{2+\eta}$, one has
+\[
+\frac{\Hh}{\log^2(2+\Hh)}
+\;\ge\; \big(1-o(1)\big)\,(\log Q)(\log\log Q)^{\eta},
+\]
+whose
+ratio to $\log Q$ tends to infinity.  Hence the local tail is smaller
+than every fixed power of $Q^{-1}$, even after multiplication by the
+polynomial factor allowed by $T \le Q^{A_0}$.  Also
+$\Hh^{-1} \le (\log Q)^{-1}(\log\log Q)^{-2-\eta}$ and
+$\log(T+2) \ll_{A_0} \log Q$.  Every entry in the table therefore
+tends to zero uniformly over the height range.
+\end{quote}
+
+Every other row of the table remains $o(1)$ under the new range
+\eqref{eq:newrange}: each entry vanishes using only $\Hh \to \infty$,
+$Q \to \infty$, the fixed $\lambda < 1$, and $T \le Q^{A_0}$; none of
+them refers to the window class, so none of them moves.  The final sentence of \HY{\S12}
+(no displayed little-oh is uniform as $\eta \downarrow 0$,
+$A_0 \to \infty$, $\lambda \uparrow 1$ or $\theta \downarrow 0$)
+remains true, with $\eta$ now entering through
+$(\log\log Q)^{\eta}$.  Likewise, the ``lower endpoint
+$TQ \asymp 1$'' discussion of \HY{\S12} is untouched: the obstruction
+there is the counting scale and the fixed-constant suppression at
+$d \asymp 1$, not the window class, and the present note makes no
+claim about it.  In \HY{Remark 2.2}, ``down to
+$T = Q^{-1}(\log Q)^{1+\eta}$'' becomes ``down to
+$T = Q^{-1}(\log Q)(\log\log Q)^{2+\eta}$''.
+
+\section{Status: what is proved, what is imported, what is
+machine-verified, and where we are least confident}\label{sec:status}
+
+\subsection*{Proved in this note}
+Lemmas \ref{lem:algebra}, \ref{lem:analytic}, \ref{lem:Omega},
+\ref{lem:single}, \ref{lem:sampled}, \ref{lem:floor} and
+Propositions \ref{prop:s11}, \ref{prop:cutoff}, \ref{prop:tail} are
+proved in full above, from the imported HY facts listed next and from
+elementary analysis; every numerical constant appearing
+($c_0$, the bracket for $S_0$, $C_2 = 101.85$ at $R_0 = 1$,
+$0.74673$, $4 - e$) is either proved
+($4-e$; the $S_0$ bracket) or recomputed for this note by
+script with the stated two-sided error control.
+
+\subsection*{Imported from \cite{HY}, used verbatim and not re-proved
+here}
+The counting formula and deletion (\HY{\S3}, with $\delta_0$ and
+goodness from \HY{Lemma 3.4}); the polarization identity \HY{(9.1)};
+the unit-shell count \HY{(9.2)} and its consequence \HY{(9.2.3)}; the
+margins \HY{(9.2.2)} and separation \HY{(9.2.6)}; the trace-norm
+factorization and orbit bookkeeping around \HY{(9.3)--(9.4)}; the
+moment layer and envelope \HY{(5.8)}; the certificate (\HY{\S8}); the
+assembly (\HY{\S10}); and the variational content of \HY{\S11}.  We
+re-verified all of these against the paper in our referee pass and
+found them correct, but this note contains no independent proof of
+them.
+
+\subsection*{Machine-verified}
+For precision: the Lean~4 development in our repository
+(\cite{Zenodo}, file \texttt{HeightAxis.lean} under
+\texttt{lean/ZetaGap/ZetaGap/})
+verifies (i) elementary residue and lens-counting arithmetic (the
+\texttt{w1\_*} and \texttt{lens\_*} lemmas), and (ii) for a
+\emph{companion finite $K$-box window} in our own manuscript's
+normalization, the exact tail-integral evaluations
+(\texttt{kboxG\_eval}, \texttt{kboxIntG\_eval}), the doubling bound
+(\texttt{kbox\_doubling}), the collection constant
+(\texttt{kbox\_col\_constant\_le\_one}, \texttt{kbox\_E4}) and the
+suppression identity (\texttt{kbox\_S\_holds}).  That window is
+adjacent to, but \emph{not} the same as, the infinite convolution used
+here.  \textbf{Nothing specific to this note --- the Carleman class
+facts, Proposition~\ref{prop:cutoff}, Lemma~\ref{lem:sampled},
+Proposition~\ref{prop:tail} --- is machine-verified.}  The numerical
+constants in \S\ref{sec:cutoff} and \eqref{eq:C2} were recomputed for
+this note in Python with the interval brackets stated.
+
+\subsection*{Review status}
+The mathematical content of \S\S2--5 was checked adversarially
+in-house in two passes (23--25 August 2026), the second pass hostile
+and independent of the first; the class swap, the cutoff, the
+optimization in Lemma~\ref{lem:single}, and the interlock all survived
+with the constants stated here.  It has \emph{not} been refereed by
+anyone outside our project.  The present write-up in HY's notation is
+new; transcription errors against \cite{HY} are possible and we would
+be grateful to have any pointed out.
+
+\subsection*{Where we are least confident, named explicitly}
+\begin{enumerate}
+\item \emph{Completeness of the consumer enumeration.}  The claim that
+\HY{(2.5.1)} is consumed \emph{only} at \HY{Lemma 9.1} (hence
+\HY{(9.3)} and \HY{Proposition 9.2}) and in \HY{\S11}'s cutoff
+construction rests on an exhaustive reading of the full text of v2:
+we located the class at its definition (\HY{\S2.2}), at
+``we use the Gevrey derivative bounds in (2.5.1)'' (\HY{\S9}), in the
+$\Theta_{\mathfrak{s}}$ construction (\HY{\S11}) and in the \HY{\S12}
+wording, and verified that \HY{\S\S3--8, 10} use only
+$C^\infty_c$ regularity through \HY{(5.8)}.  This enumeration was done
+by reading, twice, not mechanically; it is in our judgment the step of
+this note most exposed to error, which is why we state it as a claim
+rather than a theorem.  The authors are better placed than anyone to
+confirm it.  For completeness we should add four further textual
+occurrences we did not list above: the title of \HY{\S5} and its
+standing-assumption display fixing $0 \ne \psi \in G^{\mathfrak{s}}_c$,
+$\mathfrak{s} = 1 + \eta/2$, which governs \HY{\S\S5--7}; the
+standing-assumption display opening \HY{\S8}, which re-fixes the same
+hypothesis; and the window hypothesis in the statement of
+\HY{Proposition 2.3}.  On the floor side, the justification of
+\HY{(3.4)} and the proof of \HY{Proposition 7.2} each compare
+$O((TQ)^{-1})$ against the old floor as $\ll (\log Q)^{-1-\eta}$;
+these are the two substitutions recorded in
+\S\ref{sec:statement}(f).
+
+\emph{Half of this exposure can be removed by an observation.}  For
+every $\mathfrak{s} > 1$ one has
+$\Cc_c((-\tfrac12,\tfrac12)) \subset
+G^{\mathfrak{s}}_c((-\tfrac12,\tfrac12))$: by Stirling,
+$(\log(m+2))^{2m} \le A_{\mathfrak{s}}\,(m!)^{\mathfrak{s}-1}$
+uniformly in $m \ge 0$ (the $m$-th root of the ratio tends to zero,
+and the finite initial segment is absorbed into $A_{\mathfrak{s}}$),
+so any $\psi \in \Cc(C,R)$ with $\supp\psi \subset
+(-\tfrac12,\tfrac12)$ satisfies $\|\psi^{(m)}\|_\infty \le
+(C A_{\mathfrak{s}})\,R^m\,(m!)^{\mathfrak{s}}$, which is
+\HY{(2.5.1)}.  (Compact support is part of the claim: $f \equiv 1$
+lies in $\Cc(1,R)$ for every $R$ but in no $G^{\mathfrak{s}}_c$.)
+Consequently \emph{any} consumer of \HY{(2.5.1)} whose hypothesis on
+the window is the membership $\psi \in G^{\mathfrak{s}}_c$ and that
+our enumeration may have missed is still satisfied by a Carleman
+window: the window class is \emph{contained} in every Gevrey window
+class, so no hypothesis of that form can fail.  What our enumeration is
+genuinely needed for is therefore only the \emph{floor} side --- the
+places where $(\log Q)^{1+\eta}$ or $\mathfrak{s} = 1+\eta/2$ enters
+a quantitative statement, which we list in \S1 and which the
+\HY{\S12} table is designed to make auditable.
+\item \emph{Coarse additive bookkeeping in the interlock.}  Our
+$K_B = (1+24\lambda)(A_0+1) + B$ and $\kappa_\lambda$ in
+\eqref{eq:interlock} are deliberately generous (they carry the
+$(T+1)^{24\lambda}$ of Piece 2 and Piece 4 explicitly).  Any slack
+here is harmless: Lemma~\ref{lem:floor} shows
+$c\,\Om(\Hh)/\log Q \to \infty$, so any fixed $K_B$ works; but if the
+authors prefer their own constant accounting, only the display
+\eqref{eq:interlock} needs adjusting.
+\item \emph{Effectivity.}  As in HY, the threshold $q_0$ of
+Lemma~\ref{lem:floor} depends on the fixed window (through
+$R_0$, i.e.\ on $n$ in the approximating sequence), and the theorem as
+a whole inherits the ineffective $q_0(\kappa)$ of the Hiary--Zhao
+input.  Nothing here changes that, in either direction.
+\end{enumerate}
+
+\subsection*{One forward remark}
+The exponent $2$ in $M_m = m!(\log(m+2))^{2m}$ can be lowered to
+$1+\varepsilon$ (weights $(\log(m+2))^{(1+\varepsilon)m}$, floor
+$(\log Q)(\log\log Q)^{1+\varepsilon+\eta}$), and iterated-logarithm
+weights push slightly further; compact support caps this process at
+$\Hh \asymp \log Q$ (a Cartwright/log-integral obstruction sketched in
+our referee report, offered there as context, not proof).  We propose
+the $\log^2$ version because its constants are the ones computed and
+adversarially verified; the marginal gain from $1+\varepsilon$ is a
+factor $(\log\log Q)^{1-\varepsilon+o(1)}$ in the floor.
+
+\begin{thebibliography}{9}
+
+\bibitem{HY}
+Z.~Hua and X.~Yang,
+\emph{Simple and distinct zeros in a prime-modulus Dirichlet family
+from near-microscopic to polylogarithmic heights},
+arXiv:2608.16034v2 [math.NT], 24 August 2026.
+
+\bibitem{Hor}
+L.~H\"ormander,
+\emph{The Analysis of Linear Partial Differential Operators I},
+2nd ed., Springer, 1990, \S\S1.3--1.4.
+
+\bibitem{Ingham}
+A.~E.~Ingham,
+\emph{A note on Fourier transforms},
+J. London Math. Soc. \textbf{9} (1934), 29--32.
+
+\bibitem{Zenodo}
+F.~Pr\"uzelius,
+research repository and manuscript record,
+doi:10.5281/zenodo.21980224 (latest version), including the
+verification scripts and the Lean development cited in
+\S\ref{sec:status}.
+
+\end{thebibliography}
+
+\end{document}

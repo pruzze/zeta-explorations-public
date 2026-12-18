@@ -1,0 +1,53 @@
+bygger Hurwitz-cache (1650 punkter) ...
+  klart 28s
+  chi_ 1 (kappa=1): 45 nollstallen <= 66.0  [forsta: 2.3928]
+  chi_ 2 (kappa=0): 45 nollstallen <= 66.0  [forsta: 4.2706]
+  chi_ 3 (kappa=1): 44 nollstallen <= 66.0  [forsta: 3.9223]
+  chi_ 4 (kappa=0): 45 nollstallen <= 66.0  [forsta: 3.6372]
+  chi_ 5 (kappa=1): 45 nollstallen <= 66.0  [forsta: 4.6241]
+  chi_ 6 (kappa=0): 45 nollstallen <= 66.0  [forsta: 4.4088]
+  chi_ 7 (kappa=1): 45 nollstallen <= 66.0  [forsta: 2.8096]
+  chi_ 8 (kappa=0): 46 nollstallen <= 66.0  [forsta: 2.1382]
+  chi_ 9 (kappa=1): 45 nollstallen <= 66.0  [forsta: 1.5161]
+  chi_10 (kappa=0): 45 nollstallen <= 66.0  [forsta: 2.8745]
+  chi_11 (kappa=1): 46 nollstallen <= 66.0  [forsta: 1.4601]
+  chi_12 (kappa=0): 45 nollstallen <= 66.0  [forsta: 1.5732]
+  chi_13 (kappa=1): 44 nollstallen <= 66.0  [forsta: 3.4945]
+  chi_14 (kappa=0): 45 nollstallen <= 66.0  [forsta: 3.0988]
+  chi_15 (kappa=1): 45 nollstallen <= 66.0  [forsta: 1.8448]
+  chi_16 (kappa=0): 45 nollstallen <= 66.0  [forsta: 2.7333]
+  chi_17 (kappa=1): 45 nollstallen <= 66.0  [forsta: 3.0073]
+max |Im Z| pa gridden (ska vara ~0): 1.18e-10
+nollstallssokning klar 295s
+
+Gram-fonster [18, 47], L = 4.588, X = 98.3, d = 21
+   chi  N_w |  max rel.diff zero/prime |  tr/unit
+chi_ 1   20 |                 3.81e-06 |   20.631
+chi_ 2   20 |                 6.60e-06 |   20.480
+chi_ 3   20 |                 1.26e-05 |   20.719
+chi_ 4   21 |                 1.70e-06 |   20.764
+chi_ 5   22 |                 9.58e-06 |   20.655
+chi_ 6   22 |                 3.70e-06 |   20.737
+chi_ 7   21 |                 6.40e-06 |   20.929
+chi_ 8   22 |                 1.26e-06 |   20.821
+chi_ 9   21 |                 1.37e-05 |   20.831
+chi_10   21 |                 5.31e-06 |   21.047
+chi_11   21 |                 3.97e-06 |   20.770
+chi_12   21 |                 9.98e-06 |   20.554
+chi_13   21 |                 1.33e-05 |   20.576
+chi_14   21 |                 5.31e-06 |   20.703
+chi_15   21 |                 9.79e-06 |   20.762
+chi_16   22 |                 3.65e-06 |   20.741
+chi_17   21 |                 4.54e-06 |   20.645
+
+median per-chi-diskrepans: 5.31e-06
+
+FAMILJEMEDELVARDE (1/17) Sum_chi G_chi:
+  diskrepans medel-zero vs medel-prime: 9.44e-06
+  primtalspotenser n = 1 (mod 19) under X = 98: []  (inga!)
+  rms av primtalstermen: per-chi-skala 0.765  ->  i medlet 0.0450  (reduktion x17)
+  rms av arkimediska tatheten: 0.694
+  medel tr Ghat = 20.727   medel N_w = 21.059
+  medel ||Ghat||_F^2 / medel N_w = 1.2920   (Montgomery-mal (1/lam + lam/3) ~ 1.33 + andlig-q-korr.)
+
+total tid 295s

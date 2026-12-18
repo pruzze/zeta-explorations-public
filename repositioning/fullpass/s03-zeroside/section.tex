@@ -1,0 +1,452 @@
+\section{The zero side}\label{sec:zero}
+
+\begin{lemma}[block structure; ports verbatim]\label{lem:blocks}
+For each $\chi$ the zero multiset of $L(s,\chi)$ is invariant under
+$\rho \mapsto 1 - \bar\rho$ (the functional equation composed with
+conjugation, $\overline{L(\bar s, \chi)} = L(s, \bar\chi)$), and
+since $\varphi$ is real and even, $G_\chi$ is real symmetric; hence
+the source paper's
+Proposition~4.1 holds per character for the near-window truncation:
+$\widehat A_\chi = P_\chi + Q_\chi$
+with $P_\chi \succeq 0$, $\operatorname{rank} P_\chi \le s_1(\chi) +
+s_2(\chi)$, $\tr P_\chi \le N_{\mathrm{on},\chi}(I')$, and
+$n_+(Q_\chi) \le p(\chi)$.
+\end{lemma}
+
+The mechanism this lemma ports is not the source paper's: that the
+negative index of a truncation of Weil's quadratic functional counts
+the off-line zero pairs is Bombieri's \cite{Bom00}, as both source
+versions state \cite[\S3]{AF26}, and the source paper's
+Proposition~4.1 is the rank-and-positive-index form of Bombieri's
+observation. What we add here is only that it survives the passage
+from $\zeta$ to a single $L(s,\chi)$ under the composite involution
+$\rho \mapsto 1 - \bar\rho$.
+
+\begin{lemma}[rank--trace]\label{lem:ranktrace}
+Per character, for the near-window truncation $\widehat A_\chi$ of
+Section~\ref{sec:setup},
+$s_1(\chi) \ge 4\tr \widehat A_\chi - 2N_\chi(I') -
+\Frob{\widehat A_\chi}^2$,
+and the inequality is linear in $\tr$ and $\Frob{\cdot}^2$, hence
+averages termwise over the family. The same inequality for
+$\Ghat_\chi$ in place of $\widehat A_\chi$ holds only up to the tail
+error $O(\lVert\widehat E_\chi\rVert_1(1 + \Frob{\Ghat_\chi}))$ of
+Step~4 below; that passage is made explicitly, and charged, in
+Section~\ref{sec:assembly}.
+\end{lemma}
+
+\begin{proof}
+The argument is \cite[Lemma~3.2 and \S6]{AF26} (v1:
+\cite[Lemma~3.2 and Prop.~4.4(ii)]{paper}, the counting inequality
+being a proposition there and an inline step of the Theorem~A proof in
+the released version), ported per
+character. Write $n_+(R)$ for the positive index of a Hermitian $R$:
+the largest dimension of a subspace on which the form is positive
+definite, equivalently --- by Sylvester's law of inertia, which
+with von Neumann's trace inequality is the only import
+\cite[\S3, App.~A]{AF26} (v1: \cite[\S3, App.~B.1]{paper}) --- the
+number of positive eigenvalues.
+
+\emph{Step 1: the matrix inequality} \cite[Lemma~3.2]{paper}
+\textup{(v1 only in this form: the released version states the
+$c = 2$ specialisation, \cite[(3.1)]{AF26}, which is the case used in
+Step~3)}.
+\emph{Let $P, Q$ be Hermitian $d \times d$ matrices with
+$P \succeq 0$, $\operatorname{rank} P \le r$ and $n_+(Q) \le b$. Then
+for every $c > 0$,}
+\begin{multline*}
+\Frob{P+Q}^2 \;\ge\; c\tr P - \frac{c^2}{4}\,r + 2c\tr Q - c^2 b ,\\
+\text{in particular }(c = 2)\quad
+r \;\ge\; 2\tr P + 4\tr Q - 4b - \Frob{P+Q}^2 .
+\end{multline*}
+Split $Q = Q_+ - Q_-$ into positive and negative parts, so
+$Q_\pm \succeq 0$, $Q_+Q_- = 0$ and
+$\operatorname{rank} Q_+ = n_+(Q) \le b$. The cross term
+$\tr(Q_+Q_-)$ vanishes, whence $\Frob{P+Q}^2 = \Frob{P}^2 +
+\Frob{Q_+}^2 + \Frob{Q_-}^2 + 2\tr(PQ_+) - 2\tr(PQ_-)$, and
+$\tr(PQ_+) = \tr(P^{1/2}Q_+P^{1/2}) \ge 0$. Let
+$p_1 \ge p_2 \ge \dots \ge 0$ and $n_1 \ge n_2 \ge \dots \ge 0$ be the
+eigenvalues of $P$ and of $Q_-$, so $p_i = 0$ for $i > r$. Von
+Neumann's trace inequality gives $\tr(PQ_-) \le \sum_i p_in_i$, hence
+\begin{multline*}
+\Frob{P}^2 - 2\tr(PQ_-) + \Frob{Q_-}^2 \;\ge\;
+\sum_i (p_i - n_i)^2 \\
+\;\ge\;
+\sum_{i \le r}\Bigl(c(p_i - n_i) - \frac{c^2}{4}\Bigr)
++ \sum_{i > r} n_i^2 \;\ge\;
+c\tr P - \frac{c^2}{4}\,r - 2c\tr Q_- ,
+\end{multline*}
+using $x^2 \ge cx - c^2/4$ on the first block, $(p_i-n_i)^2 = n_i^2$
+on the second, and then $-cn_i \ge -2cn_i$, $n_i^2 \ge 0 \ge -2cn_i$
+(all $n_i \ge 0$). For the positive part, $Q_+$ has $k \le b$ nonzero
+eigenvalues $q_j > 0$ and $x^2 \ge 2cx - c^2$ gives
+$\Frob{Q_+}^2 = \sum_j q_j^2 \ge 2c\tr Q_+ - c^2k \ge 2c\tr Q_+ -
+c^2 b$. Adding the two displays and using
+$\tr Q = \tr Q_+ - \tr Q_-$ proves the claim; equality holds for
+$P = \tfrac c2\Pi_1$, $Q = c\Pi_2$ with $\Pi_1 \perp \Pi_2$ of ranks
+$r$, $b$. At $c = 2$ the scalar input is $(x-1)^2 \ge 0$, the
+eigenvalue form of Montgomery's integrality step, whence sharpness
+exactly at multiplicities $1$ and $2$. The inequality is not
+scale-invariant: it must be applied in the units
+$\Ghat_\chi = G_\chi/(aL^2)$ of Section~\ref{sec:setup}, in which an
+on-line zero of multiplicity $m_\rho$ contributes eigenvalue $m_\rho$.
+
+\emph{Step 2: the regrouping.} By Lemma~\ref{lem:blocks},
+$c^{*}\widehat A_\chi c$ is the pull-back under
+$c \mapsto (\ell_{\gamma_\rho}(c))_\rho$ --- where
+$\ell_z(c) := \sum_{k<d}c_k\widehat\varphi(z-\tau_k)$ and
+$\rho = \tfrac12 + i\gamma_\rho$ runs over the distinct zeros of
+height in $I'$ --- of an orthogonal direct sum of $1 \times 1$ forms
+$m_\rho|x|^2$ (on-line zeros) and $2 \times 2$ blocks
+$\bigl(\begin{smallmatrix}0 & m_\rho\\ m_\rho & 0\end{smallmatrix}
+\bigr)$ of signature $(1,1)$ (off-line pairs $\{\rho,1-\bar\rho\}$).
+Regroup one notch finer: with
+$u_\rho := (\widehat\varphi(\gamma_\rho - \tau_k))_{k<d} \in
+\mathbb R^{d}$ (real, as $\gamma_\rho \in \mathbb R$ and $\varphi$ is
+real and even), set $P_1 := (aL^2)^{-1}\sum_{\rho \in S_1(\chi)}
+u_\rho u_\rho^{T}$ and $Q' := \widehat A_\chi - P_1$, so that $P_1$
+carries the \emph{simple} on-line zeros only. Then
+$P_1 \succeq 0$ is real symmetric with
+$\operatorname{rank} P_1 \le s_1(\chi)$ (a sum of that many rank-one
+matrices), and $\tr P_1 = (aL^2)^{-1}\sum_{\rho \in S_1(\chi)}
+\sum_{0 \le k < d}\widehat\varphi(\gamma_\rho - \tau_k)^2 \le
+s_1(\chi)$, because Poisson summation for the Gabor system gives the
+exact full-grid normalization $\sum_{k \in \mathbb Z}
+\widehat\varphi(\tau - \tau_k)^2 = aL^2$ \cite[Lemma~2.1]{AF26} (v1:
+\cite[Lemma~2.2]{paper}) and
+truncating to $0 \le k < d$ only discards nonnegative terms (each
+$m_\rho = 1$ here). Finally
+$c \mapsto c^{*}Q'c$ is the pull-back of the direct sum of the
+$s_2(\chi)$ positive forms $m_\rho|x|^2$ ($\rho \in S_2(\chi)$) and
+the $p(\chi)$ hyperbolic blocks alone, each of positive index $1$, so
+Sylvester's law together with the pull-back bound of
+Lemma~\ref{lem:blocks} gives $n_+(Q') \le s_2(\chi) + p(\chi)$. Only
+$\tr Q'$ and $n_+(Q')$ enter: neither independence of the
+$\ell_{\gamma_\rho}$ nor any control of the individual pair-block
+traces is needed.
+
+\emph{Step 3: assembly.} Step~1 with $c = 2$, $r = s_1(\chi)$,
+$b = s_2(\chi) + p(\chi)$ and $\tr Q' = \tr\widehat A_\chi - \tr P_1$
+gives
+\[
+\Frob{\widehat A_\chi}^2 \;\ge\; 2\tr P_1 - s_1 +
+4\bigl(\tr\widehat A_\chi - \tr P_1\bigr) - 4(s_2 + p)
+\;\ge\; 4\tr\widehat A_\chi - 3s_1 - 4s_2 - 4p ,
+\]
+using $\tr P_1 \le s_1$ (the charges $3 = 2^2-(2-1)^2$ per simple
+on-line zero and $4 = 2^2$ per other site are the eigenvalue form of
+$(m-1)(m-2) \ge 0$). Counting the buffered window with multiplicity,
+$N_\chi(I') \ge s_1 + 2s_2 + 2p$, so
+$4s_2 + 4p = 2(s_1 + 2s_2 + 2p) - 2s_1 \le 2N_\chi(I') - 2s_1$ and
+therefore $3s_1 + 4s_2 + 4p \le s_1 + 2N_\chi(I')$. Combining,
+\[
+s_1(\chi) \;\ge\; 4\tr\widehat A_\chi - 2N_\chi(I')
+- \Frob{\widehat A_\chi}^2 ,
+\]
+and a fortiori the same for $s_1(\chi)+s_2(\chi)$; regrouping instead
+as $3s_1+4s_2+4p = 2(s_1+s_2+p)+(s_1+2s_2+2p)$ gives the distinct-zero
+variant $s_1+s_2+p \ge \tfrac12(4\tr\widehat A_\chi - N_\chi(I') -
+\Frob{\widehat A_\chi}^2)$ \cite[\S6, proof of Thm.~A(ii)]{AF26}
+(v1: \cite[Prop.~4.4(iii)]{paper}) used in
+Section~\ref{sec:assembly}.
+
+\emph{Step 4: from $\widehat A_\chi$ to $\Ghat_\chi$, after
+averaging.} As $\Ghat_\chi = \widehat A_\chi + \widehat E_\chi$, per
+character $|\tr\widehat E_\chi| \le \lVert\widehat E_\chi\rVert_1 \le
+\theta_0$, and by polarization together with $\Frob{\widehat E_\chi}
+\le \lVert\widehat E_\chi\rVert_1$,
+\[
+\bigl|\Frob{\widehat A_\chi}^2 - \Frob{\Ghat_\chi}^2\bigr|
+\;\le\; 2\Frob{\widehat E_\chi}\Frob{\Ghat_\chi}
++ \Frob{\widehat E_\chi}^2
+\;\le\; 2\theta_0\Frob{\Ghat_\chi} + \theta_0^2 .
+\]
+No per-character bound on $\Frob{\Ghat_\chi}$ beyond this is
+available --- a single character with an off-line zero high in the
+strip inside $I'$ would make $\Frob{\Ghat_\chi}$ a power of $q$, and
+excluding that is the theorem's conclusion, not its hypothesis --- so
+the factor is controlled in family average only: by Cauchy--Schwarz,
+$\avg_\chi \Frob{\Ghat_\chi} \le (\avg_\chi\Frob{\Ghat_\chi}^2)^{1/2}
+= O(\sqrt{Tl}\,)$ by the averaged second-moment reduction
+\textup{(R1)}--\textup{(R6)} of Section~\ref{sec:reduction} (which
+collects to $(1/\lambda + \lambda/3)\avg N(1+o(1))$; Lemmas~\ref{lem:diag}
+and~\ref{lem:offdiag} are two of its inputs), whose computation is
+analytic --- none of \textup{(R1)}--\textup{(R6)}'s inputs uses
+this lemma's conclusion or the tail transfer being made here. Hence \emph{after family averaging}
+both displays hold for $\Ghat_\chi$ up to
+$O(\theta_0\sqrt{Tl} + \theta_0^2) = o(1)$, plus
+$N_\chi(I'\setminus I) \ll D_0 l = o(Tl)$ for the return from $I'$ to
+$I$ --- errors $o(\avg N)$.
+
+\emph{Per-character adaptation.} Steps~1 and~3 are character-blind
+(matrix algebra; then arithmetic on integer counts); the adaptation
+sits entirely in Step~2, at two points. (a) For $\zeta$ the zeros are
+invariant under both $\rho \mapsto \bar\rho$ and
+$\rho \mapsto 1-\rho$; for $L(s,\chi)$ neither holds separately, and
+only the composite $\rho \mapsto 1-\bar\rho$ preserves the zeros of
+the \emph{same} $L$-function ($\overline{L(\bar s,\chi)} =
+L(s,\bar\chi)$, $\chi \leftrightarrow \bar\chi$). That composite is
+what the block classification uses --- off-line zeros pair within
+one $L(s,\chi)$ with $m_{1-\bar\rho} = m_\rho$, on-line zeros stay
+$1 \times 1$, $G_\chi$ is real symmetric --- and is the content of
+Lemma~\ref{lem:blocks}.
+(b) The constant $aL^2$ and the lattice $\{\tau_k\}$ are archimedean
+and $\chi$-free, so $\tr P_1 \le s_1(\chi)$ holds with the \emph{same}
+constant for every $\chi$: that is what lets the inequality, linear
+in $\tr$ and $\Frob{\cdot}^2$ with $\chi$-independent coefficients,
+average termwise over the $q-2$ non-principal characters.
+\end{proof}
+
+\begin{lemma}[Gevrey strip bound]\label{lem:gevrey}
+For all $r \ne 0$ and $|y| \le 1/2$ (with $w$ the ramp width of
+\S\ref{sec:setup}, $w = 1$ in our normalization),
+\[
+|\widehat\varphi(r - iy)| \;\le\; \e^{L|y|/2}\, C_\varrho\,
+(1 + w|r|)\, |r|^{-1}\, \e^{-\frac{2}{3}\sqrt{w|r|}},
+\qquad C_\varrho = 2\e^{9/2}/I_b \le 2.6\cdot 10^4 .
+\]
+\end{lemma}
+
+\begin{proof}[Proof (outline; constants in
+Appendix~\ref{app:gevrey}, A.1--A.3)]
+The ramp derivative is the pure product $\varrho_B'(x) =
+I_b^{-1}h(x)h(1-x)$, $h(t) = \e^{-1/t}$. Cauchy's formula on the
+disc $|z - t| = t/2$ gives $\|h^{(k)}\|_{\infty,(0,1)} \le (k!)^2
+9^k$\footnote{Formalized in Lean; see Appendix~\ref{app:gevrey}.}. By Leibniz, using the exact
+evaluation rather than the crude $2^k$-bound,
+\[
+\|\varrho_B^{(k+1)}\| \le I_b^{-1}\sum_j \binom{k}{j}
+(j!)^2 9^j ((k-j)!)^2 9^{k-j}
+= I_b^{-1} 9^k k! \sum_j j!(k-j)! \le I_b^{-1}(k+1)(k!)^2 9^k,
+\]
+so $\varrho_B$ is Gevrey-2 with the constants that the optimization
+below actually needs (the crude $18^k$-form would only give exponent
+$2/\sqrt{18} = 0.4714\ldots$ times $\sqrt\beta$); the $(k+1)$-factor is absorbed as $(k+1)k \le
+1+\beta$ in the polynomial prefactor. For the transform, $k$-fold integration by parts on each
+ramp of width $w$ gives
+$|\widehat\varphi(r)| \le 2\|\varrho_B^{(k)}\| (w|r|)^{-k}|r|^{-1}$-shape;
+optimizing $k \approx \sqrt{w|r|}/3$ yields
+the stretched exponential $\e^{-\frac23\sqrt{w|r|}}$ with
+$C_\varrho = 2\e^{9/2}/I_b$. In the strip, $|\e^{-i(r-iy)u}| \le
+\e^{|y|L/2}$ on the support $|u| \le L/2$ multiplies the real-axis
+bound. Only some $c_\varrho > 0$ enters the theorem's shape.
+\end{proof}
+
+\begin{lemma}[tail]\label{lem:tail}
+With $A_0$ the conductor-uniform local zero-counting constant
+($N_\chi(t+1) - N_\chi(t) \le A_0\log(q(t+3))$ for all $t, \chi$),
+\[
+\lVert \widehat E_\chi\rVert_1 \;\ll\; C_\varrho^2\, X^{1/2}\, L\,
+D_0\,\log(qT)\, \e^{-2c_\varrho\sqrt{wD_0}}, \qquad c_\varrho = 2/3 .
+\]
+\end{lemma}
+
+\begin{proof}
+The argument is \cite[Prop.~4.3]{AF26} (v1: \cite[Prop.~4.2]{paper}),
+ported per character with the
+Gevrey envelope of Lemma~\ref{lem:gevrey} in place of the source's
+$\|\varphi''\|_1$ envelope $|\widehat\varphi(r-iy)| \le
+X^{1/4}C_1r^{-2}$; the two adaptations that are not bookkeeping are
+isolated in Step~4 (the conductor-uniform density and the two-sided
+zero distribution). Throughout, $\rho =
+\beta + i\gamma$ runs over the \emph{distinct} zeros of $L(s,\chi)$
+with $\gamma \notin I'$, each carrying its multiplicity $m_\rho$, and
+$D := \mathrm{dist}(\gamma, I) \ge D_0$.
+
+\emph{Step 1: reduction to a scalar shell sum}
+\cite[(4.5)]{paper} \textup{(the corresponding step in the released
+version, inside the proof of \cite[Prop.~4.3]{AF26}, is stated for the
+trace norm directly)}. Each such zero contributes to $E_\chi$ the
+rank-one matrix $m_\rho\,u_\rho u_\rho^{T}$ with $u_\rho :=
+(\widehat\varphi(\gamma_\rho - \tau_k))_{0 \le k < d}$, and a rank-one
+$uu^{T}$ has $\|uu^{T}\|_1 = \|uu^{T}\| = \|u\|_2^2$ (its single
+nonzero singular value). Hence
+\[
+\lVert E_\chi\rVert_1 \;\le\; \sum_{\gamma \notin I'}
+m_\rho \lVert u_\rho\rVert_2^2 ,
+\]
+the source's (4.5), which it states for the operator norm and then
+notes holds verbatim for the trace norm by the same chain. The
+normalization only helps: $\Ghat_\chi = G_\chi/(aL^2)$ with
+$1 - 2w/L \le a \le 1$ and $L \ge 4$ (which is what the factor $2$
+requires: $a \ge 1 - 2w/L \ge 1/2$ at $w = 1$, i.e.\ $1/a \le 2$;
+condition A3 of Section~\ref{sec:setup}), so $\lVert\widehat
+E_\chi\rVert_1 \le 2\lVert E_\chi\rVert_1/L^2$ and we in fact prove
+the stated display with $L^{-1}$ in place of $L$. We keep the
+source's lossier shape.
+
+\emph{Step 2: the strip.} For an off-line zero put
+$y := \beta - \tfrac12 \in (-\tfrac12, \tfrac12)$, so that
+$\widehat\varphi(\gamma_\rho - \tau_k) = \widehat\varphi\bigl((\gamma
+- \tau_k) - iy\bigr)$. Lemma~\ref{lem:gevrey} at $r = \gamma - \tau_k$,
+squared, gives
+\[
+|\widehat\varphi(r - iy)|^2 \;\le\; \e^{L|y|}\,C_\varrho^2\,F(|r|),
+\qquad
+F(r) := (1+wr)^2 r^{-2}\e^{-2c_\varrho\sqrt{wr}},
+\]
+and $\e^{L|y|} \le \e^{L/2} = X^{1/2}$: this is the strip factor, and
+it enters here and nowhere else (Appendix~\ref{app:gevrey}, A.4). The
+polynomial factor $(1+wr)^2$ is retained rather than discarded; on the
+range $r \ge D_0 \gg 1$ it is $(1+w)^2r^2(1+O(1/D_0))$, so
+$F(r) \le (1+w)^2\e^{-2c_\varrho\sqrt{wr}}$ there.
+
+\emph{Step 3: the lattice sum.} $F$ is decreasing on $(0,\infty)$:
+$(\log F)'(r) = \frac{2w}{1+wr} - \frac2r - c_\varrho\sqrt{w/r}
+= -\frac{2}{r(1+wr)} - c_\varrho\sqrt{w/r} < 0$. The $\tau_k$ lie in
+$I$ with spacing $h = 2\pi/L$, and every $|\gamma - \tau_k| \ge D$, so
+comparing the monotone sum with its integral,
+$\sum_{k<d}F(|\gamma-\tau_k|) \le F(D) + h^{-1}\int_D^\infty F$. The
+isolated term is absorbed: $\sqrt{D+1}-\sqrt D \le \tfrac12$ for
+$D \ge 1$ gives $F(D)/F(D+1) \le (1+1/D)^2\e^{c_\varrho\sqrt w} \le
+4\e^{2/3}$, whence $F(D) \le 8\int_D^{D+1}F \le 8\pi h^{-1}\int_D^\infty
+F$ (using $h^{-1} = L/2\pi \ge 1/\pi$). Therefore
+\begin{multline*}
+\lVert u_\rho\rVert_2^2 \;\ll\; X^{1/2} C_\varrho^2\, \frac{L}{2\pi}
+\int_D^\infty (1+wr)^2 r^{-2}\e^{-2c_\varrho\sqrt{wr}}\,dr \\
+\;\ll\; C_\varrho^2 X^{1/2} L\, \sqrt D\, \e^{-2c_\varrho\sqrt{wD}}
+\;=:\; C_\varrho^2 X^{1/2} L\, g(D),
+\end{multline*}
+by Step~2 and the exact evaluation $\int_D^\infty
+\e^{-2c_\varrho\sqrt{wr}}dr = w^{-1}\bigl(\sqrt{wD}/c_\varrho +
+1/(2c_\varrho^2)\bigr)\e^{-2c_\varrho\sqrt{wD}}$ (substitute
+$r = s^2/w$), with $w \asymp 1$ and $D \ge 1$. The function $g$ is decreasing
+for $D \ge 1$, since $(\log g)'(D) = 1/(2D) - c_\varrho\sqrt{w/D} < 0$
+once $D > 9/(16w)$.
+
+\emph{Step 4: the shell sum against the conductor-uniform density.}
+Let $\mathcal D(t)$ count, with multiplicity, the zeros with
+$\mathrm{dist}(\gamma, I) \in [t, t+1)$, $t \ge D_0$. Three blocks, as
+in \cite[Prop.~4.3]{AF26} (v1: \cite[Prop.~4.2]{paper}):
+$\gamma > 2T + D_0$ (distance
+$\gamma - 2T$), $0 < \gamma < T - D_0$ (distance $T - \gamma$), and
+$\gamma \le 0$ (distance $T - \gamma \ge T$). The first two are
+counted by the hypothesis at heights $\le 2T + t$; the third by the
+same hypothesis applied to $\bar\chi$, since $\overline{L(\bar s,
+\chi)} = L(s,\bar\chi)$ maps the zeros of $L(s,\chi)$ with $\gamma
+\le 0$ bijectively onto those of $L(s,\bar\chi)$ with $\gamma \ge 0$,
+and $A_0$ is uniform over the characters mod $q$. Hence
+$\mathcal D(t) \le 4A_0\log\bigl(q(2T+t+3)\bigr)$ for every
+$t \ge D_0$, and by Step~3
+\[
+\sum_{\gamma \notin I'} m_\rho \lVert u_\rho\rVert_2^2
+\;\ll\; A_0\,C_\varrho^2 X^{1/2} L
+\sum_{j \ge 0} \log\bigl(q(2T + D_0 + j + 3)\bigr)\,g(D_0+j).
+\]
+Split at $j = T$. Here, and only here, the argument uses the standing
+hypothesis
+\[
+D_0 \;\le\; T
+\qquad\text{(condition A6 of Section~\ref{sec:setup})},
+\]
+without which the block $j \le T$ is not controlled: it is $D_0 \le T$
+that keeps the argument $q(2T + D_0 + j + 3)$ at $\asymp qT$ there,
+whence the logarithm is $\le \log(4qT) \le 2\log(qT)$. The hypothesis
+is automatic at the parameter choice of Theorem~1.1, since
+$D_0 \asymp l^2$ and $T = (\log q)^{2+\varepsilon_0}$ give
+$D_0/T \to 0$, but it is a
+hypothesis on the pair $(D_0, T)$ rather than a consequence of the
+lemma's own data, so it is stated. For $j > T$ the logarithm is
+$\le \log(5qj) \le \log(qT) + \sqrt j$, and the extra $\sqrt j$ is
+paid for by half the stretched exponential: that block is
+$\ll \e^{-c_\varrho\sqrt{wT}}\sum_j (D_0+j)\,
+\e^{-c_\varrho\sqrt{w(D_0+j)}}$, smaller than the $j \le T$ block by
+$\e^{-c_\varrho(\sqrt{wT} - 2\sqrt{wD_0})} \to 0$ because
+$D_0 \asymp l^2 = o(T)$. For the main block, monotonicity of $g$ and
+the same substitution give
+\begin{multline*}
+\sum_{j\ge0} g(D_0+j) \;\le\; g(D_0) + \int_{D_0}^\infty \sqrt u\,
+\e^{-2c_\varrho\sqrt{wu}}\,du \\
+= g(D_0) + \frac{2}{w^{3/2}}\int_{\sqrt{wD_0}}^\infty s^2
+\e^{-2c_\varrho s}ds
+\;\ll\; \frac{D_0}{c_\varrho\sqrt w}\,\e^{-2c_\varrho\sqrt{wD_0}} .
+\end{multline*}
+Collecting, $\lVert E_\chi\rVert_1 \ll A_0C_\varrho^2X^{1/2}L\,D_0
+\log(qT)\e^{-2c_\varrho\sqrt{wD_0}}$, and $A_0$ is absolute, which is
+the display.\footnote{The polynomial factor is $D_0 \asymp l^2$: one factor
+$\sqrt{D_0}$ comes from the $r$-integral inside
+$\lVert u_\rho\rVert_2^2$ (Step~3) and a second from the shell sum
+(Step~4).}
+
+\emph{Per-character and conductor adaptations.} Steps~1--3 are
+character-blind (linear algebra, then the archimedean window, whose
+$\varphi$, $w$, $L$, $\{\tau_k\}$ and $a$ are $\chi$-free); the
+adaptation sits in Step~4 at two points. (a) The density input is the
+conductor-uniform $N_\chi(t+1)-N_\chi(t) \le A_0\log(q(t+3))$
+(repository draft, Appendix~B.4, citing Montgomery--Vaughan Thm.~14.5
+and Iwaniec--Kowalski Thm.~5.24) in place of the source's
+$A_0\log(t+3)$; the conductor enters only inside the logarithm, which
+is why the final bound carries $\log(qT)$ rather than $\log(4T)$, and
+$A_0$ is one constant for all $\chi$ mod $q$ --- exactly what lets the
+same $\theta_0$ be used for every character. (b) For $\zeta$ the zeros
+are conjugate-symmetric and the source disposes of $\gamma \le 0$ as a
+single block; for $L(s,\chi)$ with $\chi$ complex the zero multiset is
+not conjugation-invariant, so the third block is handled by the
+$\chi \leftrightarrow \bar\chi$ reflection above, at no cost by the
+uniformity of $A_0$. One replacement, finally, is not an adaptation but
+a substitution of inputs: the source's $r^{-4}$ envelope (its $\varphi''
+\in L^1$) gives a shell sum $\asymp D_0^{-2}$ and permits $D_0 =
+\sqrt T$; ours gives the stretched exponential, whose $D_0 \asymp l^2$
+is what Corollary~\ref{cor:tail} needs and what
+\cite[Remark~7.2(iii)]{paper} named as the obstruction to the
+conductor aspect (v1 only: the remark is absent from \cite{AF26}).
+\end{proof}
+
+\begin{corollary}\label{cor:tail}
+With $D_0 = (3\lambda/8)^2(1+\varepsilon_0/4)^2\, l^2$ the tail is
+$O((\log q)^{-K})$ for every $K$, and $D_0 l = o(Tl)$ precisely
+because $T = (\log q)^{2+\varepsilon_0}$. Throughout,
+$\theta_0 = \theta_0(q) :=$ the $\chi$-free right-hand side of
+Lemma~\ref{lem:tail} with its absolute implied constant restored, so
+that $\lVert\widehat E_\chi\rVert_1 \le \theta_0$ for \emph{every}
+$\chi$ mod $q$ (the conductor-uniformity of $A_0$ is what makes one
+$\theta_0$ serve all characters), and the corollary's content is
+$\theta_0 = O((\log q)^{-K})$ for every fixed $K$.
+\end{corollary}
+
+\begin{proof}
+Take $w = 1$, $c_\varrho = 2/3$. Then $2c_\varrho\sqrt{D_0} =
+\tfrac43\cdot\tfrac{3\lambda}{8}(1+\tfrac{\varepsilon_0}{4})\,l =
+\tfrac\lambda2(1+\tfrac{\varepsilon_0}{4})\,l$, while $X^{1/2} =
+\e^{L/2} = \e^{\lambda l/2}$, so the two exponentials in
+Lemma~\ref{lem:tail} combine to
+\[
+X^{1/2}\e^{-2c_\varrho\sqrt{wD_0}} =
+\exp\Bigl(\tfrac{\lambda l}{2} - \tfrac{\lambda l}{2}
+\bigl(1+\tfrac{\varepsilon_0}{4}\bigr)\Bigr)
+= \e^{-\lambda\varepsilon_0 l/8}
+= \Bigl(\frac{qT}{2\pi}\Bigr)^{-\lambda\varepsilon_0/8} ,
+\]
+a fixed negative power of $q$ (recall $\lambda \to 1$). The surviving
+prefactor $C_\varrho^2 L D_0\log(qT) \ll l^4$ is polynomial in
+$\log q$, so $\theta_0 \ll l^4 q^{-\varepsilon_0/9} = O((\log
+q)^{-K})$ for every fixed $K$ --- this is the whole role of the
+$(1+\varepsilon_0/4)^2$ slack in $D_0$: it converts the strip factor
+$X^{1/2}$ from a break-even into a power saving. Finally
+$D_0 l \asymp l^3$, and $l^3 = o(Tl)$ iff $l^2 = o(T)$, i.e.\ iff
+$T/(\log q)^2 \to \infty$, which is precisely the choice
+$T = (\log q)^{2+\varepsilon_0}$.
+
+Two things are absorbed in the last display, and they, not the
+polynomial $l^4$, fix the threshold $q_0(\varepsilon_0)$.
+\emph{(i)} The $\ll$ hides
+$C_\varrho^2 = (2\e^{9/2}/I_b)^2 = 6.56\cdot10^8$. Consequently
+$\theta_0 < 1$ is a genuine condition and not a formality: written out
+with the constant restored it is exactly condition A7 of
+Section~\ref{sec:setup},
+$C_\varrho^2 L D_0\log(qT)\,\e^{-\lambda\varepsilon_0 l/8} \le 1$,
+which is the binding admissibility condition at
+$\varepsilon_0 \ge 1$. \emph{(ii)} The passage from the exact factor
+$(qT/2\pi)^{-\lambda\varepsilon_0/8}$ to the stated
+$q^{-\varepsilon_0/9}$ uses $\lambda/8 \ge 1/9$, i.e.\
+$\lambda \ge 8/9$, i.e.\ $\log\log q \ge 9$, i.e.\
+$q \ge \e^{\e^{9}} \approx 10^{3519}$ --- a larger threshold than any
+other in this paper, and one that binds only this display: nothing
+downstream uses the rounded exponent. Condition A7
+and the assembly of Section~\ref{sec:assembly} both carry
+$\e^{-\lambda\varepsilon_0 l/8}$, and the conclusion
+$\theta_0 = O((\log q)^{-K})$ for every fixed $K$ follows from the
+exact factor alone at a far lower threshold: $\lambda \ge 1/2$ already
+for $q \ge \e^{\e^2} > 1617$, whence $\theta_0 \ll l^4
+(qT/2\pi)^{-\varepsilon_0/16} \le l^4 q^{-\varepsilon_0/16}$.
+\end{proof}

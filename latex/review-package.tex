@@ -1,0 +1,1644 @@
+% review-package.tex — surgical extract of latex/family-theorem.tex for
+% expert review. Everything mathematical here is COPIED from
+% family-theorem.tex (cited as "Article, ...") or from the repository
+% prose family-theorem-draft.md / part2-inertia-port.md / proof-audit.md
+% (cited as "repository, <file>"). Nothing is re-derived here.
+% Compile: tectonic review-package.tex
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.2in]{geometry}
+
+\theoremstyle{plain}
+\newtheorem*{thmE}{Theorem 1.1 \textup{(Article; family-averaged Theorem E)}}
+\newtheorem*{corbridge}{Corollary 1.2 \textup{(Article; prime-conductor bridge)}}
+\newtheorem*{lemRT}{Lemma 3.2 \textup{(Article; rank--trace)}}
+\newtheorem*{lemOD}{Lemma 4.4 \textup{(Article; congruence off-diagonal)}}
+
+\newcommand{\avg}{\operatorname{avg}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Frob}[1]{\lVert #1\rVert_F}
+\newcommand{\Ghat}{\widehat{G}}
+\newcommand{\e}{\mathrm{e}}
+
+\title[Review package]{Two thirds of the zeros of Dirichlet
+$L$-functions at polylogarithmic height are simple and on the
+critical line, on average:\\ a review package}
+
+\author{Fredrik Pr\"uzelius}
+\date{Review package v8-sync, August 23, 2026\\
+Extracted from \texttt{latex/family-theorem.tex},
+Version 2.6-draft, 7 December 2026\\
+{\normalfont\small build id: git \texttt{8c80567}}}
+
+\usepackage{array}
+\usepackage[hidelinks,pdfusetitle,bookmarks=true,bookmarksnumbered=true]{hyperref}
+\raggedbottom
+\emergencystretch=3em
+\begin{document}
+
+\begin{abstract}
+This is not an exposition. It is a compact first-pass audit
+package for an analytic number theorist who wants to try to break
+the main theorem of \texttt{latex/family-theorem.tex} (``the
+Article''): the exact statement with its setup, the proof
+architecture,
+the two lemmas that carry the load, the two averaging-before-estimating
+steps, the uniformity ledger at the endgame, and an exact inventory of
+what is imported from \emph{``More than two thirds of the zeros of
+the Riemann zeta function lie on the critical line''} (2026; ``the
+source paper''). All statements, displays and constants are copied
+from the Article or from the repository prose, with provenance
+marked; no new mathematical claims are introduced here — every
+substantive statement traces to the Article, the repository audit,
+or the source paper. Section~\ref{sec:offdiag}
+is ex-counterexample terrain and is flagged as the most likely place
+for the next one. Nothing in this document is refereed.
+\end{abstract}
+
+\maketitle
+
+\emph{Version history and scope: see the unnumbered section
+``Version history and scope'' on the last page.}
+
+\section{The statement}\label{sec:stmt}
+
+\subsection*{Setup \textup{[Article, \S1 ``Setup and statement'', verbatim]}}
+Let $q$ be prime, $q \ge 5$, $q \to \infty$; all $q-2$ non-principal characters
+$\chi$ mod $q$ are primitive. Fix $\varepsilon_0 > 0$ and $C \ge 2 +
+\varepsilon_0$, and put
+\[
+T := (\log q)^{2+\varepsilon_0}, \quad
+l := \log\frac{qT}{2\pi}, \quad
+\lambda = \lambda(q) := 1 - \frac{C\log\log q}{\log q}, \quad
+L := \lambda l, \quad X := \e^{L}.
+\]
+The lower bound on $C$ is what makes $X < q/2$ at this $T$ (Article, Appendix~B.4);
+the numerical thresholds of the Article's Appendix~E are computed at
+$C = 2 + \varepsilon_0$.
+The bandwidth $\lambda$ is a \emph{free parameter} of the argument:
+the Article's zero side, prime side and reduction all run at an
+arbitrary fixed $\lambda \in (0,1)$, except where they evaluate a
+threshold, a scope or a rate at $\lambda(q)$ and say so, and the
+specialisation
+$\lambda = \lambda(q)$ is made in its assembly section.
+Window $I := (T, 2T]$ with margins $D_0 \asymp l^2$
+(Article, Corollary~3.5); Gabor lattice $\tau_k = T + 2\pi k/L$,
+$0 \le k < d = \lfloor LT/2\pi\rfloor$. The window function $\varphi$
+is the Gevrey flat-top with the \emph{integral-of-bump} ramp
+\begin{gather*}
+\varrho_B(x) := I_b^{-1}\int_0^x h(t)h(1-t)\,dt, \qquad
+h(t) := \e^{-1/t}\mathbf{1}_{t>0}, \\
+I_b := \int_0^1 h(t)h(1-t)\,dt = 7.0298584066\ldots\cdot 10^{-3},
+\end{gather*}
+chosen so that the Gevrey-2 constants of the Article's Appendix~A are
+provable by Cauchy's formula and the Leibniz rule alone. Interval
+arithmetic (Arb) certifies the enclosure $7.0298584066\cdot10^{-3} \le
+I_b < 7.0298584067\cdot10^{-3}$. For each
+$\chi$ let $G_\chi$ be the $d \times d$ Gram matrix of the Weil
+Hermitian form against the lattice states
+$f_k = \varphi(u)\e^{i\tau_k u}$, and $\Ghat_\chi := G_\chi/(aL^2)$,
+$a := L^{-1}\int\varphi^2$. Let $N_\chi(I)$, $N^{s}_{0,\chi}(I)$
+count zeros in $I$ (with multiplicity; simple on the line), written
+$N_\chi(T,2T)$ resp.\ $N^{s}_{0,\chi}(T,2T)$ wherever the endpoints
+are displayed --- the interval is the half-open $I = (T,2T]$ in
+either notation;
+$s_1(\chi), s_2(\chi)$ count simple resp.\ double on-line zeros in the
+buffered window $I' := (T - D_0, 2T + D_0]$, $N_{\mathrm{on},\chi}$
+counts on-line zeros there, and $p(\chi)$ the off-line pairs.
+$\widehat A_\chi$ denotes the near-window truncation of $\Ghat_\chi$
+(zeros with $\gamma \in I'$), so that
+$\Ghat_\chi = \widehat A_\chi + \widehat E_\chi$ with
+$\widehat E_\chi$ the tail block of the Article's Lemma~3.4.
+
+The two window facts used downstream, for reference: the Gevrey strip
+bound (Article, Lemma~3.3) is, for all $r \ne 0$ and $|y| \le 1/2$
+($w$ the ramp width, $w=1$ in this normalization),
+\[
+|\widehat\varphi(r - iy)| \;\le\; \e^{L|y|/2}\, C_\varrho\,
+(1 + w|r|)\, |r|^{-1}\, \e^{-\frac{2}{3}\sqrt{w|r|}},
+\qquad C_\varrho = 2\e^{9/2}/I_b \le 2.6\cdot 10^4 ,
+\]
+and (Article, Corollary~3.5) with
+$D_0 = (3\lambda/8)^2(1+\varepsilon_0/4)^2\, l^2$ the tail is
+$O((\log q)^{-K})$ for every $K$, and $D_0 l = o(Tl)$ precisely
+because $T = (\log q)^{2+\varepsilon_0}$.
+
+\begin{thmE}
+With the above choices, as $q \to \infty$,
+\[
+\frac{1}{q-2}\sum_{\chi \ne \chi_0} N^{s}_{0,\chi}(T, 2T)
+\;\ge\;
+\Bigl(\tfrac{2}{3} - O\Bigl(\frac{\log\log q}{\log q} +
+(\log q)^{-\varepsilon_0}\Bigr)\Bigr)
+\cdot \frac{1}{q-2}\sum_{\chi \ne \chi_0} N_\chi(T, 2T),
+\]
+and the analogous bound with $5/6$ holds for distinct zeros. The
+implied constants depend only on $\varepsilon_0$ and $C$.
+\end{thmE}
+
+\emph{Status.} Claimed by this draft; no analytic item is
+self-declared open. The three items declared open in earlier
+versions — the matching of the source paper's Lemma~5.4 to a
+function-valued majorant, the (5.10) weight-import audit at the
+source node of the chain (R5) $\to$ Lemma~4.4, and
+the diagonal import matching of
+Lemma~4.3, on which $m(\lambda)$ and hence both
+constants rest — were each derived and independently re-verified in
+the repository on 17 August 2026 and carry dated closure notes, the
+first of them closed by two independent blind re-derivations with a
+blind adjudication; see Section~7, Appendix~B.5 and
+Appendix~B.6. The closures are internal to this project, not
+external validation: nothing is yet externally
+refereed, and the analytic \S3--\S6 are not formalized in Lean.
+
+\begin{corbridge}
+Let $W \ge 0$ be supported in $[1,2]$, and for each prime $q$ let
+$(T_q, 2T_q]$ be the window of Theorem~1.1 for that modulus.
+Then, as $Q \to \infty$,
+\begin{multline*}
+\sum_{q \text{ prime}} W\!\Bigl(\frac qQ\Bigr)
+\sum_{\chi \ne \chi_0 \, (q)} N^{s}_{0,\chi}(T_q, 2T_q) \\
+\;\ge\;
+\Bigl(\tfrac23 - O\Bigl(\frac{\log\log Q}{\log Q} +
+(\log Q)^{-\varepsilon_0}\Bigr)\Bigr)
+\sum_{q \text{ prime}} W\!\Bigl(\frac qQ\Bigr)
+\sum_{\chi \ne \chi_0 \, (q)} N_\chi(T_q, 2T_q),
+\end{multline*}
+and the same inequality holds with $W(q/Q)$ replaced by
+$\mathbf 1_{q \le Q}$ (raw-count sums over all primes $q \le Q$;
+this reading provides the closest raw-count analogue within the
+prime-conductor subfamily). The $5/6$
+distinct-zero statement of Theorem~1.1 aggregates identically.
+Throughout, $\varepsilon_0$ and $C$ of Section~\ref{sec:stmt} are
+fixed and enter via $T_q$, $\lambda$ and the threshold $q_0$: the
+$W$-weighted form
+requires $Q > q_0(\varepsilon_0)$, since $W$ is supported in $[1,2]$
+and hence $q \ge Q$ on the support, while the unweighted form,
+which splits at $\sqrt Q$, requires $Q > q_0(\varepsilon_0)^2$.
+\end{corbridge}
+
+Two disclosures the Article attaches to the bridge (Article,
+Remark~1.3, abridged; the reviewer should read the full remark
+there): the corollary's display is in raw character sums, so the
+aggregation weight there is $w_q = W(q/Q)$, and it is in the
+per-modulus-\emph{average} representation of the same inequality
+that the weight reads $w_q = W(q/Q)(q-2)$ --- each modulus entering
+with its character count, the
+Conrey--Iwaniec--Soundararajan normalization convention; and the
+windows are per-conductor ($T_q = (\log q)^{2+\varepsilon_0}$), not a
+single common $t$-window, so in the unweighted version the aggregate
+is a ratio of sums over non-aligned windows. (The Article also records, in its Appendix~E, the outcome of the
+dedicated $T$-range audit of 17 August 2026:
+the proof of Theorem~1.1 extends, when $C \ge A$, to every $T$ with
+$(\log q)^{2+\varepsilon} \le T \le (\log q)^A$, an observation that
+the Article does not state as a theorem, and Remark~1.3
+states a common-window variant of the corollary conditional on it; the
+displayed corollary remains the per-conductor form.) The Article claims no
+record in the conductor-averaged setting and states that the $56\%$
+--$60.44\%$ Levinson-type results are \emph{not directly
+comparable}. Prior-work placement (Article, ``Relation to prior
+work''): fixed-modulus simple-and-on-line proportions \emph{do}
+exist unconditionally — Dickinson (Mathematika 2024) $38.2\%$
+averaged over characters mod one $q$, Wu (2019) $40.74\%$ per
+individual $\chi$ — but all require $T \gg q^{\varepsilon}$ or
+more, while the conductor-averaged results live in the polylog
+window; the two hypothesis classes are mutually exclusive, and the
+claim under review is scoped to the cell fixed prime modulus
+\emph{and} polylog window.
+
+\section{Proof architecture}\label{sec:arch}
+
+The chain, following the Article's own order (\S3, \S4, \S5, \S6).
+Each arrow names the object handed to the next step.
+
+\begin{enumerate}
+\item[(1)] \textbf{Zeros $\to$ $G_\chi$.} Zeros enter the Gram
+matrix $G_\chi$ of the Weil form against the Gabor states as rank-one
+blocks $u_\rho u_\rho^{T}$; $\Ghat_\chi = G_\chi/(aL^2)$ is real
+symmetric ($\rho \mapsto 1-\bar\rho$ invariance, $\varphi$ real and
+even). \emph{[Article, \S1, \S3.]}
+
+\item[(2)] \textbf{$G_\chi$ $\to$ inertia split.} Article, Lemma~3.1
+(the source paper's Prop.~4.1, per character):
+$\widehat A_\chi = P_\chi + Q_\chi$ with $P_\chi \succeq 0$,
+$\operatorname{rank} P_\chi \le s_1(\chi) + s_2(\chi)$,
+$\tr P_\chi \le N_{\mathrm{on},\chi}(I')$, $n_+(Q_\chi) \le p(\chi)$.
+Tail: $\Ghat_\chi = \widehat A_\chi + \widehat E_\chi$ with
+$\|\widehat E_\chi\|_1 \le \theta_0$ for \emph{every} $\chi$ ---
+$\theta_0$ the $\chi$-free right-hand side of the tail lemma
+(Lemma~3.4, Corollary~3.5), $\theta_0 \ll_{K,\varepsilon_0} (\log q)^{-K}$ for every fixed $K$.
+
+\item[(3)] \textbf{Inertia $\to$ rank--trace certificate.}
+Article, Lemma~3.2 (\S\ref{sec:ranktrace} below), \emph{per character
+for the truncation} $\widehat A_\chi$:
+$s_1(\chi) \ge 4\tr\widehat A_\chi - 2N_\chi(I') -
+\Frob{\widehat A_\chi}^2$.
+\emph{This is the only place the geometry is used, and it is linear in
+$\tr$ and $\Frob{\cdot}^2$.} The passage from $\widehat A_\chi$ to
+$\Ghat_\chi$ is made \emph{after family averaging}: per character no
+polylogarithmic bound on $\Frob{\Ghat_\chi}$ exists (an off-line zero
+high in the strip would make it a power of $q$ --- excluding that is
+the theorem's conclusion), so the Frobenius transfer is controlled by
+Cauchy--Schwarz against the averaged second moment,
+$\avg_\chi|\Frob{\widehat A_\chi}^2 - \Frob{\Ghat_\chi}^2| \le
+2\theta_0(\avg_\chi\Frob{\Ghat_\chi}^2)^{1/2} + \theta_0^2 =
+O(\theta_0\sqrt{Tl}) = o(1)$. (Through v7-sync this item stated the
+certificate directly for $\Ghat_\chi$ per character --- the round-1
+external adversarial review of 23 August 2026 found exactly that
+inference invalid in the Article; both are repaired, the Article at
+its Step~4 and assembly, this package here.)
+
+\item[(4)] \textbf{Certificate $\to$ family average.} Linearity
+makes the inequality average termwise over the $q-2$ non-principal
+characters, so only $\avg_\chi \tr\Ghat_\chi$ and
+$\avg_\chi \Frob{\Ghat_\chi}^2$ need prime-side evaluation. Per
+character these are hopeless at $T = \mathrm{polylog}(q)$ (errors are
+powers of $q$). \emph{[Repository, \textup{\texttt{gevrey-family.md}} \S1:
+``averaging in the favourable direction''.]}
+
+\item[(5)] \textbf{Average $\to$ character orthogonality.} Article,
+Lemma~4.2: for $q$ prime and $(mn,q)=1$,
+\[
+\frac{1}{q-2}\sum_{\chi\ne\chi_0}\chi(m)\bar\chi(n) =
+\frac{\varphi(q)\mathbf 1_{m \equiv n \ (q)} - 1}{q-2}, \qquad
+\frac{1}{q-2}\sum_{\chi\ne\chi_0}\chi(m)\chi(n) =
+\frac{\varphi(q)\mathbf 1_{mn \equiv 1 \ (q)} - 1}{q-2},
+\]
+plus the parity-resolved form
+$\frac{2}{\varphi(q)}\sum_{\chi(-1)=\pm 1}\chi(n) =
+\mathbf 1_{n \equiv 1} \pm \mathbf 1_{n \equiv -1} + O(1/q)$.
+The averaged trace (Lemma~4.1) becomes $\avg N(1+O(\mathcal T_q))$,
+the trace error being written $\mathcal T_q$ throughout to keep it
+apart from the source paper's lattice end-effects
+$\mathcal E_1, \mathcal E_2$ of R2.
+
+\item[(6)] \textbf{Orthogonality $\to$ congruence classes.} Three
+survivors: the diagonal $m=n$ with coefficient
+$[\varphi(q)-1]/(q-2) = 1$ exactly for prime $q$ (Lemma~4.3), giving
+the source paper's $\mathcal D$ with density $l$; the four classes
+$m \equiv \pm n$, $mn \equiv \pm 1 \pmod q$ (Lemma~4.4,
+\S\ref{sec:offdiag}); and the $-(q-2)^{-1}$-weighted full bilinear
+sums (R1, \S\ref{sec:R}).
+
+\item[(7)] \textbf{Classes $\to$ $H(\lambda)$.} Diagonal
+$\to (1/\lambda + \lambda/3)\avg N$; congruence classes $\to o(\avg N)$;
+trace $\to \avg N$. Inserting into (3)--(4):
+\[
+\frac{\avg s_1}{\avg N} \;\ge\; 4 - 2 - \Bigl(\frac{1}{\lambda} +
+\frac{\lambda}{3}\Bigr) - o(1) \;=\; H(\lambda) - o(1) .
+\]
+The distinct-zero count uses the variant
+$s_1 + s_2 + p \ge \tfrac12(4\tr\widehat A - N_\chi(I') -
+\Frob{\widehat A}^2)$ proved with Lemma~3.2 (Version 2.4.7; the
+versions through 2.4.6 wrote a per-site heuristic here), averaged
+with the same inputs and $\avg_\chi N_\chi(I') = (1 + 2D_0/T +
+o(1))\avg N$, giving $\avg N_d/\avg N \ge (3 - m(\lambda))/2 - o(1)$
+and $(3 - 4/3)/2 = 5/6$ at $\lambda \to 1$.
+\emph{[Article, \S5.]}
+
+\item[(8)] \textbf{$H(\lambda)$ $\to$ endgame $\lambda(q)$ $\to 2/3$.}
+$H$ is continuous with $H(1) = 2/3$; choosing
+$\lambda(q) = 1 - C\log\log q/\log q$ with $C \ge 2 + \varepsilon_0$
+keeps $X < q/2$ and makes the \textup{(R1)} sums
+$\mathcal O_1, \mathcal O_2$ (Article, Appendix~B.7)
+$\ll (\log q)^{-C-1}$ relative to the main term, while
+$H(\lambda(q)) = 2/3 - O(\log\log q/\log q)$
+— the dyadic $\lambda \to 1^-$ device of the source paper's
+Theorem~A proof. Uniformity at $\lambda = \lambda(q)$ is the table of
+\S\ref{sec:table}. \emph{[Article, \S5.]}
+\end{enumerate}
+
+Two structural remarks the reviewer should keep in hand.
+(a) Step~(7) presumes \emph{two} weight structures on the
+off-diagonal, one per orthogonality relation. The conjugate
+($\chi\bar\chi$) pairs carry the ratio frequency $(n/m)^{i\tau}$ and
+hence the weight $\min(T, 2/|\log(m/n)|)$; the same-sign ($\chi\chi$)
+terms carry the product frequency $(mn)^{i\tau}$ and hence the weight
+$\min(T, 2/\log(mn)) = 2/\log(mn)$ on the classes
+$mn \equiv \pm 1 \pmod q$, where $mn \ge q-1$ makes the second branch
+active. Both presumptions are certified separately by
+running the averaged second moment through the source paper's \S5
+(steps R1--R6, of which R1 and R2 are reproduced in \S\ref{sec:R} and
+the two weights are extracted in R5).
+(b) The load-bearing regime is $X < q/2$: at $\lambda = \lambda(q)$,
+$T = (\log q)^{2+\varepsilon_0}$, the classes $m \equiv \pm n$ are
+\emph{empty} and the whole congruence burden falls on
+$mn \equiv \pm 1$.
+
+\section{Lemma 3.2 --- the rank--trace certificate}\label{sec:ranktrace}
+
+\begin{lemRT}
+Per character, for the near-window truncation $\widehat A_\chi$ of
+Section~1,
+$s_1(\chi) \ge 4\tr \widehat A_\chi - 2N_\chi(I') -
+\Frob{\widehat A_\chi}^2$ and, for the distinct zeros,
+$s_1(\chi) + s_2(\chi) + p(\chi) \ge \tfrac12\bigl(4\tr \widehat A_\chi
+- N_\chi(I') - \Frob{\widehat A_\chi}^2\bigr)$; both inequalities are
+linear in $\tr$ and $\Frob{\cdot}^2$, hence average termwise over the
+family. The same inequalities for $\Ghat_\chi$ in place of
+$\widehat A_\chi$ hold only up to the tail error $O(\lVert\widehat E_\chi\rVert_1(1 + \Frob{\Ghat_\chi}))$ of
+Step~4 below; that passage is made explicitly, and charged, in
+Section~5.
+\end{lemRT}
+
+\emph{Provenance and proof status.} The repository identifies the
+lemma as an import: ``Lemma~2.2 (rank--trace; the paper's Lemma~3.2,
+Lean-verified there) applies per character and is linear in $\tr$ and
+$\|\cdot\|^2_F$; hence the counting inequality of the paper's
+Prop.~4.4(ii) \dots\ averages over the family termwise''
+\emph{[repository, \textup{\texttt{family-theorem-draft.md}} \S2.1, verbatim;
+its Lemma~2.2 is the Article's Lemma~3.2]}. It is the source paper's
+Lemma~3.2 / Prop.~4.4(ii): pure linear algebra plus Sylvester's law of
+inertia, applied to $\widehat A_\chi$ via Lemma~3.1.
+
+\emph{[Resolved --- was the review package's one open TODO.]} The proof
+is now written out in the Article, immediately after the statement of
+its Lemma~3.2 (Article \S3, ``The zero side''), as a faithful port of
+the source paper's Lemma~3.2 and Prop.~4.4(ii): Step~1 the matrix
+inequality $\|P+Q\|_F^2 \ge c\tr P - \tfrac{c^2}{4}r + 2c\tr Q - c^2b$
+(von Neumann's trace inequality on $\tr(PQ_-)$, then $x^2 \ge cx -
+c^2/4$ and $x^2 \ge 2cx - c^2$); Step~2 the regrouping of Lemma~3.1's
+decomposition into $P_1$ (simple on-line zeros only, $\tr P_1 \le
+s_1$ by the Gabor--Poisson normalization) and $Q'$ (multiple on-line
+zeros plus pairs, $n_+(Q') \le s_2 + p$ by Sylvester); Step~3 the
+counting closure via $N_\chi(I') \ge s_1 + 2s_2 + 2p$; Step~4 the
+passage $\widehat A_\chi \to \Ghat_\chi$ through the tail bound. The
+Article's proof also carries a closing paragraph, \emph{per-character
+adaptation}, isolating the two places where the $\zeta$-argument needs
+adapting --- see \emph{the attack surface} below. Two things a
+reviewer should still note: the proof is not in Lean on this side
+(the source paper's Lean development covers its own Lemma~3.2,
+\texttt{rank\_trace\_ineq}, and Prop.~4.4(ii),
+\texttt{ZeroSide.Mult.mult\_two}; that development is the
+\texttt{anthropics/zeta-23-lean} repository, tag \texttt{v1.0},
+Mathlib \texttt{51e6992efd06}, which in the released version formally
+verifies both its Theorem~A and its per-character Dirichlet
+Theorem~B --- but no family statement), and the port is checkable against
+the source paper rather than independently derived.
+
+\emph{Independent corroboration of the imported inequality.} Step~1's
+$c = 2$ inequality is also proved --- independently, by a human, and
+by a different route that avoids von Neumann's trace inequality
+altogether (minimisation of $U \mapsto F(A, UBU^{\dagger})$ over the
+compact unitary group, whose stationarity condition forces
+$[A, B_U] = 0$ and hence simultaneous diagonalisation, followed by
+three scalar squares) --- as Lemma~3.4 of the unsigned informal note
+accompanying the source paper (5~pp., 10 August 2026; repository copy
+\texttt{external-review/anthropic-informal-note.pdf}, sweep notes in
+\texttt{anthropic-page-links-notes.md} \S1.3). The note renumbers
+everything and carries no constants, so it is corroboration only,
+never a label source; but it upgrades the provenance of the single
+most load-bearing import in this package from ``trusted from a
+machine-written preprint'' to ``independently reproved by a human
+reader''.
+
+\emph{Mechanism (repository, \textup{\texttt{part2-inertia-port.md}} \S4,
+verbatim).} ``The per-character counting inequality (Part~I,
+Lemma~3.2 = the paper's Prop 4.4(ii), pure linear algebra +
+Sylvester inertia) \dots\ is linear in $\tr$ and $\|\cdot\|^2_F$, so it
+averages termwise.'' And, on why it is the inertia rendering of the
+classical trick: ``term by term, $4\tr - 2N$ is the $(2 - m_\rho)$-trick
+and $\|\Ghat\|^2_F$ is the kernel pair sum. What inertia \emph{adds}
+is that the certified zeros are on the critical line
+($\operatorname{rank} P \le s_1 + s_2$ lives on the line), which no
+Fej\'er argument sees.'' The same certificate fed with
+$F(\beta) = \min(|\beta|,1)$ at bandwidth $\lambda \in (1,2)$ returns
+$H_2(\lambda) = 1 - 1/(3\lambda^2)$, the \"Ozl\"uk--CLLR Lemma~9
+function --- a consistency check, not a proof.
+
+\emph{The attack surface.} The source paper's Prop.~4.1/4.4 are
+stated for $\zeta$; the Article's Lemma~3.1 asserts they hold per
+$\chi$ via $\overline{L(\bar s,\chi)} = L(s,\bar\chi)$ with
+$\chi \leftrightarrow \bar\chi$ and evenness of $\varphi$. Whether
+that suffices is Question~(3) of \S\ref{sec:questions} --- and it is
+exactly what the inlined proof's \emph{per-character adaptation}
+paragraph isolates: for $\zeta$ the zeros are invariant under both
+$\rho \mapsto \bar\rho$ and $\rho \mapsto 1-\rho$, whereas for
+$L(s,\chi)$ only the composite $\rho \mapsto 1 - \bar\rho$ preserves
+the zeros of the same $L$-function, and the whole per-character
+question is whether that composite alone carries the block
+classification (it does, if Lemma~3.1 holds). The second, smaller
+adaptation is that the normalization $aL^2$ and the lattice
+$\{\tau_k\}$ are archimedean and $\chi$-free, which is what makes the
+certificate's coefficients $\chi$-independent and the average
+termwise.
+
+\section{Lemma 4.4 --- the congruence off-diagonal}\label{sec:offdiag}
+
+\begin{lemOD}
+Let $q$ be prime and $2 \le X < q/2$. Each opposite-sign pair $(m,n)$,
+$m \ne n$, $m \equiv \pm n \ (q)$,
+enters the reduced second moment with weight at most
+$2\pi b L\min(T, 2/|\log(m/n)|)$; each \emph{same-sign} pair
+with $mn \equiv \pm 1 \pmod q$, $m \ne n$, enters with weight at
+most $2\pi b L \cdot 2/\log(mn)$ (the $\chi\chi$-product
+carries frequency $(mn)^{i\tau}$, so the class weight is the
+same-sign one). The four
+congruence classes $m \equiv \pm n$, $mn \equiv \pm 1 \pmod q$, the
+same-sign diagonal $m = n$ with $m^2 \equiv \pm 1 \pmod q$ included,
+together contribute at most
+\[
+4\pi b\,L(L+2), \qquad\text{uniformly in } T \ge 1,
+\]
+which is $o(Tl)$ as soon as $T/\log q \to \infty$.
+\end{lemOD}
+
+\emph{Version 2.4.6.} The Article proves the lemma by the involution
+argument: under $X < q/2$ each $m$ has at most one same-sign partner
+across both signs (the least positive residues of $\bar m$ and
+$-\bar m$ sum to $q$), the pairs form the graph of an involution
+$\sigma$, the weight is $\le 4\pi b$ from $mn \ge q - 1$ and
+$L < \log(q-1)$, and $\sum a_m a_{\sigma(m)} \le \sum a_m^2 \le
+L(L+2)$. The discussion below --- cases (i)--(iv), the $16\pi$
+constant, the ex-counterexample note --- is the record of the versions
+through 2.4.5 and of the fiber-count route the Lean formalization
+covers.
+
+\emph{Scope of the uniformity claim.} (An earlier version declared
+the $mn \equiv \pm 1$ class with the opposite-sign weight; corrected
+after a numerical stress test — repository,
+\texttt{case-iv-stress.md}, D1.) The counting bound itself ---
+the $\ll$-display --- is proved uniformly in $T \ge 1$ at
+fixed $\lambda < 1$: no case uses a lower bound on $T$, each pair
+weight being bounded through its $2/|\log(\cdot)|$ branch alone. What
+needs the window is the passage from that bound to $o(Tl)$, and it
+needs exactly the displayed $T \ge (\log q)^{2+\varepsilon}$. We
+state and use the lemma on $X < q/2$, the regime Theorem~1.1
+occupies: at the endgame choice $\lambda = \lambda(q)$,
+$T = (\log q)^{2+\varepsilon_0}$ that holds for every
+$q \ge 20$ (Appendix~B.4); there the classes of cases
+(i)--(iii) are empty, the case analysis has been stress-tested, and
+the same-sign diagonal of case~(iv)(a) --- the one sub-argument that
+does invoke $X < q/2$, to get at most one class representative in
+$[1,X]$ --- is elementary. At $X \ge q$ all four classes are live and
+that sub-argument would have to be redone; the regime is in any case
+unreachable from this window, since $X \ge q$ forces
+$T \ge 2\pi q^{(1-\lambda)/\lambda}$, which at $\lambda = \lambda(q)$ is
+$2\pi(\log q)^{C/\lambda} > T$. \emph{The
+restriction is a matter of scope, not of validity, and it is not a
+consequence of Lemma~F}: Lemma~F certifies the \textup{(R2)}
+majorant, whereas this lemma's weight hypothesis comes from
+step~\textup{(R5)} and the source's (5.10), which carry no
+$X$-versus-$q$ condition at all.
+Quantitatively, the $(\log qX)^3$-term is $o(Tl)$ at rate
+$O((\log q)^{-\varepsilon_0})$ relative to the budget at the
+endgame choice $T = (\log q)^{2+\varepsilon_0}$, with derived
+constant $16\pi$: the term is $(\log qX)^3 \approx 8(\log q)^3$
+(since $\log qX = (1+\lambda)\log q + O(\log\log q) \to 2\log q$),
+and the certificate consumes it as a fraction of
+$\avg N \asymp Tl/2\pi$ (Lemma~4.1, Step~4), so the
+rate is $2\pi \cdot 8(\log q)^3/(Tl) = 16\pi(\log
+q)^{-\varepsilon_0}(1+o(1))$; the specialization
+$\varepsilon_0 = 1$ gives $16\pi/\log q$. (Versions through 1.9
+printed the constant as $8\pi$, which matched neither the shown
+numerator measured against $Tl$, which gives $8$, nor the $\avg
+N$-normalisation the certificate uses, which gives $16\pi$; the
+undocumented $\pi$ is removed and the honest larger constant is
+carried into condition A8 and the thresholds of
+Section~1.) This is an explicit rate in
+place of the bare $o(\cdot)$; it is the slowest-decaying error in
+the assembly and was stress-tested numerically with zero violations
+across $q \le 10^7$ and adversarial $q$/$X$-selection
+(repository, \texttt{case-iv-stress.md}).
+
+Cases (i)--(iii) are summarized; case (iv) is abridged with every display and constant verbatim (three prose parentheticals of the Article's proof are elided).
+
+With $a_n = \Lambda(n)/\sqrt n$ [Article, \S4, abridged]:
+\emph{Case (i), far pairs $m \ge 2n$, $m \equiv n \pmod q$}:
+$\log(m/n) \ge \log 2$ gives weight $O(L)$; the class has $\le X/q+1$
+members and $m - n$ a positive multiple of $q$ forces $m \ge n+q \ge q+1$
+(Lean \texttt{far\_class\_lower}), so
+$\sum_m a_m \ll \log X(2\sqrt X/q + (q+1)^{-1/2})$ and, against
+$\sum_n a_n \ll \sqrt X\log X$ \emph{and} the per-pair weight
+$O(L) = O(\log X)$,
+$(i) \ll X(\log X)^3/q + \sqrt X(\log X)^3/\sqrt q$ (the weight
+factor was omitted in versions up to 1.8-draft, costing one $\log X$;
+corrected in the Article's Lemma 4.4 and immaterial there, the term
+being $O((\log X)^3)$ under $X < q/2$).
+\emph{Case (ii), near pairs $n < m < 2n$}: $m = n+kq$,
+$\log(m/n) \ge kq/(2n)$, weight $\ll Ln/(kq)$; the harmonic $k$-sum
+gives $1+\log X$ per $n$, hence
+$(ii) \ll \psi(X)(1+\log X)(\log X)/q \ll X(\log X)^3/q$ by Chebyshev
+alone. \emph{Case (iii), $m \equiv -n \pmod q$, near pairs}: $m = n+j$
+with $j \equiv (q-2)n \pmod q$, $\log(1+j/n) \ge j/(2n)$, weight
+$\le 4n/j$; the $j$-sum splits into its least element (the
+$j_0$-cycling engine, $c = q-2$ coprime to $q$) and the $q$-spaced
+tail, assembling to $X(\log X)^3/q$ plus a standalone
+$(\log q)^3$-term. Far pairs of this class use the residue-choice
+engine of case (iv) with $a(n) := q - (n \bmod q)$.
+
+\subsection*{Case (iv), $mn \equiv \pm 1 \pmod q$ \textup{[Article,
+\S4, abridged --- displays verbatim]}}
+
+For each $m$ the class of $n$ is the single residue class of
+$\pm\bar m \pmod q$ --- but, contrary to an earlier version of this
+proof, case (i)'s counting does NOT apply verbatim: the class's least
+element $r(m)$ can be small (e.g.\ $q = 101$, $m = 51$, $n = 2$), and
+the crude bound loses a power of $q$. Two repairs, either sufficient.
+(a) The weight: $mn \ge q - 1$ on the class (for $(m,n) \ne (1,1)$,
+which is all that is needed here; the single pair $m = n = 1$ carries
+$\Lambda(1) = 0$), so the
+\emph{same-sign} weight is
+$\le 2\pi bL \cdot 2/\log(mn) \le 4\pi bL/\log(q-1) \ll 1$ —
+the class lower bound feeds the weight itself, since
+$L \le (1+o(1))\log q$ at polylog $T$, and the accounting below
+uses this $O(1)$ form; and by the class lower
+bound, the inner sum is $\le \log X(2\sqrt X/q + r(m)^{-1/2})$. The
+$2\sqrt X/q$-part assembles to $X(\log X)^3/q$ as in case (i); for the
+$r(m)^{-1/2}$-part, Cauchy--Schwarz in $m$ against the
+$\bar m$-cycling average gives
+\[
+\log X\,\Bigl(\sum_m \Lambda(m)^2/m\Bigr)^{1/2}
+\Bigl(\sum_m r(m)^{-1}\Bigr)^{1/2}
+\ll (\log X)^{2}\,\bigl((X/q+1)(2+\log q)\bigr)^{1/2}
+\]
+--- of size $(\log q)^{O(1)}(1 + \sqrt{X/q})$, which is $o(Tl)$.
+\emph{The diagonal of this class.} The pairs $m = n$ with
+$m^2 \equiv \pm 1 \pmod q$ are present here (the $\chi\chi$-product
+has no diagonal restriction; the restriction $m \ne n$ belongs to the
+$\chi\bar\chi$-product, whose diagonal is Article Lemma~4.3) and are
+not covered by the counting above. They are harmless. For $X < q/2$
+each of the residue classes $r$ with
+$r^2 \equiv \pm 1 \pmod q$ --- two of them ($r = \pm 1$) always, and
+two more when $q \equiv 1 \pmod 4$, so at most four --- has at most
+one representative in $[1,X]$
+--- and the branch $m^2 \equiv 1$ forces $m = 1$, where
+$\Lambda(1) = 0$ --- so at most one $m$ per modulus survives; the
+bound $mn = m^2 \ge q-1$ holds for it as well, so the same-sign
+weight $2\pi bL \cdot 2/\log(m^2) \ll L$ applies unchanged. For that
+single surviving $m$, $m \ge \sqrt{q-1}$ and $\Lambda(m) \le \log m$
+give $\Lambda(m)^2/m \le (\log m)^2/\sqrt{q-1}$, so the whole
+same-sign diagonal contributes
+$\ll L\log q/\sqrt q \asymp (\log q)^2 q^{-1/2}$,
+absorbed by the standalone $(\log qX)^3$-term with room to spare
+(earlier versions quoted $O(\log q)$, dropping the per-pair
+weight $\ll L$ and discarding the $m^2 \ge q-1$ saving at once).
+The class is
+non-empty: $q = 5, m = 2$; $q = 17, m = 4$; $q = 41, m = 9$;
+$q = 73, m = 27$; eight instances for $q < 400$ (enumeration and
+accounting: repository, \texttt{boundary-conditions-audit.md}
+\S4.2). (b)
+Alternatively, for FIXED $\lambda < 1$ (not at the endgame, where the
+divisor loss $X^{o(1)}$ beats the vanishing margin $q/X$):
+divisor-pair counting on $mn = kq \pm 1$, $k \le X^2/q$, gives
+$X^{1+o(1)}/q$ (that $o(1)$ is the divisor bound's, not the
+$\varepsilon$ of the lemma's window hypothesis; earlier versions
+wrote both as $\varepsilon$). Repair (a) is the load-bearing one.
+
+The Lean engines cited by the Article for (a) are
+\texttt{ap\_rsqrt\_sum\_le\_of\_lb} (inner sum under a class lower
+bound), \texttt{choice\_inv\_sum\_le} (the generalized-fiber cycling
+engine --- \texttt{cycle\_inv\_sum\_le} handles only linear maps),
+\texttt{fib\_of\_class\_choice} (the fiber hypothesis for
+$a(m) = \pm\bar m$: each fiber lies in the single residue class
+$m \equiv \pm\bar v$), and the assembled
+\texttt{same\_sign\_pairs\_sum\_le\_sharp}.
+
+\emph{Regime remark} [Article, \S4]: ``at the endgame choice
+$\lambda = 1 - C\log\log q/\log q$, $T = (\log q)^{2+\varepsilon_0}$ one has
+$X < q/2$ for large $q$, so the classes of cases (i)--(iii) are EMPTY
+and the entire congruence burden is case (iv) via $mn = kq \pm 1$ ---
+the reason its repair above is load-bearing.''
+
+\subsection*{Honest note: this is ex-counterexample terrain}
+
+An earlier version of the Article proved case (iv) by asserting that
+``case (i) applies verbatim''. \emph{That argument was false.} The
+failure mechanism: case (i)'s counting rests on the class of $m$
+modulo $q$ having \emph{least element $\ge q+1$} (there, $m - n$ is a
+positive multiple of $q$, so $m \ge n+q$). For $mn \equiv \pm 1$ no
+such lower bound holds --- the least element $r(m)$ of the class
+$\pm\bar m$ can be $O(1)$, as at $q = 101$, $m = 51$, $n = 2$
+($51 \cdot 2 = 102 \equiv 1$). Feeding a small $r(m)$ into the
+partial-summation step loses a full power of $q$, and the bound
+collapses.
+
+Two facts make this the natural place to look for the next
+counterexample. First, it was found by an adversarial internal review
+round and classified CRITICAL --- ``a real hole, with counterexample,
+repaired by a different argument'' [Article, \S8]; the repository
+audit records it as ``THE ORIGINAL ONE: `case (i) verbatim' was
+FALSE (the least representative can be small; the $q$-distance
+argument does not suffice). Found by referee~B [an internal AI
+instance] (CRITICAL),
+counterexample constructed, a new route built'' and flags the item
+``\textbf{ex-counterexample terrain}'' [repository,
+\texttt{proof-audit.md} \S B4]. Second, by the regime remark this is
+precisely the class carrying the \emph{entire} congruence burden in
+the regime where the theorem is actually applied. A defect in
+repair~(a) is therefore not a local blemish; it is fatal to the
+theorem.
+
+Repair (b) was explicitly restricted to fixed $\lambda < 1$ in
+adversarial internal review, because at the endgame the
+$X^\varepsilon$ loss beats the margin $q/X$, which there is at most
+polylogarithmic [repository,
+\texttt{referee-notes.md}]. So there is no fallback: at
+$\lambda = \lambda(q)$, repair~(a) is the only route.
+
+\section{R1 and R2 --- averaging before estimating}\label{sec:R}
+
+Context [Article, \S6, verbatim]: ``Lemma~4.4 \emph{assumed} that each
+opposite-sign off-diagonal pair carries the weight
+$\min(T, 2/|\log(m/n)|)$, and each same-sign pair (the
+$mn \equiv \pm 1$ classes) the weight $2/\log(mn)$. This
+section certifies both assumptions by running the averaged second
+moment through the source paper's \S5 machinery, averaging
+\emph{before} estimating. Write, per character,
+$L^2\tr\widetilde G_\chi^2 = \iint_{\mathbb R^2}
+K(\tau,\tau')^2\,\nu_\chi(\tau)\nu_\chi(\tau')\,d\tau\,d\tau'$ --- the
+paper's (5.6), an exact identity over $\mathbb R^2$ with the lattice
+kernel $K$, whose proof is $\chi$-blind; the main-term form with
+$\Phi(\tau-\tau')^2$ over $I \times I$ is what remains after the
+Lemma-5.4 error treated in (R2). Average over the $q-2$ non-principal
+characters.''
+
+\emph{(R1) Averaged density product} [Article, \S6, verbatim].
+$\nu_\chi = \mu_{\kappa(\chi)} + P_{X,\chi}$ splits the average into
+parity blocks; the character sums of Lemma~4.2 (plain and
+parity-resolved) leave the classes $m \equiv \pm n$ and
+$mn \equiv \pm 1 \pmod q$ \emph{plus} the $-(q-2)^{-1}$-weighted full
+bilinear sums that the orthogonality identity carries: by
+Montgomery--Vaughan mean-value bounds these obey
+$\mathcal O_1 \ll L^2 X/(q-2)$ and $\mathcal O_2 \ll XL/(q-2)$, both
+$o(\mathrm{main})$ since $X/(qTl) \to 0$; they are
+carried, not dropped. The full accounting --- the objects, their
+weights, both bounds with explicit constants, and the main-term
+comparison --- is now \emph{inlined} as Appendix~B.7 of the Article
+(in its decoupling appendix), superseding the repository draft's
+Lemma~4.5 (\texttt{family-theorem-draft.md}); what the
+Article recorded through Version~2.2 as a declared writing task is
+thereby discharged, and it remains deliberately \emph{not} a fourth
+item alongside the (now all closed) (G1)--(G3).
+The $-1$ classes are real: at $q = 43$ one has
+$2^7 = 128 \equiv -1$, and the measured parity-resolved averaged prime
+density (rms $0.0908/0.0906$ against predicted $0.0893$) confirms the
+$128$-term.
+
+\emph{(R2) End effects must be averaged first} [Article, \S6,
+verbatim]. The paper's $\mathcal E_1, \mathcal E_2$ bounds (its
+Lemma 5.4) use the pointwise bound $|\nu_\chi| \le B \approx l +
+4\sqrt X$; per character, $\sqrt X = (qT)^{\lambda/2}$ is a fatal
+power of $q$. But both errors are bilinear in $(\nu, \nu')$, so we run
+them on the \emph{averaged} kernel
+$\mathrm{avg}_\chi[\nu_\chi(\tau)\nu_\chi(\tau')]$ (the interchange
+justified by the global growth bound $|\nu_{X,\chi}(\tau)| \ll
+l + \sqrt X + \log(2+|\tau|/T)$ --- the Article's B.6 through
+version~2.4 printed a false constant bound here; corrected 23 August
+2026). By Cauchy--Schwarz over the family this is
+$\le \bar B(\tau)\bar B(\tau')$ with
+$\bar B(\tau)^2 := \mathrm{avg}_\chi\,\nu_\chi(\tau)^2 \ll
+\bigl(l + \log(2 + |\tau|/T)\bigr)^2$ --- bounded $\ll l^2$ on compact
+windows, with the archimedean growth at large $|\tau|$ absorbed by the
+$r^{-2}$ branch of the envelope, as in the paper's own
+$\mathcal E_2$ treatment (a flat ``$\ll l^2$ pointwise'' claim would
+be false on the unbounded region): the effective $B^2$ is $l^2$, not
+$X$, and the substituted Lemma-5.4
+errors obey $|\mathcal E_1| \ll L^3\bar B_I^2\Psi_0$ and
+$|\mathcal E_2| \ll L^3l^2\Psi_0\log T$ with
+$\bar B_I := \sup_{|\tau| \le 4T}\bar B(\tau)$,
+$\bar B_I^2 \le l^2/4$ ($l \ge 63$), $\Psi_0 \ll \log L$ and
+$\log T = (2+\varepsilon_0)\log\log q$; on the $\iint$-scale of
+(5.6) the main term is $L^2\bar M \asymp (b/2\pi)L^3Tl^2$, and
+the relative error is $\ll (2+\varepsilon_0)(\log\log q)^2(\log
+q)^{-(2+\varepsilon_0)} = o(1)$ for every fixed $\varepsilon_0 > 0$
+— the matching is closed (Section~7, item (G1), and
+Appendix~B.6).
+
+\emph{What R2 imports, in the repository's own words} [repository,
+\texttt{family-theorem-draft.md}, Appendix C.1$'$, verbatim]: ``The
+paper's proof of Lemma 5.4 uses only (a) the envelope
+$|\hat\varphi(r)| \le \psi(r)$ with $\psi$ integrable and decaying
+(our Appendix~A envelope is stronger than the $r^{-2}$ it needs), and
+(b) a POINTWISE bound $|\nu(\tau)\nu(\tau')| \le B^2$ on the relevant
+region.'' The Article's Appendix~B.6 now takes
+$\psi := \min\{\|\varphi\|_1,\,
+C_\varrho(1+w|r|)|r|^{-1}\e^{-\frac23\sqrt{w|r|}}\}$ --- a
+\emph{minimum}, as in the source's own (2.17). Versions 1.7--1.8
+instead split at $|r| = 1$, setting $\psi := \|\varphi\|_1$ on
+$|r| \le 1$ on an external recommendation; that is a valid pointwise
+bound but gives $\int\psi \asymp L$ where the source's (2.18) needs
+$\ll \log L$, and $\Psi_0$ enters the source's $\mathcal E_2$
+linearly. Reviewers should check the minimum form, not the split. The kernels are
+$\mathcal E_1 := \iint (K^2 - K_\infty^2)\nu(\tau)\nu(\tau')$, bounded
+via the paper's (5.7), $|K^2 - K_\infty^2| \le 2aL^2|K_{\mathrm{out}}|$,
+and $\mathcal E_2 :=$ the $I'$-truncation error; the note records that
+an earlier ``$(K_\infty - K_d)^2$'' display was wrong algebra, with
+bilinearity and the final estimate unchanged.
+
+\emph{Where input (b) now comes from --- and what it no longer
+touches.} The majorant is supplied \emph{freestanding} by the
+decoupling lemma of Appendix~\ref{app:decouple} below (Lemma~A.1
+here; the Article's Appendix~B, Lemma~F): character orthogonality, an
+elementary Chebyshev--Mertens diagonal bound and the size relation
+$X < q/2$ alone give $\bar B(\tau) \ll l + \log(2+|\tau|/T)$, hence
+$\bar B(\tau)^2 \ll l^2$ on $|\tau| \le 4T$, with no input from
+Lemma~4.4, the prime part uniformly in $\tau$, and with the exact identity
+machine-checked in Lean~4. Because the prime part enters only through
+the pointwise inequality $(\mathrm{Re}\,S_\chi)^2 \le |S_\chi|^2$,
+only $\chi\bar\chi$-products are ever averaged, so the classes
+$mn \equiv \pm 1$ --- Lemma~4.4's repaired case~(iv) --- \emph{never
+enter R2}. (Historical note: an earlier draft justified the same
+kernel bound through Lemma~4.4, whose weight hypothesis R5 certifies
+from the same machinery, creating a possible cycle; the decoupling
+resolves it. Under $X < q/2$ there are in any case no congruence
+terms in the averaged diagonal to count.)
+
+\emph{The item that was last to close} [Article, Appendix~B.6 and
+Section~7, item (G1)]:
+whether the source paper's Lemma 5.4 survives the replacement of
+its \emph{constant} pointwise bound $B^2$ by the \emph{function}
+$\bar B(\tau)\bar B(\tau')$ --- i.e.\ whether the envelope integrals
+$\int \psi(r)(l + \log(2+|r|/T))\,dr$ and their two-dimensional
+analogues converge with the claimed size --- is not established by
+Lemma~F, which supplies only the majorant's shape. It was the
+\emph{first} of the three analytic items Theorem~1.1 declared open
+in Version~1.8, and the last to close: on 17 August 2026 the
+source's proof was re-run line by line under the substitution by
+two independent solvers on an identical frozen brief, sealed from
+each other, and blindly adjudicated by a third instance
+(repository: \texttt{experiment-5.4/BRIEF.md}, the two
+solutions, \texttt{experiment-5.4/COMPARISON.md}). Both derivations reach the
+same accounting. As corrected in Version~2.6 of the Article (the
+supremum $\bar B_I$ over $|\tau| \le 4T$, the unbounded ranges
+bounded through $l$) it reads $|\mathcal E_1| \ll L^3\bar B_I^2\Psi_0$,
+$|\mathcal E_2| \ll L^3l^2\Psi_0\log T$ with
+$\bar B_I^2 \le l^2/4$ ($l \ge 63$), matched-scale ratio
+$\ll (2+\varepsilon_0)(\log\log q)^2(\log q)^{-(2+\varepsilon_0)} =
+o(1)$ for every fixed $\varepsilon_0 > 0$; the two unbounded ranges
+contribute $\ll C_2 l/T$ and $\ll C_2 Ll$. With that, the
+decoupling of R2 is validated, and no analytic item remains open.
+\emph{The size of the risk, corrected in Version~1.9 and now
+certified in 2.0.} Versions up to
+1.8-draft warned that ``a hidden $(\log q)^C$ can destroy the
+$o(1)$''. It cannot: the source prints its logarithmic factors,
+each of which is named ---
+$|\mathcal E_1| \ll L^3B^2\log L$,
+$|\mathcal E_2| \ll L^2\Psi_0B\cdot BLl \ll L^3B^2 l\log L$ ---
+and all envelope moments it consumes are explicit in its (2.18)
+($\Psi_0 \ll \log L$, $\int\psi|r| \ll \log L$,
+$\int\psi^2 \le 8L$), while the only new growth
+$\bar B$ introduces is $\log(2+|\tau|/T)$. The certified loss is
+$(2+\varepsilon_0)(\log\log q)^2$. The adjudication supersedes both
+ratios earlier versions printed for this step: B.6's
+$Ll/T \asymp (\log q)^{-\varepsilon_0}$ (a scale mixing,
+conservative by $L^2$) and (G1)'s inferred
+$l\log l/T \asymp (\log q)^{-1-\varepsilon_0}\log\log q$ (the
+source's $l$-factor is $\log T$ in origin and transcribes as
+$(2+\varepsilon_0)\log\log q$, not as $\ell$; the mechanical
+$\ell$-transcription overstated the error by $\ell/\log T$).
+\emph{The second item (G2), the (5.10) weight-import audit, is
+closed} --- 17 August 2026, and the closure record is the Article's
+Section~7. It asked whether the source-(5.10) weights were imported
+independently and with the right normalisation, and it is answered by
+derivation rather than by reading: expanding
+$P_{X,\chi}(\tau)P_{X,\chi}(\tau')$ in the Article's own
+normalisation and substituting $\tau = \tau' + x$ reproduces
+source~(5.10) with its outer factor $1/(2\pi^2)$; the two inner
+integrals obey
+$|\int_{T+x^-}^{2T-x^+}(n/m)^{i\tau'}d\tau'|
+\le \min(T, 2/|\log(m/n)|)$ and
+$|\int_{T+x^-}^{2T-x^+}(mn)^{i\tau'}d\tau'| \le 2/\log(mn)$ on the
+classes $mn \equiv \pm1$; and with $\int\Phi^2 = 2\pi bL$ and
+$b := L^{-1}\int\varphi^4 \in [1-2w/L,\,1]$ --- now defined,
+$\chi$-independent and dependent on $q$ only through $L$ --- the per-pair weight is \emph{at most}
+$(bL/\pi)(1+O(1/q))$ times the corresponding inner bound. The
+derivation is in the repository
+(\texttt{g2-weight-import.md}) and was independently re-derived and
+re-verified against the pinned source
+(\texttt{g2g3-verification.md}). Three points of the record a
+reviewer should hold on to. The bound is an upper bound: moduli are
+taken pair by pair, so the constant is not the actual size of a
+class's contribution. The cross-check through the source's own
+$|\alpha_n^\pm| \le \pi bL$ route is \emph{not} an independent second
+witness --- both routes consume the same Plancherel value
+$\int\Phi^2 = 2\pi bL$ and the same $2/|\theta|$ oscillation bound,
+so the shared input was verified directly against the source's
+(2.14)--(2.15) instead. And the Article \emph{keeps} $2\pi bL$ in
+Lemma~4.4 and R5 as a declared over-estimate by $2\pi^2$ rather than
+substituting $bL/\pi$, which alone is false at finite $q$ because the
+parity-resolved class coefficients reach $(q-1)/(q-3) > 1$. The
+audit's first confirmed finding --- that $2\pi bL$ is the source's
+$\int\Phi^2$, an input to the weight and not the weight's constant,
+so ``carries the source's outer constant'' was wrong --- stands,
+reconfirmed by the derivation.
+\emph{The third item (G3), the $q$-uniformity of the source's
+\S7.3 transfer, is closed} --- same date, same pair of records
+(\texttt{g3-diagonal-import.md}, re-verified in
+\texttt{g2g3-verification.md}). Lemma~4.3 imports the evaluation of
+$\mathcal D$ of the
+source's \S5.4 (Prop.~5.6 and its ``\textbf{D.}'' paragraph),
+transferred to a Dirichlet character by the source's own \S7.3,
+which states that $\chi$ leaves $\mathcal D$ unchanged
+($|\chi(n)|^2 = 1$) and that $\mu_\chi$ satisfies (2.8)--(2.10)
+with $\ell_1$ replaced by
+$\ell_{1,\chi} := \log\frac{qT}{2\pi} + 2\log 2 - 1$. Both are
+stated there \emph{for fixed $q$}, and their uniformity as
+$q \to \infty$ with
+$T = (\log q)^{2+\varepsilon_0}$ --- the regime the source's
+Remark~7.2(iii) calls ``not carried out here'' --- was the item.
+Three obligations, all discharged. The $O_q(\cdot)$ of the source's
+Lemma~5.1 for $\Lambda(n)\chi(n)$ is \emph{identically zero} in that
+regime: under $X < q/2$ with $q$ prime, any $n \le X$ with
+$\Lambda(n) \ne 0$ and $(n,q) > 1$ is a power $q^j$, $j \ge 1$ (at
+$j = 0$, $n = 1$ and $\Lambda(1) = 0$), hence $n \ge q > 2X$.
+The $O(\tau^{-2})$ in $\mu_\chi$ is $q$-uniform by exact
+cancellation: $\mu_\chi(\tau) - \frac1{2\pi}\log\frac{q|\tau|}{2\pi}$
+depends on $\tau$ and the parity $\kappa$ alone, with modulus at most
+$0.02981\,\tau^{-2}$ for $|\tau| \ge 1$ (an upper bound certified by
+interval arithmetic in Arb; asymptote
+$-\tau^{-2}/(48\pi)$, both parities), so the Article's Appendix~B.3,
+Step~6 form $\le \tau^{-2}$ holds with a factor $33$ to spare. And
+the $l$-versus-$\ell_{1,\chi}$ bookkeeping is exact:
+$m(\lambda_1) - m(\lambda) = \frac{2\log2-1}{L}
+(1 - \lambda\lambda_1/3)$ at $\lambda_1 = L/\ell_{1,\chi}$,
+anti-conservative in sign, less than $3.0\cdot10^{-3}$ at
+$\log q = 100$, and removed outright by stating
+the coefficient at $\lambda_1$ --- the source's own (5.13) device,
+which Lemma~4.3's \emph{Import status} now follows. Two side notes
+survive, both imposed by the re-verification: the \emph{second}
+$(2.10)$-analogue needs $T^2 \gg \ell_{1,\chi}$ and so is a
+statement in the polylog window, not for all $T \ge 1$; and the
+exactness above is a prime-$q$ statement under $X < q/2$, a uniform
+composite-$q$ version needing the sharper Mertens bound
+$\sum_{p\mid q}(\log p)^2/(p-1) \ll (\log\log q)^2$, which is neither
+carried nor needed here. Versions 1.7--1.8 of the
+Article and of this package stated (G3) far more broadly --- ``the
+diagonal import is unspecified'', cited to the source's \S5.2 --- and
+that was wrong on three counts: \S5.2 is the source's \emph{trace}
+section (Prop.~5.3), the substitution is derived in the source's
+\S7.3 and belongs to the archimedean factor rather than to
+$\mathcal D$, and the window question it raised is answered by the
+source's \S7.1, (2.11) and Remark~5.9. \emph{Reviewers are asked to
+check both closures against the source directly}, not against this
+package. None is open now — (G1) closed last, on 17 August 2026, by
+the blind two-solver protocol recorded in the Article's Section~7.
+
+Remaining steps, for orientation [Article, \S6]: (R3) archimedean
+square, Prop.~5.5 ported per parity, parity average costing $O(1/T)$
+relative; (R4) diagonal $=$ Lemma~4.3; (R5) the weights certified,
+both read off from (5.10): the opposite-sign pair enters ``through
+the inner $\tau'$-integral of $(n/m)^{i\tau'}$ over an interval of
+length $\le T$: modulus at most $\min(T, 2/|\log(m/n)|)$, times the
+outer $2\pi b L$-structure. For the same-sign ($\chi\chi$) terms the
+same inner integral runs over the product frequency $(mn)^{i\tau'}$,
+giving modulus at most $\min(T, 2/\log(mn)) = 2/\log(mn)$ on the
+$mn \equiv \pm 1$ classes (where $mn \ge q-1$ makes the second branch
+active). These are precisely the weights consumed by'' Lemma~4.4;
+(R6) parity resolution of the $\mu_\kappa \times P$ cross terms. The
+Article adds that the resulting dependency chain \emph{within that
+step} is ``strictly
+one-directional --- source (5.10) $\to$ weight extraction (this
+step) $\to$'' Lemma~4.4's counting, with no output of Lemma~4.4
+feeding back. Combined with the decoupling of
+Appendix~\ref{app:decouple}, which takes R2 out of the cycle, this
+makes the Article's dependency graph acyclic as written. The
+separate question at its source node --- whether
+the source-(5.10) weights were imported independently and with the
+right normalisation, the (5.10) weight-import audit
+(Article, Appendix~B.5 and Section~7, item (G2); Question~(1)(c)
+below) --- was settled affirmatively on 17 August 2026, so the chain
+now starts at an audited node; the Article's R5 accordingly records
+$2\pi bL$ there as a declared over-estimate of the derived
+$(bL/\pi)(1+O(1/q))$.
+Earlier versions of the Article's R5 asserted acyclicity without
+recording that dependence on the import, and called the surviving
+Lemma~4.4/R5 pair a cycle of open well-foundedness; the
+one-directional chain does not support that description.
+
+\section{Uniformity as $\lambda(q) \to 1^-$}\label{sec:table}
+
+[Article, \S5, verbatim, including the sentence that introduces it:
+``At the endgame choice $\lambda = \lambda(q)$ every error term must
+be re-audited for uniformity, since $\lambda$ now depends on $q$; the
+following table replaces any `all errors are uniform' claim.'']
+
+\begin{center}
+{\small\textbf{Table 1} (= Proposition~5.1 of the Article, in table form)\textbf{.} Uniformity of the error terms at
+$\lambda = \lambda(q)$ \textup{[Article, \S5]}.}\\*[2pt]
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.30\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}}
+\hline
+\emph{error term} & \emph{what must hold at $\lambda(q)$} &
+\emph{why it does} \\
+\hline
+trace error $\mathcal T_q$ & $o(\avg N)$ uniformly &
+Lemma~4.1, Step~4: $\mathcal T_q \ll l/T +
+q^{-1/2+o(1)} \asymp (\log q)^{-1-\varepsilon_0}$, both terms
+$\lambda$-free (the archimedean Riemann-sum error dominates) \\
+off-diagonal $m \equiv \pm n$ & $o(Tl)$ &
+\emph{empty} at $\lambda(q)$: the endgame choice has $X < q/2$
+(condition A5), and Lemma~4.4 shows both classes
+vacuous on $[1,X]^2$ there. Outside that regime each class would
+carry $q^{(\lambda-1)/2}$, which at $\lambda(q)$ is $(\log q)^{-C/2}$
+— but no uniformity is claimed outside it \\
+off-diagonal $mn \equiv \pm 1$ & $o(Tl)$ at the parameter choice
+($X < q/2$) &
+the involution bound $4\pi bL(L+2)$ of Version 2.4.6; earlier, the
+$mn \ge q-1$ weight decay +
+$\bar m$-cycling/Cauchy--Schwarz (Lean
+\texttt{choice\_inv\_sum\_le}, \texttt{fib\_of\_class\_choice});
+constants $\lambda$-free \\
+tail / window & faster than every $\log$-power &
+Gevrey-2 decay with constants fixed in Appendix~A, independent of
+$\lambda$; $\theta_0 \ll_{K,\varepsilon_0} (\log q)^{-K}$ for every fixed $K$ \\
+\textup{(R2)} end effects $\mathcal E_1 + \mathcal E_2$ &
+$o(L^2\bar M)$ on the $\iint$-scale, uniformly &
+Appendix~B.6 (adjudicated accounting): $\mathcal E_1 + \mathcal E_2
+\ll c_\varrho L^3l^2(\log L)(\log T)$ against $L^2\bar M \asymp
+(b/2\pi)L^3Tl^2$, ratio $\ll
+(2+\varepsilon_0)(\log\log q)^2(\log q)^{-(2+\varepsilon_0)}$;
+constants $\lambda$-free (Section~7, (G1) closure) \\
+$H(\lambda(q)) - 2/3$ & $O(\log\log q/\log q)$ &
+$H$ is $C^1$ near $1$ with $H'$ bounded (Lean
+\texttt{Hfun\_endgame}) \\
+\hline
+\end{tabular}
+\end{center}
+
+\section{Dependencies on the source paper}\label{sec:deps}
+
+``Source paper'' = \emph{More than two thirds of the zeros of the
+Riemann zeta function lie on the critical line}, August 2026 (v1, the
+August~10 version). Its released successor is L.~Alp\"oge and
+R.~Furman, \emph{More than two thirds of the zeros of the Riemann zeta
+function are simple and on the critical line}, arXiv:2608.13637,
+submitted 13~August 2026 (repository copy
+\texttt{external-review/}\allowbreak
+\texttt{alpoge-furman-2608.13637.pdf}); ``released''
+labels below are that paper's, and the Article cites it as
+\textup{[AF26]} wherever the imported statement survives there. Its
+Dirichlet content is its Theorem~B — Theorem~A verbatim for a single
+fixed primitive $\chi$, with $O_q(\cdot)$ errors and a threshold
+$T_0(\psi,\chi)$ — and it contains no family average, no character
+orthogonality and no polylog window; the family remark of the source
+paper (Remark~7.2(iii) of v1) does not appear in it. The
+Article's own framing: the family statement is the one ``flagged as
+open in Remark~7.2(iii)'' of that paper, whose stated obstruction was
+that it ``requires a different (Gevrey-class) taper in
+Proposition~4.2'' [repository, \texttt{gevrey-family.md} \S0,
+quoting the source paper].
+
+\subsection*{(A) Imported unchanged (the argument is $\chi$-blind or
+applies per character verbatim)}
+\begin{itemize}
+\item \textbf{Prop.~4.1} (inertia block structure) --- Article
+Lemma~3.1, ``ports verbatim''; per character, for the near-window
+truncation. \emph{[released: Prop.~4.1, same label.]}
+\item \textbf{Lemma~3.2 / Prop.~4.4(ii)} (rank--trace inequality) ---
+Article Lemma~3.2. Imported statement; the source proof is now ported
+in full into the Article, directly after the statement
+(\S\ref{sec:ranktrace}). \emph{[released: Lemma~3.2, stated at
+$c = 2$ as (3.1), plus an inline step of the \S6 Theorem~A proof; the
+general-$c$ form the Article's Step~1 states exists in v1 only.]}
+\item \textbf{Prop.~4.4(i),(iii)} --- the $N_0^s$ and $N_d$ readings,
+``follow as in the paper's Thm B/C proofs \dots\ averaged''
+[repository, \texttt{family-theorem-draft.md} \S5].
+\emph{[released: inline steps of the \S6 proofs of Theorem~A(i),
+(ii).]}
+\item \textbf{Prop.~4.5 and the error structure of (4.6)} ---
+thresholded counts; ``hold per character with these $\theta_0, D_0$''
+[repository, Cor.~2.5 and Appendix~C.2]; they use exactly two norms of
+the far-zero block, $\|\widehat E\| \le \theta_0$ and
+$\|\widehat E\|_1$, both supplied by Article Lemma~3.4.
+\item \textbf{(5.6)} --- the exact identity
+$L^2\tr\widetilde G_\chi^2 = \iint K^2 \nu_\chi\nu_\chi$ over
+$\mathbb R^2$; the Article states ``whose proof is $\chi$-blind''.
+\emph{[released: the unnumbered display opening \S5.2; identical.]}
+\item \textbf{(5.7)} --- $|K^2 - K_\infty^2| \le 2aL^2|K_{\mathrm{out}}|$,
+used inside the $\mathcal E_1$ kernel bound.
+\emph{[released: (5.9); verbatim in both.]}
+\item \textbf{(5.10)} --- the off-diagonal weight structure, in
+\emph{both} of its forms. For the conjugate ($\chi\bar\chi$) pairs it
+is the ratio-frequency weight $\min(T, 2/|\log(m/n)|)$ times the
+outer $2\pi bL$-structure. The same-sign weight $2/\log(mn)$ on the
+$mn \equiv \pm 1$ classes is not a second import: the Article's (R5)
+now derives it from the \emph{same} inner-$\tau'$-integral argument
+applied to the $\chi\chi$ term, whose frequency is the product
+$(mn)^{i\tau}$ rather than the ratio $(n/m)^{i\tau}$, the second
+branch of the minimum being active because $mn \ge q-1$ on those
+classes. Both weights are consumed by Article Lemma~4.4 and
+re-derived nowhere. \emph{[released: (5.12); the display is
+byte-identical.]}
+\item \textbf{Lemma~5.1} ($\sum_{n\le X}\Lambda(n)^2/n \ll l^2$) and
+\textbf{Lemma~5.2} (Montgomery--Vaughan mean value, ``in its only
+appearance'', via Prop.~5.6) --- the latter is what bounds the
+$-(q-2)^{-1}$ sums of R1, whose accounting is now written out in
+Appendix~B.7 via the source paper's Prop.~5.6.
+\emph{[released: Lemma~5.1 unchanged;
+Lemma~5.2 moved to Lemma~2.2, statement and constant unchanged.]}
+\item \textbf{Prop.~5.7} --- the cross-term treatment; repository
+Lemma~4.6. \emph{[v1 only in the form used: the released Prop.~5.5
+states one bound $\ll_\chi L^2\sqrt X$ for all four cross terms, where
+v1 states them separately ($M[\mu,P_X] \ll l\sqrt X$,
+$M[\mu,\Pi_X] \ll lL\sqrt X$, $M[P_X,\Pi_X] \ll LX$,
+$M[\Pi_X,\Pi_X] \ll LX/T$); the four separate bounds are what is
+imported here.]}
+\item \textbf{\S6 normalization} ($\lambda_1 = L/\ell_1$) and the
+\textbf{dyadic $\lambda \to 1^-$ device of the Theorem~A proof} ---
+used verbatim for the endgame.
+\end{itemize}
+
+\emph{Import convention.} Every statement in list (A) is taken in
+its \emph{fixed $\lambda < 1$} form, with $\lambda \to 1^-$ only as
+a limit; none is imported at $\lambda = 1$ exactly. This matters for
+the Montgomery--Vaughan step, whose $\mathrm{OFF}/\mathrm{DIAG} =
+O(1/L)$ the source campaign's own record calls clean only under
+``take $\lambda < 1$ fixed and let $\lambda \to 1$''
+(\emph{How the two-thirds argument was found}, Anthropic 2026,
+pp.~45, 48). The Article states the same convention in its assembly
+section; the endgame $\lambda(q) = 1 - C\log\log q/\log q$ is of that form
+and never touches the endpoint.
+
+\subsection*{(B) Ported with modification}
+\begin{itemize}
+\item \textbf{Prop.~4.2 (the tail)} $\to$ Article Lemma~3.4 +
+Corollary~3.5. \emph{Changed:} the window. The source paper's taper is
+replaced by the compactly supported Gevrey-2 flat-top with the
+integral-of-bump ramp $\varrho_B$ (same support, \emph{stronger}
+smoothness class --- Gevrey-2, hence $C^\infty$, where the source
+fixes its ramp, and hence its window, in $C^3$; the hypothesis list
+both windows meet asks only for $C^2_c$ --- provable transform
+decay); the local zero-counting input becomes the
+conductor-uniform $N_\chi(t, t+1) \le A_0\log(q(t+3))$; the
+strip factor $X^{1/2} = \e^{L/2}$ enters at the squaring step and
+forces $D_0 \asymp l^2$, which in turn forces
+$T = (\log q)^{2+\varepsilon_0}$. This is exactly the modification the
+source paper's Remark~7.2(iii) named as the obstruction (that remark
+is v1 only; it does not appear in the released arXiv paper).
+\emph{[released: Prop.~4.3, same bound.]}
+\item \textbf{Prop.~5.3 (archimedean density)} $\to$ Article Lemma~4.1.
+\emph{Changed:} applied per parity $\kappa \in \{0,1\}$; no pole term
+(since $\chi \ne \chi_0$); the conductor enters $\mu_\kappa$ only as
+the additive constant $\log\frac{q}{\pi}$, so all $\tau$-variation
+bounds are verbatim --- conductor-uniformity is the repository's
+Appendix~B, ``verified numerically to $q = 10^6$''.
+\emph{[released: Prop.~4.2 --- same trace statement, moved to \S4 and
+reproved on the zero side; the prime-side proof ported here is v1's.]}
+\item \textbf{Prop.~5.5 (archimedean square)} $\to$ Article (R3).
+\emph{Changed:} per parity; the parity average moves the main term by
+$O(1/T)$ relative. \emph{[released: Prop.~5.3; statement and proof
+identical.]}
+\item \textbf{\S5.4 (the diagonal $\mathcal D$: Prop.~5.6 and the
+``\textbf{D.}'' paragraph), transferred by \S7.3} $\to$ Article
+Lemma~4.3. \emph{Changed:} $\log\frac{T}{2\pi}$ replaced by the family
+density $l = \log\frac{qT}{2\pi}$; the principal-character-subtracted
+coefficient is $[\varphi(q)-1]/(q-2) = 1$ exactly for prime $q$ (not
+$1 + O(1/q)$ --- the subtraction is what makes it exact);
+the prime powers $n = q^j$ are dropped at cost $(\log q)^2/q$
+(zero under the standing $X < q/2$).
+\emph{[released: Prop.~5.4 and the same ``\textbf{D.}'' paragraph;
+the \S7.3 transfer is the released Theorem~B, whose six-line proof
+carries the $\mu$ shift and $\Lambda(n) \rightsquigarrow
+\Lambda(n)\chi(n)$ but not the structured $\nu_{X,\chi}$, $\kappa$,
+$\ell_{1,\chi}$ bookkeeping cited here --- that is v1 only.]}
+Otherwise ``verbatim the source paper's evaluation''. The character
+transfer is \emph{not} unwritten: the source's \S7.3 states that
+$\chi$ leaves $\mathcal D$ unchanged and replaces $\ell_1$ by
+$\ell_{1,\chi} = \log\frac{qT}{2\pi} + 2\log2 - 1$, the
+substitution living in the archimedean factor $\mu$ (Article (R3))
+and not in $\mathcal D$. \emph{This was item (G3), and it is closed}
+(17 August 2026): the
+source states the transfer for fixed $q$, its uniformity as
+$q \to \infty$ at $T = (\log q)^{2+\varepsilon_0}$ is now
+established --- the coefficient-side $O_q(\cdot)$ is identically zero
+under $X < q/2$, the $O(\tau^{-2})$ in $\mu_\chi$ is $q$-free by
+exact cancellation --- and the $l$-versus-$\ell_{1,\chi}$ shift is
+reconciled by an identity, the coefficient being read at
+$\lambda_1 = L/\ell_{1,\chi}$. Versions up to 1.8-draft cited this
+import to the
+source's \S5.2, which is its trace section (Prop.~5.3) --- a
+mis-citation of the version the Article pins. The outer constant $b$
+of source~(5.10) is defined under (G2), not here.
+Question~(1)(d) below.
+\item \textbf{Lemma~5.4 (end effects)} $\to$ Article (R2). \emph{Changed:}
+the pointwise hypothesis. The paper's proof needs
+$|\nu(\tau)\nu(\tau')| \le B^2$; per character $B \approx l + 4\sqrt X$
+is a fatal power of $q$. Both errors being bilinear, they are run on
+the family-averaged kernel and $B^2$ is replaced by
+$\bar B(\tau)\bar B(\tau')$,
+$\bar B(\tau)^2 \ll (l + \log(2+|\tau|/T))^2$, with the archimedean
+growth absorbed by the Gevrey envelope. \emph{This was the single
+most delicate import} (Question~(1)); its matching was closed on
+17 August 2026 by the blind two-solver protocol, with the
+adjudicated accounting in the Article's Appendix~B.6.
+\emph{[released: Prop.~5.2 (reduction to the double integral); the
+hypotheses this import consumes are unchanged.]}
+\end{itemize}
+
+\subsection*{(C) Replaced}
+\begin{itemize}
+\item \textbf{The source paper's window} $\to$ the Gevrey-2 taper of
+\S\ref{sec:stmt} with the explicit constants of the Article's
+Appendix~A ($c_\varrho = 2/3$, $C_\varrho = 2\e^{9/2}/I_b$). The
+Article notes the measured decay $\e^{-1.444\sqrt\beta}$ is sharper
+and that ``only some $c_\varrho > 0$ enters the theorem's shape''.
+\item \textbf{The source paper's per-character prime-side trace
+bound} $\to$ a trivial bound. Article Lemma~4.1(ii), verbatim: ``the
+source paper's per-character trace bound does not apply at this
+bandwidth (its effective $\lambda$ would exceed $1$), but the trivial
+bound $\frac{1}{q-2}\cdot T\sum_{n \le X}\Lambda(n)/\sqrt n \ll
+T\sqrt X/q$ gives relative size $q^{-1/2+o(1)}$''.
+\item \textbf{The source paper's per-character off-diagonal
+treatment} $\to$ character orthogonality (Article Lemma~4.2) plus
+elementary congruence counting (Article Lemma~4.4). This is the
+structural substitution that makes the family argument work. The
+Article's abstract states the resulting status plainly: ``the prime
+side declares no open analytic item: the three items this article
+previously declared open --- the end-effect matching of the
+source paper's Lemma~5.4, the weight-import audit of the source's (5.10)
+normalisation, and the $q$-uniformity of the source's own character
+transfer of its diagonal evaluation --- were each derived and
+independently re-verified in the repository and carry dated closure
+notes'', the last of them ``closed 17~August 2026 by two
+independent blind re-derivations with a blind adjudication'', with
+the closures declared ``internal work, not external validation'';
+the prime side is ``carried by character
+orthogonality and elementary congruence counting at bandwidth
+$\lambda < 1$'' [Article, abstract, Version 2.1-draft; on
+17~August 2026 the Article's front matter was split into a short
+abstract plus an extended summary, and the closure sentences
+quoted here now stand, verbatim but for connective tissue, in the
+summary's ``Sources and status'' paragraph, while the
+orthogonality sentence remains in the abstract]. Those items
+are (G1), (G2) and (G3), i.e.\ Questions~(1)(b), (1)(c) and (1)(d)
+below; all three now carry closure records, and the substitution
+above is what closes everything else.
+\item \textbf{Every per-character pointwise bound on $\nu_\chi$} $\to$
+the averaged bilinear treatment of R2. The repository logs a dedicated
+audit pass on this substitution (five averaging passages P1--P5)
+[repository, \texttt{proof-audit.md} \S C1, ``RED ZONE 1'']; the
+result is claimed clear, and the reviewer is invited to disagree.
+\end{itemize}
+
+\emph{Not imported, for the record:} nothing in the argument uses GRH,
+and the zero side uses no positivity of pair-correlation sums (that is
+what the inertia certificate replaces). The $H_2$/CLLR material is
+outlook only and is not used by Theorem~1.1.
+
+\section*{Note on numbering}
+Article lemma/section numbers follow the August 15 build of
+\texttt{family-theorem.tex} (after the insertion of its
+``Relation to prior work'' section): the zero side is Article \S3
+(rank--trace = Lemma~3.2), the prime side \S4 (congruence
+off-diagonal = Lemma~4.4), assembly \S5, reduction \S6. ALL
+source-paper numbers follow the August 10 version (v1, the version
+served at the original URL); the silent August 13 revision
+renumbered and removed material — six of our imports have no label in
+it at all — and a full v1/v2 import diff is maintained in the
+repository (\texttt{source-paper-v1v2-diff.md}: verdict, zero
+mathematical changes in anything imported). Labels ``(5.7)'' and
+``(5.10)'' in this package refer to the proof steps derived from
+those v1 displays. That revision is what has since been released as
+Alp\"oge--Furman, arXiv:2608.13637; its labels are given in
+\S\ref{sec:deps} in brackets, and the Article now cites it first
+wherever an imported statement survives there. The map, v1 $\to$
+released: Prop.~2.1 $\to$ (2.2); Lemma~2.2 $\to$ Lemma~2.1; (2.8)
+$\to$ (2.3); Lemma~3.2 $\to$ Lemma~3.2 (at $c = 2$); Prop.~4.1(ii)
+$\to$ Prop.~4.1; Prop.~4.2 $\to$ Prop.~4.3; Prop.~4.4 $\to$ inline
+steps of \S6; Lemma~5.2 $\to$ Lemma~2.2; Prop.~5.3 $\to$ Prop.~4.2;
+(5.6) $\to$ the unnumbered display opening \S5.2; (5.7) $\to$ (5.9);
+Lemma~5.4 $\to$ Prop.~5.2; Prop.~5.5 $\to$ Prop.~5.3; Prop.~5.6 $\to$
+Prop.~5.4; (5.10) $\to$ (5.12); Prop.~5.7 $\to$ Prop.~5.5;
+\S7.3/Theorem~E $\to$ Theorem~B; App.~B.1 $\to$ App.~A. Four items are
+pinned to v1 alone, having no counterpart in the released version:
+Remark~7.2(iii); the general-$c$ form of Lemma~3.2; the structured
+per-character proof of Theorem~E; and the four separate cross-term
+bounds of Prop.~5.7.
+
+\section{Questions for the reviewer}\label{sec:questions}
+
+In priority order — a specialist's time is best spent where this
+project differs most from the already-scrutinized source argument:
+
+\begin{enumerate}
+\item \textbf{R2 after the decoupling.} Appendix~A gives an
+independent family mean-square bound for the prime Dirichlet
+polynomial (character orthogonality + the $X < q$ diagonal collapse
+only), so R2 need no longer consume Lemma~4.4 — the flagged cycle
+R2 $\to$ family kernel bound $\to$ Lemma~4.4 $\to$ R5 weight
+$\to$ R2 breaks \emph{at the R2 link}. With R5's chain also
+one-directional the graph is acyclic as written, which is a
+statement about the graph and not about the imported weights it
+starts from. Four things remain for the reviewer.
+\emph{(a)} Is
+Appendix~A's lemma correctly matched to the exact coefficients and
+normalization of $\nu_\chi$'s prime part? \emph{(b) Closed
+17 August 2026 --- what is asked here is a check of a closure, not
+of an open question.} Is
+averaging-before-estimating then legitimate through the source
+paper's Lemma~5.4 — same kernel, same tail treatment, same
+placement of absolute values, same integration domains — with the
+constant $B^2$ replaced by the pointwise majorant
+$\bar B(\tau)\bar B(\tau')$? It is: the re-run has been done
+twice, blind, from an identical frozen brief, with a blind A/B
+adjudication by a third instance (repository,
+\texttt{experiment-5.4/}). Reviewers are asked to attack the
+adjudicated accounting — $|\mathcal E_1| \ll L^3\bar B_I^2\Psi_0$,
+$|\mathcal E_2| \ll L^3l^2\Psi_0\log T$, matched-scale ratio
+$\ll (2+\varepsilon_0)(\log\log q)^2(\log q)^{-(2+\varepsilon_0)}$
+(Article, Appendix~B.6 and Section~7, item (G1)) — rather than the
+vacated question. \emph{(c) Closed 17 August 2026
+--- what is asked here is a check of a closure, not of an open
+question.} Were the source-(5.10) weights imported independently and
+with the right normalization? R5 establishes one-directionality along
+source~(5.10) $\to$ R5 $\to$ Lemma~4.4 and no more; the pair is
+a leaf consumed only by the assembly, so the graph question was
+settled separately, and the concrete import question --- write out
+$\int_I (n/m)^{it}\,dt$ for the
+opposite-sign case and $\int_I (mn)^{it}\,dt$ for the same-sign
+case, with the outer constant $b$ and its normalization, and check
+that they are the weights Lemma~4.4 consumes
+(Article, Appendix~B.5 and Section~7, item (G2), the ``(5.10)
+weight-import audit'') --- has since been answered by a local
+derivation, with $b := L^{-1}\int\varphi^4$ defined and the per-pair
+weight coming out \emph{at most} $(bL/\pi)(1+O(1/q))$ against the
+$2\pi bL$ the Article retains as a declared over-estimate. Reviewers
+are asked to attack that derivation (repository,
+\texttt{g2-weight-import.md}, re-verified in
+\texttt{g2g3-verification.md}) rather than the vacated question; note
+in particular that the cross-check by the source's $\alpha_n^\pm$
+route shares its Plancherel input and is not an independent witness.
+This was the second of
+the Article's three self-declared open analytic items, and an earlier
+version of the Article — and of this package — reported only the
+first. \emph{(d) Also closed, same date --- again a closure to be
+checked.} Independently of R2: the source's \S7.3 transfers
+its \S5.4 evaluation of $\mathcal D$ to a Dirichlet character
+(unchanged diagonal; $\ell_1 \to \ell_{1,\chi} =
+\log\frac{qT}{2\pi} + 2\log2 - 1$) \emph{for fixed $q$}. Does that
+transfer survive $q \to \infty$ at $T = (\log q)^{2+\varepsilon_0}$
+--- specifically the $O_q(\cdot)$ of the source paper's Lemma~5.1 for
+$\Lambda(n)\chi(n)$ and the $O(\tau^{-2})$ in $\mu_\chi$ --- and
+what does the Article's use of $l$ in place of $\ell_{1,\chi}$ cost
+beyond the $O(1/l)$ it claims? It does, and the answers are: zero
+error, exact $q$-cancellation, and an explicit identity for the
+shift; item (G3), restated in Version~1.9 and discharged in that
+narrow form (repository, \texttt{g3-diagonal-import.md}, re-verified
+in \texttt{g2g3-verification.md}). The two side notes to press on are
+the second $(2.10)$-analogue, which needs $T^2 \gg \ell_{1,\chi}$ and
+is therefore a polylog-window statement, and the prime-$q$ scope of
+the vanishing coefficient error.
+The window is not part of the question: the $w = 1$
+Gevrey flat-top meets the source's own \S7.1 hypothesis list, and
+$w = 1$ is the source's default by its (2.11). Reviewers who want to
+check the narrowing should read the source paper's \S\S5.4, 7.1, 7.3
+and that paper's Remark~5.9 directly.
+
+\item \textbf{Does Lemma~4.4 really control the $mn \equiv \pm 1$
+class uniformly in the endgame regime $X < q/2$?} This is the class
+that carries the entire congruence burden there, cases (i)--(iii)
+being vacuous, and it is the site of a previously false argument
+(\S\ref{sec:offdiag}). Repair~(b) is unavailable at the endgame, so
+the question is whether repair~(a) --- the $mn \ge q-1$ weight decay
+plus the $\bar m$-cycling / Cauchy--Schwarz bound --- holds with
+$\lambda$-free constants. A mistake here is fatal to the main
+theorem, not cosmetic.
+
+\item \textbf{Zero-side uniformity in $q$.} Not whether the
+Dirichlet porting exists — the source paper's Theorem~E is already
+stated per primitive character, and its Remark on the family setting
+anticipates the extension — but whether any \emph{new}
+$q$-dependence is introduced by the Gevrey tail replacement or the
+other family adaptations as $q \to \infty$.
+
+\item \textbf{Are all error bounds uniform as $\lambda(q) \to 1^-$?}
+The ledger is Table~1, in \S\ref{sec:table}. Is any entry hiding a
+dependence on $\lambda$, on $q$, or on the character?
+
+\item \textbf{Is the prime-conductor bridge stated in a standardly
+meaningful normalization?} Corollary~1.2 aggregates raw character
+sums with weight $w_q = W(q/Q)$, equivalently per-modulus averages
+with weight $w_q = W(q/Q)(q-2)$ (the
+Conrey--Iwaniec--Soundararajan convention), over prime conductors
+and per-conductor
+windows $T_q$. Is this the normalization a specialist would recognize
+as the point of contact with the conductor-averaged results, or does
+the non-alignment of windows (and the restriction to prime moduli)
+make the comparison misleading as stated?
+\emph{The window half of this question closed 17 August 2026 ---
+what is asked there is now a check of a closure.} The Article's
+$T$-range audit (Article, Appendix~E;
+repository, \texttt{proof-audit.md} \S C4(i)) argues that the proof
+of Theorem~1.1 extends, when $C \ge A$,
+to every $T$ with $(\log q)^{2+\varepsilon} \le T \le (\log q)^A$,
+and Remark~1.3 states a common-window variant of the corollary
+conditional on it. The reviewer is asked to attack that step --- in
+particular the unweighted form's small-$q$ handling (the $\sqrt Q$
+split with $A+1$ in place of $A$) --- rather than the vacated
+non-alignment concern. The prime-moduli restriction, and the
+non-comparability it causes, stands.
+\emph{Re-prioritization (23 August 2026, after two external
+adversarial rounds):} this question is no longer among the highest
+proof risks. A reviewer's attack is better spent on (i) the averaged
+tail-transfer step (the Article's rank--trace Step~4 and assembly
+charge, repaired 23 August after a round-1 finding --- audit the
+repair), and (ii) the candidate height-axis machinery in the
+repository directory \texttt{experiment-height-axis/} (window floor
+$(\log q)^{1+\varepsilon}$, Proposition~W1, the envelope-generic
+tail), which is the manuscript's next integration package.
+\end{enumerate}
+
+\section*{References}
+L.~Alp\"oge, R.~Furman, \emph{More than two thirds of the zeros of
+the Riemann zeta function are simple and on the critical line},
+arXiv:2608.13637 --- the released, human-verified successor (arXiv; no journal publication as of this writing) of the
+source manuscript, and the Article's primary reference for every
+imported statement that survives in it.
+
+Claude (Anthropic), \emph{More than two thirds of
+the zeros of the Riemann zeta function lie on the critical line},
+August 2026 (v1, the August~10 manuscript) --- the source paper
+throughout this package's source-numbered citations. Full argument, all
+lemmas and all appendices: \texttt{latex/family-theorem.tex} in the
+repository \texttt{zeta-explorations}; the audit trail is
+\texttt{family-theorem-draft.md}, \texttt{proof-audit.md} and
+\texttt{referee-notes.md} in the same repository.
+
+\appendix
+\section{Independent family mean square for R2 (the decoupling
+lemma)}\label{app:decouple}
+
+\emph{Purpose.} \S\ref{sec:R} records the possible logical
+cycle of an earlier draft: the averaged-kernel bound used in R2 was
+justified through Lemma~4.4, while Lemma~4.4 consumes the R5 weight
+extracted from the same machinery. The following removes R2 from
+that cycle, and is what R2 now runs on. Full
+derivation, numerics and honest limitations: repository,
+\texttt{freestanding-l2-lemma.md}.
+
+\textbf{Lemma A.1} (elementary family mean square)\textbf{.}
+\emph{Let $q$ be prime, $X < q$, and $a_n$ arbitrary complex
+coefficients supported on $1 \le n \le X$. For non-principal
+$\chi$ mod $q$ set $S_\chi(\tau) := \sum_{n \le X} a_n(\tau)
+\chi(n)$. Then, exactly,}
+\[
+\frac{1}{q-2}\sum_{\chi \ne \chi_0} |S_\chi(\tau)|^2
+= \frac{q-1}{q-2}\sum_{n \le X} |a_n(\tau)|^2
+- \frac{1}{q-2}\Bigl|\sum_{n \le X} a_n(\tau)\Bigr|^2
+\;\le\; \frac{q-1}{q-2}\sum_{n \le X} |a_n(\tau)|^2 .
+\]
+
+\emph{Proof.} Expand; $\frac{1}{q-2}\sum_{\chi \ne \chi_0}
+\chi(m)\bar\chi(n) = \frac{(q-1)\mathbf 1_{m \equiv n \,(q)}
+- 1}{q-2}$ for $(mn, q) = 1$ (automatic: $n \le X < q$, $q$
+prime); $X < q$ collapses $m \equiv n$ to $m = n$; the subtracted
+term is $\le 0$ and is dropped without estimation. \qed
+
+\emph{Why this breaks the cycle.} The prime part of $\nu_\chi$
+is $-\tfrac1\pi \mathrm{Re}\, S_\chi(\tau)$ with $a_n(\tau)
+= \Lambda(n) n^{-1/2 - i\tau}$-type coefficients; the pointwise
+inequality $(\mathrm{Re}\, S)^2 \le |S|^2$ means only
+$\chi\bar\chi$-products are ever averaged — the classes
+$mn \equiv \pm 1$, i.e.\ Lemma~4.4's repaired case~(iv),
+\emph{never enter}. The factor $2$ in this step is charged to the
+\emph{splitting}, not to the inequality: writing
+$\mathrm{Re}\, S = \tfrac12(S + \bar S)$ separates the prime part
+into its $\chi$- and $\bar\chi$-pieces and
+$|u+v|^2 \le 2|u|^2 + 2|v|^2$ then delivers
+$(\mathrm{Re}\, S)^2 \le |S|^2$, against an exact expansion
+$(\mathrm{Re}\, S)^2 = \tfrac14(S^2 + 2|S|^2 + \bar S^2)$ whose
+retained diagonal part is only $\tfrac12|S|^2$. What the factor $2$
+buys is the deletion of $S^2$ and $\bar S^2$, whose family average
+is exactly the same-sign orthogonality $\avg_\chi \chi(m)\chi(n)$ and
+hence case~(iv) again --- a free trade in a quantity that only has
+to be $\ll l^2$ [repository,
+\texttt{freestanding-l2-lemma.md} \S3.6]. With
+$\sum_{n \le X} \Lambda(n)^2/n \le
+L(L+2)$ this yields the R2 envelope $\bar B(\tau)^2 \ll l^2$
+on the window ($\le 0.148\,l^2$ with the Article's
+normalization; repository computation, identity verified
+numerically to $1.8 \cdot 10^{-14}$ at $q = 101$ \emph{and now
+machine-proved in Lean~4:} \texttt{DecouplingLemma.lean},
+theorems \texttt{decoupling\_identity} / \texttt{decoupling\_le}),
+and since all
+$\tau$-oscillation dies in the diagonal, the bound is fully
+$\tau$-uniform. The hypothesis $X < q$ holds at the endgame
+quantitatively: with $C \ge 2 + \varepsilon_0$ one has $X < q/2$ for
+every $q \ge 20$ (Article, Appendix~B.4).
+
+\emph{Honest limitation (the reviewer's remaining check).} Lemma
+A.1 removes R2 from the cycle, and with R5's chain one-directional
+the Article's dependency graph is acyclic as written; what neither
+this appendix nor the Article's R5 establishes is the validity and
+normalisation of the source-(5.10) import that the chain starts
+from. That is the (5.10) weight-import audit, item (G2) of the
+Article's Section~7 and Question~(1)(c) above, and it is no longer
+open: it was discharged on 17 August 2026 by a local derivation of
+both inner integrals and of the outer constant $b :=
+L^{-1}\int\varphi^4$, which is now defined rather than merely used.
+The same date closed item (G3), the
+$q$-uniformity of the source's \S7.3 transfer of its \S5.4
+diagonal, which Lemma~4.3 imports — and item (G1), whether the
+source paper's
+Lemma~5.4 survives the replacement of its constant $B^2$ by the
+pointwise majorant $\bar B(\tau)\bar B(\tau')$ — closed by two
+independent blind re-derivations and a blind adjudication
+(repository, \texttt{experiment-5.4/}; Article, Section~7). With
+all three closed, this appendix is a validated decoupling of R2;
+the closures are internal to the project and unrefereed.
+
+\section*{Version history and scope}
+
+\emph{Scope note (Version 2.4).} Version~2.4 of the Article
+(19 August 2026) upgraded Appendix~D's optimality remark from a
+citation to a self-contained convexity proof (the
+Montgomery--Taylor profile is the unique global minimiser; hard
+ceiling $0.6725007/0.8362503$; adversarial verification in the
+repository), quoted the Rosser--Schoenfeld citations from the
+source paper, added a formalization-campaign pointer, and applied
+the remaining presentation queue.
+
+\emph{Scope note (Version 2.4.1).} Version~2.4.1 of the Article
+(23 August 2026, build \texttt{4fe1161}) corrects the title-page
+deposit pointer to the concept DOI and repairs two proof-level
+defects found by an external adversarial review the same day: the
+tail-transfer step of the rank--trace lemma is rewritten in averaged
+form (the per-character claim was a quantifier error), and
+Appendix~B.6's interchange justification replaces a false global
+pointwise bound by the correct logarithmic-growth bound. Theorem,
+constants and all powers unchanged; the repairs were themselves
+adversarially verified before release, and a second external round
+audited them (both PASS). This package is v8-sync against
+Version~2.4.1 and mirrors both repairs at their package sites
+(architecture item~(3); the (R2) interchange paragraph).
+
+\emph{Scope note (Version 2.6).} Version~2.6 of the Article
+(21~November 2026) corrects statements of Version~2.5 that were false
+or unproved as printed. None of these corrections is in Theorem~1.1,
+Corollary~1.2, Lemma~3.2 or Lemma~4.4. Separately, Version~2.6 takes
+the bandwidth $\lambda(q) = 1 - C\log\log q/\log q$ with
+$C \ge 2 + \varepsilon_0$ in place of $1 - 1/\log\log q$: the error of
+Theorem~1.1 and of Corollary~1.2 becomes
+$O(\log\log q/\log q + (\log q)^{-\varepsilon_0})$, and at
+$C = 2 + \varepsilon_0$ the thresholds of the Article's Table~2 become
+$10^{314}$, $10^{148}$ and $10^{71}$. Propositions~5.1(f) and~7.1 assert an upper
+bound for the end effects in place of a two-sided order of magnitude,
+with $\bar B_I$ the supremum over $|\tau| \le 4T$ and $l \ge 63$;
+Proposition~5.1(e) carries the dependence of the tail constant on $K$
+and $\varepsilon_0$; Proposition~7.3(b) asserts a $q$-free
+$O(\tau^{-2})$ and no numerical constant; the bound for
+$\mathcal E_2$ (Appendix~B.6) and the archimedean bound of
+Appendix~B.3, Step~6 are written out; $I_b$ is defined by its
+integral; the statements of Appendix~D about what the
+Montgomery--Taylor variant inherits name the constants that move. The
+quotations in this package follow the corrected text; the
+``$0.229\,l^2$'' of the change log below is the value of an earlier
+version.
+
+\emph{Scope note (Version 2.5).} Version~2.5 of the Article
+(November 2026) changes no theorem or lemma statement, no display of
+Part~I and no constant against Version~2.4.8. It records two works:
+Hua and Yang's second paper on the prime-modulus family
+(arXiv:2609.27808, arXiv date 18 August 2026), which gives the
+Montgomery--Taylor constant at every height $(\log q)^A$, $A > 1$,
+and N.~Johns's unconditional bounds for a weighted conductor-averaged
+family (doi:10.5281/zenodo.23070759, 30 September 2026), which bear on
+the conditional Part~II and not on the statements quoted in this
+package.
+
+\emph{Scope note (Version 2.4.8).} Version~2.4.8 of the Article
+(September 2026) applies four end-to-end chain audits and a cold
+referee reading of 2.4.7. The one substantive correction: the
+congruence-class bound $4\pi bL(L+2)$ of Lemma~4.4 lives on the scale
+of the reduced second moment and is divided by $a^2L^2$ on the scale
+of the certificate, so its normalized rate is
+$8\pi^2(\lambda l+2)/(a^2\lambda l^2T) \asymp (\log q)^{-3-\varepsilon_0}$,
+not $8\pi^2\lambda(\lambda l+2)/T$; the versions through 2.4.7 (and
+the $16\pi$ term of the versions through 2.4.5, discussed below)
+overstated this term by that factor, in the safe direction. The
+explicit display of Section~1 now carries the buffer charge as its
+only explicit error term; condition A8 carries the corrected term with
+nominal constants; the crossover moduli are gone. Lemma~3.2's mirrored
+statement now includes the distinct-zero inequality; Lemma~4.3's
+statement drops the words ``with density $l$''; the envelope of B.6
+is the source's four-fold minimum with $C_2 \le 31.3$. The mirrored
+statement lemRT below is updated accordingly; thmE, corbridge and
+lemOD are unchanged.
+
+\emph{Scope note (Version 2.4.7).} Version~2.4.7 of the Article
+(September 2026) applies a second external review of 2.4.6: the
+distinct-zero bound of Section~5 is derived from the distinct-zero
+variant proved with Lemma~3.2 in place of a per-site heuristic, with
+$N_{d,\chi}$, $\operatorname{avg}$ and $H_{\mathrm{dist}}$ defined;
+Theorem~S states its $11/12$ conclusion as a liminf under the
+hypothesis for every fixed $\varepsilon$; the obstruction claim of
+Section~9 is scoped to the route analysed; the uniformity-in-$T$
+paragraph is labelled an observation. The explicit error budget of
+the Article's Section~1 now bounds the theorem's own quantity
+$\operatorname{avg} N^s_0(T,2T)/\operatorname{avg} N$ with the buffer
+charge $6D_0/T$ (the return from the buffered window $I'$ to $(T,2T]$
+costs $2D_0/T$ beyond the $4D_0/T$ of the term $2N_\chi(I')$), and
+condition A8 carries $6D_0/T$; A8 still binds nowhere and Table~2 is
+unchanged. The mirrored statements are unchanged.
+
+\emph{Scope note (Version 2.4.6).} Version~2.4.6 of the Article
+(September 2026) is the presentation edition: the same-sign bound of
+Lemma~4.4 is the verified involution bound $4\pi bL(L+2)$, so that
+condition A8 no longer binds and $q_0(0.5)$ moves from $10^{3357}$ to
+$10^{362}$; the (G1)--(G3) records and Table~3 are Propositions
+7.1--7.3 and 5.1 with proofs; the admissibility audit is Appendix~E;
+the abstract, an Introduction, Section~8 and the closing notes are
+rewritten, and the running prose of the whole Article is restyled
+sentence by sentence in the register of the source papers with the
+mathematics frozen; the envelope constant of B.6 is $C_2$. The mirrored statement of Lemma~4.4 in this package
+follows the Article; the discussion of its earlier case analysis is
+kept as the record of the versions through 2.4.5.
+
+\emph{Scope note (Version 2.4.5).} Version~2.4.5 of the Article
+(September 2026) executes the findings of two blind hostile readings
+of 2.4.4 (repository, \texttt{audit-242/}): the Gram matrix $G_\chi$,
+the transform convention and the window's support are now defined by
+displays in \S1, $s_2$ counts on-line zeros of multiplicity at least
+two, the explicit error display of \S1 carries the buffer term, Lemma
+4.2's parity identity and Lemma 4.3's error terms are exact, Lemma
+F(iv)'s constants carry their thresholds, and the remaining
+repository pointers in proofs are replaced by standard references. The
+four mirrored statements in this package are unchanged.
+
+\emph{Scope note (Version 2.4.4).} Version~2.4.4 of the Article
+(September 2026) closes the final audit of the 2.4.2 text
+(repository, \texttt{audit-242/}): Lemma~4.4 is proved under its
+hypothesis alone (the vacuous cases for the classes $m \equiv \pm n$
+removed, the display $\ll (\log qX)^3$, the same-sign counting with
+one representative per residue class, the diagonal's residue
+enumeration restored, and a verified sharpening $4\pi bL(L+2)$
+recorded in Remark~4.5(iii) without recomputing the thresholds of
+\S1); the citations of Appendix~C (the sharp additive large sieve is
+Selberg's; Montgomery--Vaughan's carries $N + \delta^{-1}$) and of
+Remark~1.3 (Sono's window starts at $(\log Q)^2$) corrected; the
+Lean inventory made exact (163 declarations, all built, one
+intentional sorry; Lemma~F(iv) under an explicit hypothesis) and the
+Lean footnotes pointed at the declarations that prove what they
+claim; six printed constants corrected in their last digit; the
+tables numbered 1--4; version~2 of Alp\"oge--Furman (19 August,
+Remark~7.2) recorded in the abstract, \S2, \S9 and the closing
+notes. The mirrored statement of Lemma~4.4 in this package follows
+the Article verbatim.
+
+\emph{Scope note (Version 2.4.3).} Version~2.4.3 of the Article
+(September 2026) executes the statement-level edits queued during the
+2.4.2 style pass: the main theorem is a numbered environment (the
+bridge corollary is now Corollary~1.2), its status paragraph stands
+after the statement rather than inside it; the tail lemma
+(Lemma~3.4) carries the hypothesis $1 \le D_0 \le T/4$ that its proof
+uses, and condition A6 reads $D_0 \le T/4$; the off-diagonal lemma
+(Lemma~4.4) carries $q$ prime and $2 \le X < q/2$ as hypotheses, its
+examples and the same-sign-diagonal explanation moved to
+Remark~4.5; the trace lemma's notation parenthetical and the diagonal
+lemma's definition of $g$ are placed where they belong. No display,
+constant or proof structure changed otherwise; the two mirrored
+statements in this package (Theorem~1.1, Lemma~4.4) follow the
+Article verbatim.
+
+\emph{Scope note (Version 2.4.2).} Version~2.4.2 of the Article
+(28~August 2026) is a style-only revision: every theorem and lemma
+statement, every display, and every constant is byte-identical to
+Version~2.4.1, verified mechanically; the running prose is shortened
+by about a quarter, two sections superseded by the Hua--Yang
+extension (arXiv:2608.16034, version~2) are removed or replaced by a
+dated note, and the abstract records that development. The
+statements quoted in this package are unaffected.
+
+\emph{Scope note (Versions 2.2--2.3).} Version~2.2 of the Article
+(17 August 2026) added Appendix~D, ``The
+Montgomery--Taylor variant'', which keeps the ramp, the width $w = 1$
+and every other choice of the Article's \S1 fixed and replaces only
+the window \emph{profile}, reaching $0.6725007\ldots$ and
+$0.8362503\ldots$ in place of $2/3$ and $5/6$. That variant is
+deliberately \emph{not} the Article's theorem, and this package does
+not cover it: everything audited in this package is the $2/3$ form, whose
+statement, lemmas, constants and closure records are untouched by the
+variant. Two facts from Appendix~D are worth knowing while auditing
+this package, because both go the auditor's way. First, the variant
+re-derives the Gevrey constants for the product window and finds
+$c_\varrho = 2/3$ unchanged and $C_\varrho$ multiplied by at most
+$1.05$ --- so the Appendix-A machinery this package leans on is
+robust to the profile, not tuned to it. Second, the variant's audit
+of what depends on the flat profile found that Lemma~F, the whole
+$R2$ decoupling appendix, the hybrid large sieve constant
+$C_{\mathrm{HLS}} = 16$, the bound of \S\ref{sec:offdiag}, the
+rank--trace certificate of \S\ref{sec:ranktrace} and the (G1)--(G3)
+closure records are all profile-free outright.
+Version~2.3-draft (18 August 2026) then added five things, and
+unlike Appendix~D these \emph{are} covered here, each at its
+natural site in this package: the
+$-(q-2)^{-1}$ accounting of step (R1), formerly a declared writing
+task pointing at the repository, is now the Article's Appendix~B.7
+(see the (R1) passage and the import list); the $T$-range audit
+closed, extending Theorem~1.1 to every
+$(\log q)^{2+\varepsilon} \le T \le (\log q)^A$ with a
+common-window variant of the bridge corollary (see the bridge scope
+note and the addendum to Question~5); the abstract now anchors
+the released Alp\"oge--Furman reference directly, and the front
+matter is split into a 219-word abstract plus an extended summary;
+the v19-read minor findings are applied (among them the
+$\ell$-vs-$l$ correction in the $\bar B_I^2$ accounting chain, now
+$0.229\,l^2$ everywhere, matching Lemma~F(iv) as proved); and the
+Article is retitled: the new title states the predicate (simple,
+on the line), names the polylogarithmic-height regime in place of
+the ambiguous ``low-lying'', and keeps the family marker ``on
+average'' --- with ``low-lying'' reserved for the Katz--Sarnak sense
+throughout (see the Terminology paragraph after the prior-work
+table).
+
+\end{document}

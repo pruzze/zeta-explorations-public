@@ -1,0 +1,26 @@
+== CLAIM A: sup_t t^2 sum_k phi(k)(1-kt)^2 = 8/125, only at t = 2/5 ==
+exact rational check on t in [1/2001, 1]: maximum 8/125 attained at [(2, [Fraction(2, 5)])]
+  largest bound on the other intervals: n = 1, <= 0.062500000000  (8/125 = 0.064)
+tail t <= 1/200: |P_w0 - 1| <= 0.14061469  <  R_w0 - 1 = 0.26330936
+sanity (float) max |r(y)|/(y(13/8 + log(y)/2)) for y <= 2e5: 0.4283 (must be <= 1)
+R_w0 = 16 pi^2/125 in [1.263309363339437, 1.263309363339438]
+
+== E and C_G ==
+primes up to 100000000: 5761455
+E in [0.479145339889, 0.479145344681]
+C_G = 6/(pi^2 E) <= 1.268773900618
+C_0 := C_G R_w0 = 96/(125 E) in [1.6028539325, 1.6028539487]
+
+== CLAIM B: truncated weights w_eta = (1-u)^2 1_[eta,1] ==
+eta = 1/100    R_w <= 1.2640577235   C_G R_w <= 1.6038034484   <= 1.6029: False   <= 1.603: False
+eta = 1/250    R_w <= 1.2634300068   C_G R_w <= 1.6030070178   <= 1.6029: False   <= 1.603: False
+eta = 1/500    R_w <= 1.2633396027   C_G R_w <= 1.6028923156   <= 1.6029: True   <= 1.603: True
+eta = 1/1000   R_w <= 1.2633169332   C_G R_w <= 1.6028635530   <= 1.6029: True   <= 1.603: True
+eta = 1/10000  R_w <= 1.2633094392   C_G R_w <= 1.6028540448   <= 1.6029: True   <= 1.603: True
+
+== other constants (for the comparison rows) ==
+(pi^2/6) R_w0 = 16 pi^4/750     <= 2.0780606088   [weights without q/phi(q); Gauss transfer]
+pi^4/48                         <= 2.0293560633   [same, sharp local density; NOT proved]
+3/(4E)                          <= 1.5652870592   [signed Toeplitz constant C_T; lower bound for C_T^+]
+ALL ASSERTIONS PASSED
+/usr/bin/python3 rw_certify.py 2000 100000000  2.75s user 0.06s system 89% cpu 3.148 total

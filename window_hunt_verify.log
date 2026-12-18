@@ -1,0 +1,67 @@
+========================================================================
+[A] EXACT matrix elements of K in c_n = cos(n pi (u+1/2)), all parities
+========================================================================
+  <K1,1> = 1/3 (claim 1/3): OK
+  <K1,c_1> vs 0: OK (exact)
+  <K1,c_2> vs 1/(2*pi**2): OK (exact)
+  <K1,c_3> vs 0: OK (exact)
+  <K1,c_4> vs 1/(8*pi**2): OK (exact)
+  <K1,c_5> vs 0: OK (exact)
+  <K1,c_6> vs 1/(18*pi**2): OK (exact)
+  <Kc_n,c_m> n=1,m=1 (oo): OK (exact)
+  <Kc_n,c_m> n=1,m=2 (cross): OK (exact)
+  <Kc_n,c_m> n=1,m=3 (oo): OK (exact)
+  <Kc_n,c_m> n=1,m=4 (cross): OK (exact)
+  <Kc_n,c_m> n=1,m=5 (oo): OK (exact)
+  <Kc_n,c_m> n=2,m=1 (cross): OK (exact)
+  <Kc_n,c_m> n=2,m=2 (ee): OK (exact)
+  <Kc_n,c_m> n=2,m=3 (cross): OK (exact)
+  <Kc_n,c_m> n=2,m=4 (ee): OK (exact)
+  <Kc_n,c_m> n=2,m=5 (cross): OK (exact)
+  <Kc_n,c_m> n=3,m=1 (oo): OK (exact)
+  <Kc_n,c_m> n=3,m=2 (cross): OK (exact)
+  <Kc_n,c_m> n=3,m=3 (oo): OK (exact)
+  <Kc_n,c_m> n=3,m=4 (cross): OK (exact)
+  <Kc_n,c_m> n=3,m=5 (oo): OK (exact)
+  <Kc_n,c_m> n=4,m=1 (cross): OK (exact)
+  <Kc_n,c_m> n=4,m=2 (ee): OK (exact)
+  <Kc_n,c_m> n=4,m=3 (cross): OK (exact)
+  <Kc_n,c_m> n=4,m=4 (ee): OK (exact)
+  <Kc_n,c_m> n=4,m=5 (cross): OK (exact)
+  <Kc_n,c_m> n=5,m=1 (oo): OK (exact)
+  <Kc_n,c_m> n=5,m=2 (cross): OK (exact)
+  <Kc_n,c_m> n=5,m=3 (oo): OK (exact)
+  <Kc_n,c_m> n=5,m=4 (cross): OK (exact)
+  <Kc_n,c_m> n=5,m=5 (oo): OK (exact)
+  -> kernel diagonal on ALL of L^2 incl. odd and cross-parity blocks
+
+========================================================================
+[B] m_1(psi_MT) by exact symbolic integration (no identity, no quadrature)
+========================================================================
+  m_1(cos(sqrt2 u)) = 1/2 + 2^-1/2 cot(2^-1/2): OK (exact)
+  numeric m_1 = 1.32749929632058835426562020920
+  m_0.9(cos(0.9 sqrt2 u)) = (cot th + th)/sqrt2: OK (exact)
+
+========================================================================
+[C] Cotangent identity at 60 dps + the 30-digit ceilings
+========================================================================
+  4/3 - series = 1.327499296320588354265620209196704811407
+  closed form  = 1.327499296320588354265620209196704811407
+  |diff| = 1.5558e-61
+  partial-fraction intermediates of the hand proof: OK to 1e-55
+  2 - m*   = 0.6725007036794116457343797908033
+  (3-m*)/2 = 0.8362503518397058228671898954016
+  4/3 - m* = 0.00583403701274497906771
+
+========================================================================
+[D] Minimiser coefficients of cos(sqrt2 u)/S0 vs -4/((n pi)^2-2)
+========================================================================
+  n=1: OK (exact)
+  n=2: OK (exact)
+  n=3: OK (exact)
+  n=4: OK (exact)
+  n=5: OK (exact)
+  n=6: OK (exact)
+n=7: coeff=-1.9609918737479849982684506788e-38  predicted=0.0  |diff|=1.9609918737479849982684506788e-38
+n=8: coeff=-0.00635268841231005503575679718893  predicted=-0.00635268841231005503575679718893  |diff|=0.0
+[D] n=7,8 completed numerically by main session 19/8 10:10 (agent's symbolic job died 01:53; sections A-D substance already hand-verified in the report)

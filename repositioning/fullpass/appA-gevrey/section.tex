@@ -1,0 +1,57 @@
+\section{The Gevrey constants (from repository Appendix A)}
+\label{app:gevrey}
+
+\emph{A.1 (Cauchy envelope).} For $h(t) = \e^{-1/t}$ on $(0,1)$ and
+$k \ge 1$: $h$ extends holomorphically to $\Re z > 0$ with $|h(z)|
+\le 1$ on the disc $|z - t| \le t/2$, so Cauchy's integral formula
+gives $|h^{(k)}(t)| \le k!\,(2/t)^k \sup_{|z-t|=t/2}|h| \le
+k!\,(2/t)^k\,\e^{-2/(9t)}$ (the disc bound is itself lossy: the
+true supremum of $|h|$ on $|z-t| = t/2$ is $\e^{-2/(3t)}$, attained
+at $z = 3t/2$; the $9$ comes from the crude
+$\Re(1/z) \ge (t/2)/(3t/2)^2 = 2/(9t)$ on the disc); maximizing
+$t \mapsto (2/t)^k
+\e^{-2/(9t)}$ at $t = 2/(9k)$ yields\footnote{Lean:
+\texttt{pow\_mul\_exp\_neg\_le}, \texttt{cauchy\_envelope\_bound}.}
+$\|h^{(k)}\|_\infty \le k!\,(9k)^k \e^{-k} \le (k!)^2\,9^k$ using
+$k^k \le \e^k k!$\footnote{Lean:
+\texttt{pow\_self\_le\_exp\_mul\_factorial}.}. (The certified Lean
+statement is the full chain $k!\,(2/t)^k\e^{-2/(9t)} \le (k!)^2
+9^k$ for all $t > 0$, $k \ge 1$; only the final $(k!)^2 9^k$ is
+consumed downstream.) The exact
+$P_k$-recursion (script \texttt{gevrey\_constants.py}) shows the
+final bound holds with margin $\ge 16\times$ for $k \le 16$.
+
+\emph{A.2 (product ramp).} $\varrho_B'(x) = I_b^{-1}h(x)h(1-x)$ with
+$I_b = 7.0299\cdot 10^{-3}$: Leibniz with the exact evaluation
+$\sum_j \binom{k}{j}(j!)^2 9^j((k-j)!)^2 9^{k-j} = 9^k k!\sum_j
+j!(k-j)! \le (k+1)(k!)^2 9^k$ (each $j!(k-j)! \le k!$) — Gevrey-2
+with base $9$, which is what the $2/3$-exponent optimization needs
+(the crude $2^k$-form, base $18$, would only give
+$2/\sqrt{18} = 0.4714\ldots$); no quotient
+algebra (the reason for preferring the integral-of-bump ramp).
+
+\emph{A.3 (transform decay).} $k$-fold integration by parts on a
+ramp of width $w$: $|\widehat\varphi(r)| \le 2 w
+\|\varrho_B^{(k)}\|(w|r|)^{-k}|r|^{-1}$-shape; with A.2 and
+Stirling, optimizing $k \approx \tfrac13\sqrt{w|r|}$ gives
+$|\widehat\varphi(r)| \le C_\varrho(1 + w|r|)|r|^{-1}
+\e^{-\frac23\sqrt{w|r|}}$, $C_\varrho = 2\e^{9/2}/I_b$. Measured:
+$\e^{2.85 - 1.444\sqrt\beta}$ ($R^2 = 0.995$) — the rigorous $2/3$
+is conservative by a factor $\approx 2.2$ in the exponent.
+
+\emph{A.4 (strip).} On $|\Im z| \le 1/2$ the support $|u| \le L/2$
+gives the factor $\e^{L|y|/2} \le X^{1/4}$ per transform,
+$X^{1/2}$ after squaring — the strip factor of
+Lemma~\ref{lem:tail}.
+
+\emph{A.5 (machine verification).} 70 theorem declarations in
+Lean~4 + Mathlib (69 closed; one intentional specification
+\texttt{sorry}: the main theorem, pending the full \S3--\S6
+formalization). Files:
+\texttt{CauchyEnvelope} (A.1--A.3),
+\texttt{Lemma44} (the four counting lemmas and
+\texttt{lemma44\_total}), \texttt{Lemma42} (orthogonality, parity),
+\texttt{FamilyTheorem} (specification, $H$-endgame, composite-$q$
+M\"obius including the conductor-invariance-under-induction step),
+\texttt{PartII} ($M(q)$ bound, $H_2$
+certificate, counting closure).

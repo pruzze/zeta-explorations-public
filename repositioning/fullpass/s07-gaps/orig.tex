@@ -1,0 +1,323 @@
+\section{Declared gaps and their closure}\label{sec:gaps}
+
+The present draft addresses the three previously declared
+constant-level gaps in the repository appendices: (A) the Gevrey constant $c_\varrho = 2/3$ with
+$C_\varrho$ explicit; (B) conductor-uniform archimedean inputs
+(verified numerically to $q = 10^6$); (C) the interchange
+justifications. \emph{All three analytic items declared open in
+Version~1.8 were discharged on 17 August 2026 and are recorded
+below as closed, each with what was verified, where the derivation
+and its independent re-verification live, and what survives as a
+side note. Zero analytic items remain open; what remains is
+meta-level (external review; full formalization).}
+
+\emph{(G1) The Lemma-5.4 majorant matching — \textbf{closed
+17 August 2026}} (Appendix~B.5's ``single genuinely open item''
+\emph{within} \textup{(R2)}; an earlier version of this paragraph
+mis-attributed that phrase to B.6, which is the import
+specification). What the item asked: does the source paper's
+Lemma~5.4 accept the function-valued majorant
+$\bar B(\tau)\bar B(\tau')$ in place of its constant $B^2$, with
+the claimed $L$- and $T$-powers and with every logarithmic factor
+accounted for? It has now been verified, by design redundantly.
+The source's proof was re-run line by line under the substitution
+by two independent solvers working from an identical frozen brief
+containing the verbatim source material, sealed from each other's
+output; the two solutions were then compared and the article's
+accounting conflict adjudicated \emph{blind} by a third instance
+that recomputed every load-bearing step from the brief's source
+extracts before reading either solution (repository: the frozen
+\texttt{experiment-5.4/BRIEF.md}, the two solutions under
+\texttt{experiment-5.4/opus} and \texttt{experiment-5.4/fable}, and
+the adjudication \texttt{experiment-5.4/COMPARISON.md}). Both
+derivations reach, by
+independent routes and with consistent explicit constants, the
+identical bound
+\[
+|\mathcal E_1| \;\ll\; L^3\,\bar B_I^2\,\Psi_0, \qquad
+|\mathcal E_2| \;\ll\; L^3\,\bar B_I^2\,\Psi_0\,\log T, \qquad
+\bar B_I^2 \le 0.229\,l^2 \ \ \text{(Lemma~F(iv))},
+\]
+with $\Psi_0 = 4 + 2\log\frac{c_\varrho L}{4w} \asymp \log L$ the
+envelope mass of the source's (2.18) and
+$\log T = (2+\varepsilon_0)\log\log q$; no power of $q$, and no
+positive power of $\log q$, survives anywhere in the error. The
+decisive transcription fact, identified by both solvers and
+confirmed against the pinned source: the factor $l$ in the source's
+printed $|\mathcal E_2| \ll L^3B^2l\log L$ is produced in its own
+proof as $\log T$ (the display $\le 2B(\Psi_0 + c_\varrho L\log T)$
+precedes the $\ll BLl$ transcription, valid there because
+$\log T = l + \log 2\pi$ for $\zeta$), and therefore transcribes
+into the family as $\log T = (2+\varepsilon_0)\log\log q$ —
+\emph{not} as $\ell$. On the $\iint$-scale of the source's (5.6),
+the scale on which $\mathcal E_1, \mathcal E_2$ are defined, the
+main term is $L^2\bar M \asymp (b/2\pi)L^3Tl^2$, and the
+relative error is
+\[
+\frac{\mathcal E_1 + \mathcal E_2}{L^2\bar M}
+\;\asymp\; (2+\varepsilon_0)\,(\log\log q)^2\,
+(\log q)^{-(2+\varepsilon_0)} \;=\; o(1)
+\quad\text{for every fixed } \varepsilon_0 > 0,
+\]
+with two full powers of $\log q$ to spare. \emph{This ratio
+supersedes both ratios previously in print.} It supersedes B.6's
+$Ll/T \asymp (\log q)^{-\varepsilon_0}$, which divided the
+$\iint$-scale error by the trace-scale main term $\asymp L^2Tl$ —
+a scale mixing, conservative by exactly $L^2$ (the trace-scale
+figure is a true statement about $\bar M$ itself, since
+$LTl^2 \asymp L^2Tl$ at $L = \lambda l$, $\lambda \to 1$,
+but the wrong normaliser for $\mathcal E_1, \mathcal E_2$ as
+defined); and it supersedes the
+$\ell\log\ell/T \asymp (\log q)^{-1-\varepsilon_0}\log\log q$
+previously inferred in this very paragraph, which transcribed the
+source's $l$-factor mechanically as family-$\ell$ and thereby
+overstated the error by $\ell/\log T$. The incompatibility of those
+two printed accountings was the outstanding CRITICAL finding of the
+last full read; the adjudication resolves it — each accounting was
+right about exactly the half the other got wrong — and Appendix~B.6
+is rewritten to one scale, one error bound, one ratio. The closure
+carries three conditions, each verified and each met by this
+article's text as now written: (i) the envelope must be the
+\emph{minimum} of the source's (2.17) (equivalently its Gevrey
+intersection, Appendix~B.6(a)) — B.6 carries that minimum, and the
+literal flat envelope of versions 1.7--1.8, with $\Psi_0 \asymp L$,
+would have broken the accounting; (ii) $\mathcal E_1$ must be taken
+on the window matched to the lattice span ($I \times I$, exactly as
+in the source's own proof) — B.6's earlier $\mathbb R^2$ display
+was $(\text{finite}) - (+\infty)$, hence void, and is corrected;
+(iii) the main-term \emph{lower} bound — no prime-part cancellation
+in $\bar M$ — remains \textup{(R1)}/\S5.4 content outside this
+item, exactly as the article already frames it. The earlier
+inference here that ``the worst conceivable loss is a power of
+$\log L = \log\log q$'' is thereby confirmed: the certified loss is
+$(2+\varepsilon_0)(\log\log q)^2$. With this closure no analytic
+item of this article remains open; the remaining caveats — not yet
+externally refereed, \S3--\S6 not formalized in Lean, closures
+internal to the project — are carried in the status note of
+Theorem~1.1.
+
+\emph{(G2) The (5.10) weight-import audit — \textbf{closed
+17 August 2026}.} What this item asked was concrete: were the weight
+displays of Lemma~\ref{lem:offdiag} and of step~\textup{(R5)}
+imported independently and with the right normalisation, or merely
+read off the source paper's (5.10)? They are now derived here. In
+this article's own normalisation, expanding
+$P_{X,\chi}(\tau)P_{X,\chi}(\tau')$ and substituting
+$\tau = \tau' + x$ reproduces the source's (5.10) — same integration
+limits, same outer factor $1/(2\pi^2)$ — after which the average over
+the $q-2$ non-principal characters sends the $\chi\bar\chi$ block to
+the ratio frequency $(n/m)^{i\tau'}$ and the $\chi\chi$ block to the
+product frequency $(mn)^{i\tau'}$, which is the class assignment
+Lemma~\ref{lem:offdiag} uses. The two inner integrals are
+elementary, from $|\int_a^b e^{i\theta\tau}d\tau| \le
+\min(b-a,\,2/|\theta|)$ with $b - a = T - |x| \le T$:
+\[
+\Bigl|\int_{T+x^-}^{2T-x^+}(n/m)^{i\tau'}d\tau'\Bigr|
+\le \min\bigl(T,\,2/|\log(m/n)|\bigr),
+\qquad
+\Bigl|\int_{T+x^-}^{2T-x^+}(mn)^{i\tau'}d\tau'\Bigr|
+\le 2/\log(mn),
+\]
+the second branch being the active one on the classes
+$mn \equiv \pm1$, where $mn \ge q-1$. With $\int\Phi^2 = 2\pi bL$ and
+$b := L^{-1}\int\varphi^4 \in [1-2w/L,\,1]$ — defined here, $L$-,
+$q$- and $\chi$-independent, and $1 + O(1/L)$ at $w = 1$ — the
+per-pair weight is \emph{at most} $(bL/\pi)(1+O(1/q))$ times the
+corresponding inner bound, the $O(1/q)$ being the parity-resolved
+class coefficient, which reaches $(q-1)/(q-3)$. The derivation is
+recorded in the repository, \texttt{g2-weight-import.md}, and was
+independently re-derived and re-verified against the pinned source
+in \texttt{g2g3-verification.md}.
+
+Three qualifications belong to the record, all of them imposed by
+that re-verification. First, ``at most'' is the whole claim: taking
+moduli pair by pair discards the oscillation in $x$ and between
+pairs, so $(bL/\pi)(1+O(1/q))$ is an upper bound and not the actual
+size of a class's contribution, which is what
+Lemma~\ref{lem:offdiag}'s counting supplies. Second, the composite
+constant was obtained twice — once by the route above and once by the
+source's own $\mathcal O_1$ route through $|\alpha_n^\pm| \le \pi bL$
+— but these are \emph{not} two independent witnesses: both consume
+the same Plancherel value $\int\Phi^2 = 2\pi bL$ and the same
+$2/|\theta|$ oscillation bound, and a normalisation error would
+corrupt them identically. The agreement is a consistency check; the
+shared input itself was verified directly against the source's
+(2.14)--(2.15). Third, the $2\pi bL$ in Lemma~\ref{lem:offdiag} and
+in step~\textup{(R5)} is \emph{retained}, as a declared over-estimate
+by the factor $2\pi^2$. It is not replaced by $bL/\pi$: that
+substitution is unsound at finite $q$, since the parity-resolved
+class coefficients exceed $1$. The audit's first confirmed finding —
+that $2\pi bL$ is the source's $\int\Phi^2$, an input to the weight
+rather than the weight's constant, so that the earlier description
+``carries the source's outer constant'' was wrong — stands, and is
+now reconfirmed by derivation rather than by reading.
+\emph{This item subsumed what earlier versions of this section called
+the well-foundedness of the Lemma~\ref{lem:offdiag}/\textup{(R5)}
+pairing.} Appendix~B.5 records that Lemma~F removes \textup{(R2)}
+from the cycle of the earlier draft, and step~\textup{(R5)} writes a
+strictly one-directional chain source~(5.10) $\to$ \textup{(R5)}
+$\to$ Lemma~\ref{lem:offdiag}: \emph{the dependency
+graph is acyclic as written}, and with this item closed its source
+node is an audited one rather than an unexamined import. The open
+question was the import, not the shape of the graph, and the import
+has now been audited.
+
+\emph{(G3) The $q$-uniformity of the source's \S7.3 transfer —
+\textbf{closed 17 August 2026}.}
+Lemma~\ref{lem:diag} imports the evaluation of $\mathcal D$ of the
+source's \S5.4 (Proposition~5.6 and its ``\textbf{D.}'' paragraph;
+\cite[Prop.~5.4]{AF26}),
+transferred to a Dirichlet character by the source's \S7.3, which
+states that $\chi$ leaves $\mathcal D$ unchanged and that $\mu_\chi$
+satisfies (2.8)--(2.10) with $\ell_1$ replaced by
+$\ell_{1,\chi} := \log\frac{qT}{2\pi} + 2\log2 - 1$. (That transfer
+is \cite[Thm.~B]{AF26} in the released version, whose six-line proof
+records the $\mu$ shift and the substitution
+$\Lambda(n) \rightsquigarrow \Lambda(n)\chi(n)$ but not the
+$\ell_{1,\chi}$ bookkeeping; the labels cited in this item are
+therefore v1's.) Both transfers
+are stated there \emph{for fixed $q$}, and their uniformity as
+$q \to \infty$ with $T = (\log q)^{2+\varepsilon_0}$ — the regime the
+source's own Remark~7.2(iii) calls ``not carried out here'' — was
+what this item asked for. It carried three obligations, and all
+three are discharged.
+
+\emph{(a)} The $O_q(\cdot)$ of the source's Lemma~5.1 for the
+coefficients $\Lambda(n)\chi(n)$ is not merely uniform, it is
+identically zero in the theorem's regime. Since
+$|\Lambda(n)\chi(n)| = \Lambda(n)\mathbf 1_{(n,q)=1}$, the transfer
+removes exactly the $n = p^j$ with $p \mid q$; for prime $q$ under the
+standing condition A5 ($X < q/2$), any $n \le X$ with $\Lambda(n)
+\ne 0$ and $(n,q) > 1$ is a power $q^j$ with $j \ge 1$ — the case
+$j = 0$ is $n = 1$, where $\Lambda(1) = 0$ and $(1,q) = 1$ — hence
+$n \ge q > 2X$, a contradiction. Restricted and unrestricted sums
+therefore coincide on $[1,X]$ and the transfer error vanishes
+identically; this is Appendix~B.3, Step~0. (Lemma~5.1's own absolute
+$O(\log x)$ and $O((\log x)^2)$ are untouched by any of this, and its
+upper bounds transfer verbatim in any case, a restricted sum of
+nonnegative terms being the smaller.)
+
+\emph{(b)} The $O(\tau^{-2})$ in $\mu_\chi$ is $q$-uniform by exact
+cancellation rather than by estimation. Writing
+$\log\frac{q|\tau|}{2\pi} = \log\frac q\pi + \log\frac{|\tau|}2$, the
+modulus cancels and
+\[
+\mu_\chi(\tau) - \frac{1}{2\pi}\log\frac{q|\tau|}{2\pi}
+\;=\;
+\frac{1}{2\pi}\Bigl[\Re\frac{\Gamma'}{\Gamma}
+\Bigl(\frac14 + \frac{\kappa}2 + \frac{i\tau}2\Bigr)
+- \log\frac{|\tau|}{2}\Bigr],
+\]
+a function of $\tau$ and the parity $\kappa \in \{0,1\}$ only: there
+is no $q$ left to be uniform in. Its modulus is at most
+$0.02980\,\tau^{-2}$ for $|\tau| \ge 1$ — the supremum over both
+parities is attained at $\tau = 1$, $\kappa = 0$ — with asymptote
+$-\tau^{-2}/(48\pi)$ for both parities, so the explicit form
+$\le \tau^{-2}$ that Appendix~B.3, Step~6 uses holds with a factor
+$33$ to spare. The remaining assertions of the source's (2.8) —
+monotonicity, the lower bound and $\mu'(\tau) \ll |\tau|^{-1}$ —
+transfer for the same structural reason: the $\tau$-dependent part of
+$\mu_\chi$ is $q$-free, so every $\tau$-statement about it carries
+$q$-free constants.
+
+\emph{(c)} The $l$-versus-$\ell_{1,\chi}$ bookkeeping is reconciled
+exactly, not bounded. The source's own (5.12)--(5.13) device
+evaluates the diagonal coefficient at
+$\lambda_1 = L/\ell_{1,\chi} = \lambda(1 - (2\log2-1)/\ell_{1,\chi})$,
+and $m(\lambda_1) - m(\lambda) = \frac{2\log2-1}{L}
+(1 - \lambda\lambda_1/3)$, an identity, positive for $\lambda \le 1$.
+Its sign is anti-conservative — writing $m(\lambda)$ overstates
+$H = 2 - m$ — and its size is $3.7\cdot10^{-3}$ at $\log q = 100$
+against the endgame margin $1/\log\log q = 0.217$ — a factor
+$\approx 60$ below it, so nearly two orders of magnitude below the
+$O(1/\log\log q)$ the theorem states, and absorbed by it rather than
+competing with it; since $H$ is $C^1$ near $1$ with $H'(1) = 2/3$,
+$H(\lambda_1(q)) = 2/3 - O(1/\log\log q)$ is unaffected. The fix is
+the source's own (5.13) device: state the coefficient at $\lambda_1$,
+which Lemma~\ref{lem:diag}'s \emph{Import status} now does.
+
+That these are the only $q$-entry points was checked against the
+source's own \S7.3 sentence and its \S5 proofs: the unimodular
+factors $\chi(n)n^{\pm i\cdot}$ enter Propositions~5.3, 5.6, 5.7 and
+Lemma~5.2 only through $|a_n|$ (the coefficient channel, item (a)),
+$q$ enters $\mu_\chi$ additively through $\log(q/\pi)/2\pi$ (the
+archimedean channel, item (b)), and $\mathcal D$ itself carries no
+density factor and is $\chi$-invariant via $|\chi(n)|^2 = 1$. A
+completeness claim over another author's proofs is weaker than a
+positive computation, and it is labelled as such here. The closure is
+also independent of the Appendix~B.6 envelope repair that (G1)
+concerns: one integration by parts gives $|\Phi(x)| \le
+\|(\varphi^2)'\|_1/|x| = 2/|x|$ with no envelope input at all, so
+$\mathcal D$'s error stays $O(L^2\log L)$ whatever happens to B.6.
+The derivation is recorded in the repository,
+\texttt{g3-diagonal-import.md}, and was independently re-derived and
+re-verified against the pinned source in
+\texttt{g2g3-verification.md}, whose two corrections are carried
+below.
+
+\emph{Two side notes survive the closure.} First, the second
+$(2.10)$-analogue $\int_T^{2T}\mu_\chi^2
+= \frac{T}{4\pi^2}\ell_{1,\chi}^2(1 + O(\ell_{1,\chi}^{-2}))$ does
+\emph{not} hold at every $T \ge 1$: folding its cross term into the
+relative error needs $T^2 \gg \ell_{1,\chi}$. The polylog window
+supplies that with room to spare
+($\ell_{1,\chi}/T^2 \asymp (\log q)^{-3-2\varepsilon_0}$), and the
+closure is stated in the window and not for all $T \ge 1$; at fixed
+$T$ with $q \to \infty$ the second analogue fails. Second, item (a)'s
+exactness is a statement about prime $q$ under A5. For composite $q$
+the removed mass is $\ll \sum_{p \mid q}(\log p)^2$, and that crude
+bound does \emph{not} by itself give a vanishing relative error
+against the $L$-weighted main term; a uniform composite-$q$ statement
+would need the sharper Mertens estimate
+$\sum_{p \mid q}(\log p)^2/(p-1) \ll (\log\log q)^2$, which is not
+carried here and is not needed — the modulus of Theorem~1.1 is prime.
+An earlier form of the closure note asserted a composite-$q$ rate
+$O((\log q)^2/L^3)$; that comparison put an unweighted removed mass
+against a weighted main term and is withdrawn.
+
+Two things were \emph{not} at issue in this item, and earlier
+versions of this section wrongly said they were. First, the
+substitution
+$\log\frac{T}{2\pi} \rightsquigarrow l$ is not ``asserted rather than
+derived'': the source derives it in \S7.3, and it belongs to the
+archimedean factor $\mu$ — step~(R3) here — not to $\mathcal D$.
+Second, the window: the Gevrey flat-top with $w = 1$ satisfies the
+source's own minimal hypothesis list (its \S7.1) and $w = 1$ is the
+source's own default ((2.11): ``the reader loses nothing by taking
+$w = 1$''), while the exact finite-$L$ taper factor that the
+$1.5038$-versus-$1.4111$ measurement of Section~\ref{sec:setup}
+rediscovered is printed in the source's Remark~5.9. That measurement
+is a corroboration of the source's accounting, not evidence of a
+hidden convention, and the repository's independent confirmation of
+$m(\lambda)$ to five digits for this article's own window
+(Lemma~\ref{lem:diag}, \emph{Import status}) should be read with it.
+The outer constant $b$ of the source's (5.10) belonged to (G2), and
+is defined there. This item was
+correspondingly narrower than the ``the diagonal import is
+unspecified'' of earlier versions, which mis-cited the source's
+\S5.2 — its trace section, Proposition~5.3 — for an object evaluated
+in its \S5.4, and which overlooked \S7.3 entirely; it is in that
+narrow form that it has been discharged.
+
+\emph{One further item that is not an analytic gap in Part~I,
+recorded here so that the list above is not read as complete in a
+wider sense.}
+Part~II is \emph{separately} conditional and its open items are not
+covered by (G1)--(G3): Theorem~\ref{thm:strip} assumes
+$\mathrm{ZFS}$, its prime side is the named hypothesis $P(\lambda)$
+rather than Section~\ref{sec:reduction}'s reduction (see
+Section~\ref{sec:stripthm}, \emph{Proof architecture and status}),
+and the Lemma~D of the 17--24~August versions remains open.
+
+Remaining meta-item: the full analytic
+\S3--\S6 formalization (the composite-$q$ M\"obius layer is now
+fully proved in Lean, including the conductor-invariance lemma; the
+single intentional \texttt{sorry} is the main-theorem
+specification). The campaign for that item is scoped: a 42-node
+dependency plan of the analytic chain, with per-node Lean status
+against Mathlib and against the source campaign's own formalization,
+is maintained in the repository
+(\texttt{formalization-plan.md}); eighteen of the nodes are
+importable from \texttt{anthropics/zeta-23-lean}, whose
+conductor-uniform short-interval density theorem removes what was
+otherwise the plan's largest analytic risk.

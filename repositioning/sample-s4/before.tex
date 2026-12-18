@@ -1,0 +1,578 @@
+\section{The averaged trace and second moment}\label{sec:prime}
+
+\begin{lemma}[averaged trace]\label{lem:trace}
+\[
+\frac{1}{q-2}\sum_\chi \tr \Ghat_\chi = \avg N\,(1 + O(\mathcal
+T_q)),
+\]
+where $\avg N := \frac{1}{q-2}\sum_\chi N_\chi(T,2T)$ and
+$\mathcal T_q \to 0$ as $q \to \infty$. \textup{(The symbol
+$\mathcal T_q$ is used for this trace error throughout; the source
+paper's $\mathcal E_1$, $\mathcal E_2$ denote the unrelated lattice
+end-effects of step~\textup{(R2)} and Appendix~B.6.)}
+\end{lemma}
+
+\begin{proof}
+The archimedean half is \cite[Prop.~4.2]{AF26} (v1:
+\cite[Prop.~5.3]{paper}, whose prime-side proof is the one ported
+here; the released version proves the same trace statement on the
+zero side) ported per character
+and per parity; the prime half has no analogue there (a single
+$L$-function admits none) and is run on the family average. The
+adaptations are collected at the end.
+
+\emph{Step 1: the explicit formula per lattice state.} $\varphi$ is
+$C^2$ --- in fact $C^\infty$, being Gevrey-2; $C^2_c$ is all the
+explicit formula asks for, and is also the source's own \S7.1
+minimal hypothesis (Lemma~\ref{lem:diag}, \emph{Import status}) ---
+with $\operatorname{supp}\varphi \subset [-L/2, L/2]$, so the
+test function $f_k \ast \tilde f_k$ is supported in $[-L, L]$ and Weil's
+explicit formula in the spectral form \cite[(2.2)]{AF26} (v1:
+\cite[Prop.~2.1]{paper}) applies
+to $L(s,\chi)$, giving
+\[
+\tr \Ghat_\chi = \frac{1}{aL^2}\sum_{k<d} W_\chi(f_k, f_k)
+= \int_{\mathbb R} S(\tau)\, d\nu_{X,\chi}(\tau), \qquad
+S(\tau) := \frac{1}{aL^2}\sum_{k<d} |\widehat\varphi(\tau-\tau_k)|^2 .
+\]
+Here $\nu_{X,\chi} = \mu_{\kappa(\chi)} + P_{X,\chi}$, with
+$\mu_\kappa(\tau) = \frac{1}{2\pi}\log\frac q\pi + \frac{1}{2\pi}\Re
+\frac{\Gamma'}{\Gamma}\bigl(\tfrac14 + \tfrac\kappa2 +
+\tfrac{i\tau}{2}\bigr)$, $\kappa = \kappa(\chi) \in \{0,1\}$ the
+parity of $\chi$, and
+\[
+P_{X,\chi}(\tau) = -\frac{1}{2\pi}\sum_{n \le X}
+\frac{\Lambda(n)}{\sqrt n}\bigl(\chi(n)n^{-i\tau} +
+\bar\chi(n)n^{i\tau}\bigr),
+\]
+the prime sum terminating at $n \le X = \e^L$ by the bandwidth of
+$\varphi$ alone. The source's third density $\Pi_X$ --- its (2.4),
+the pole of $\zeta$ at $s = 1$ rewritten as a density --- is
+\emph{absent} here: $L(s,\chi)$ is entire for $\chi \ne \chi_0$. From
+the full-grid identity $\sum_{k \in \mathbb Z}\widehat\varphi(\tau -
+\tau_k)^2 = aL^2$ \cite[Lemma~2.1]{AF26} (v1:
+\cite[Lemma~2.2]{paper}) and
+$\int_{\mathbb R}\widehat\varphi^2 = 2\pi\int\varphi^2 = 2\pi aL$ we
+use exactly two facts about $S$: $0 \le S \le 1$ and
+$\int_{\mathbb R} S = 2\pi d/L = T + O(1)$.
+
+\emph{Step 2: the archimedean part.} By $\int\widehat\varphi^2 =
+2\pi aL$ and \cite[(2.3)]{AF26} (v1: \cite[(2.8)]{paper}, the
+Stirling asymptotic for $\mu$) in its conductor-uniform form
+(repository draft, Appendix~B.2) --- $|\mu_\kappa(\tau_k + r) -
+\mu_\kappa(\tau_k)| \ll |r|/T$ for $|r| \le \tau_k/2$, and
+$\ll l + \log(2+|r|)$ beyond, the far range now controlled by the
+Gevrey envelope of Lemma~\ref{lem:gevrey}, stronger than the $r^{-4}$
+the source uses here --- each diagonal entry is
+$\int\widehat\varphi(\tau-\tau_k)^2\mu_\kappa(\tau)\,d\tau =
+2\pi aL\,\mu_\kappa(\tau_k) + O(\log L/T)$. Summing over $k < d$, and
+using that $\mu_\kappa$ is positive and increasing on $[T-h, 2T]$
+(repository draft, Appendix~B.2 — \emph{not} this article's B.2,
+which is Lemma~F) so that the Riemann sum with spacing
+$h = 2\pi/L$ obeys
+$h\sum_{k<d}\mu_\kappa(\tau_k) = \int_T^{2T}\mu_\kappa +
+O(h\,\mu_\kappa(2T))$,
+\[
+\frac{1}{aL^2}\sum_{k<d}\int \widehat\varphi(\tau-\tau_k)^2
+\mu_\kappa(\tau)\,d\tau = \int_T^{2T}\mu_\kappa + O(l)
+= N_\chi(T,2T)\bigl(1 + O(l/T)\bigr),
+\]
+by $\int_T^{2T}\mu_\kappa = \frac{T}{2\pi}\ell_1 + O(1/T)$ and
+$N_\chi(T,2T) = \frac{T}{2\pi}\ell_1 + O(\log qT)$, where
+$\ell_1 := \frac1T\int_T^{2T}\log\frac{q\tau}{2\pi}d\tau =
+l + 2\log 2 - 1$, both uniform in
+$q$ and $\kappa$ (repository draft, Appendix~B.3 --- the Binet
+remainder with explicit constants --- and B.4). This holds for each
+$\chi$ separately, so it survives the family average verbatim and
+produces $\avg N(1 + O(l/T))$.
+
+\emph{Step 3: the prime part, averaged.} The family average is a
+finite sum, so it may be taken inside; by
+Lemma~\ref{lem:chars} (stated next --- its proof is pure character
+orthogonality and uses nothing from this lemma, so the forward
+reference is harmless)\footnote{Lean:
+\texttt{sum\_nonprincipal\_characters}; for composite $q$ the
+primitive-character version is \texttt{sum\_primitive\_characters\_nat},
+proved via the conductor partition.}
+\[
+c_n := \frac{1}{q-2}\sum_{\chi\ne\chi_0}\chi(n) =
+\frac{\varphi(q)\mathbf 1_{n\equiv 1 \ (q)} - 1}{q-2}
+\quad ((n,q)=1), \qquad c_n \in \mathbb R,
+\]
+so $\avg_\chi P_{X,\chi}(\tau) = -\frac1\pi \sum_{n \le X,\,(n,q)=1}
+\frac{\Lambda(n)}{\sqrt n}c_n\cos(\tau\log n)$, and $0 \le S \le 1$
+with $\int S = T + O(1)$ (Step~1) bounds
+$|\avg_\chi\int S P_{X,\chi}|$ by $\frac{T+O(1)}{\pi}\sum_n
+\frac{\Lambda(n)}{\sqrt n}|c_n|$. Two classes contribute. (i)
+$n \equiv 1 \pmod q$, where $c_n = (\varphi(q)-1)/(q-2) = 1$
+\emph{exactly} for prime $q$. The term $n = 1$ is absent
+($\Lambda(1) = 0$), and $q \mid n-1$ with $n-1 \ge 1$ forces
+$n \ge q+1$; there are at most $X/q+1$ such $n \le X$, so
+$\Lambda(n) \le \log n \le \log X$ and partial summation
+give\footnote{Lean: \texttt{ap\_count\_le} (the class count),
+\texttt{ap\_rsqrt\_sum\_le} ($\le 2\sqrt X/q + 1$) and its
+class-lower-bound refinements \texttt{ap\_rsqrt\_sum\_le\_of\_lb},
+\texttt{ap\_rsqrt\_sum\_mem\_le} ($\le 2\sqrt X/q + n_0^{-1/2}$); the
+divisibility step is \texttt{far\_class\_lower} in its pair form.
+\emph{Constant caveat:} the $\Lambda$-weighted theorem
+\texttt{ap\_vonMangoldt\_sum\_le} certifies only the crude
+$\log X(2\sqrt X/q + 1)$; the sharpened $(q+1)^{-1/2}$ below composes
+that theorem's own pointwise step with
+\texttt{ap\_rsqrt\_sum\_mem\_le} at $n_0 = q+1$ --- two machine-checked
+steps, not one named Lean theorem. Nothing below depends on which
+constant is used.}
+$\sum_{n \equiv 1 (q),\,1 < n \le X}\Lambda(n)n^{-1/2} \le
+\log X\bigl(2\sqrt X/q + (q+1)^{-1/2}\bigr)$.
+(ii) The $-\frac{1}{q-2}$ term, $\frac{1}{q-2}$ times a $\zeta$-type
+prime sum over $(n,q)=1$: the source paper's per-character trace bound
+does not apply at this bandwidth (its effective $\lambda$ would exceed
+$1$), but the trivial bound suffices\footnote{Lean:
+\texttt{vonMangoldt\_sum\_le}, the $q=1$ case of
+\texttt{ap\_vonMangoldt\_sum\_le}: $\sum_{n\le X}\Lambda(n)/\sqrt n
+\le \log X(2\sqrt X + 1)$.}, giving $\ll \sqrt X\log X/q$. Together,
+$|\avg_\chi\int S\,P_{X,\chi}| \ll T\log X\bigl(\sqrt X/q +
+q^{-1/2}\bigr)$.
+
+\emph{Step 4: assembly.} Since $\avg N \asymp Tl/2\pi$ and
+$\log X = \lambda l$, Step~3 is $\avg N \cdot O\bigl(\sqrt X/q +
+q^{-1/2}\bigr)$, and $\sqrt X/q = (qT/2\pi)^{\lambda/2}/q \le
+q^{-1/2}T^{1/2} = q^{-1/2}(\log q)^{1+\varepsilon_0/2}$ because
+$\lambda \le 1$. Hence, with Step~2,
+\[
+\frac{1}{q-2}\sum_\chi \tr\Ghat_\chi = \avg N\,(1 + O(\mathcal T_q)),
+\qquad
+\mathcal T_q \;\ll\; \frac{l}{T} + q^{-1/2+o(1)}
+\;\asymp\; (\log q)^{-1-\varepsilon_0},
+\]
+the archimedean Riemann-sum error dominating; in particular
+$\mathcal T_q \to 0$, uniformly in $\lambda = \lambda(q)$ --- no
+power of $q$ survives, which is the failure mode the bandwidth
+$\lambda < 1$ is there to exclude.
+
+\emph{Per-character and conductor adaptations.} (a) \emph{Parity and
+conductor.} $\mu$ becomes $\mu_\kappa$ and Prop.~5.3 is applied once
+per parity class; the $\kappa$-dependence of
+$\Re\frac{\Gamma'}{\Gamma}$ is $O(1/(1+\tau^2))$ (repository draft,
+Appendix~B.2), far
+inside the $O(l/T)$ already present. The conductor enters $\mu_\kappa$
+only through the additive constant $\frac{1}{2\pi}\log\frac q\pi$, and
+every bound used in Step~2 is a bound on the $\tau$-\emph{variation}
+of $\mu_\kappa$ (monotonicity, $|\mu_\kappa'| \ll 1/(1+|\tau|)$, the
+Riemann-sum error, the Binet remainder) --- hence literally the
+$\zeta$-case bound, $q$-free: one $O(l/T)$ serves all $q-2$
+characters. (b) \emph{No pole,} so the source's $\Pi_X$ density and
+its $\ll L^2\sqrt X$ estimate do not occur. (c) \emph{The prime side
+is new.} Per character it is only $O(\sqrt X)$ pointwise --- a fatal
+power of $q$ at this bandwidth --- and it is the family average that
+reduces it, by orthogonality, to Step~3's two congruence
+contributions. This step has no counterpart in the source paper and is
+the only one using $q$ prime (through the principal-subtracted
+coefficient $(\varphi(q)-1)/(q-2) = 1$, which is exact only because
+$\varphi(q) = q-1$; over primitive characters mod a composite $q$
+the corresponding coefficient is $1 + O(1/q)$ and not exactly $1$).
+\end{proof}
+
+\begin{lemma}[character sums]\label{lem:chars}
+For $q$ prime and $(mn, q) = 1$:
+\[
+\frac{1}{q-2}\sum_{\chi\ne\chi_0}\chi(m)\bar\chi(n) =
+\frac{\varphi(q)\mathbf 1_{m \equiv n \ (q)} - 1}{q-2}, \qquad
+\frac{1}{q-2}\sum_{\chi\ne\chi_0}\chi(m)\chi(n) =
+\frac{\varphi(q)\mathbf 1_{mn \equiv 1 \ (q)} - 1}{q-2},
+\]
+and, parity-resolved,
+$\frac{2}{\varphi(q)}\sum_{\chi(-1)=\pm 1}\chi(n) =
+\mathbf 1_{n \equiv 1} \pm \mathbf 1_{n \equiv -1} + O(1/q)$.
+\end{lemma}
+
+\begin{proof}
+Full orthogonality of the character group gives
+$\sum_{\chi}\chi(a) = \varphi(q)\mathbf 1_{a=1}$ for units $a$;
+subtract the principal character and specialize $a = m\bar n$,
+$a = mn$ respectively\footnote{Lean:
+\texttt{sum\_nonprincipal\_characters},
+\texttt{sum\_nonprincipal\_char\_pairs} (via Mathlib's
+\texttt{sum\_char\_inv\_mul\_char\_eq}).}. For the parity-resolved
+forms, split $\chi = \frac{1+\chi(-1)}{2}\chi +
+\frac{1-\chi(-1)}{2}\chi$ and use $\sum_\chi \chi(-a) =
+\varphi(q)\mathbf 1_{a=-1}$\footnote{Lean:
+\texttt{parity\_dichotomy}, \texttt{char\_neg},
+\texttt{sum\_even\_characters}, \texttt{sum\_odd\_characters}.};
+removing $\chi_0$ costs the $O(1/q)$. The $O(1/q)$ belongs to the
+parity-resolved forms alone: the two displays above are exact
+identities, and it is their principal-subtracted numerator
+$\varphi(q) - 1 = q-2$ that makes the diagonal coefficient of
+Lemma~\ref{lem:diag} exactly $1$.
+\end{proof}
+
+\begin{lemma}[diagonal]\label{lem:diag}
+The $m = n$ terms of the averaged second moment carry, after the
+subtraction of the principal character that
+Lemma~\ref{lem:chars} performs, the coefficient
+$[\varphi(q)-1]/(q-2) = 1$ \emph{exactly} ($q$ prime), and they
+reproduce the source paper's diagonal $\mathcal D$ with density $l$:
+\[
+\frac{T}{\pi}\sum_{(n,q)=1,\ n \le X} \frac{\Lambda(n)^2}{n}\,
+g(\log n) \;+\; O\bigl((\log q)^2/q\bigr),
+\]
+which after normalization is the moment functional
+$m(\lambda) = 1/\lambda + \lambda/3$ feeding
+$H(\lambda) = 2 - 1/\lambda - \lambda/3$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:chars} the diagonal class $m = n$ enters with
+weight $[\varphi(q) - 1]/(q-2) = 1$ exactly for prime $q$. Dropping the prime
+powers $n = q^j$ (where $\chi(n) = 0$) costs
+$\sum_j \Lambda(q^j)^2 q^{-j} \ll (\log q)^2/q$. What remains is
+verbatim the source paper's evaluation of $\mathcal D$
+(its \S5.4, \emph{Evaluation of $M$}: Proposition~5.6 together with
+the paragraph beginning ``\textbf{D.} For $n = m$ the first inner
+integral is $T - |x|$''; \cite[Prop.~5.4 and the same
+\textbf{D.}\ paragraph]{AF26} in the released version) with $\log\frac{T}{2\pi}$ replaced by the
+family density $l = \log\frac{qT}{2\pi}$: Montgomery's second-moment
+main term, $\Lambda(n)^2/n$ against the autocorrelation
+$g = \varphi^2 \star \varphi^2$, yielding
+$m(\lambda)\,\avg N\,(1+o(1))$ with
+$m(\lambda) = 1/\lambda + \lambda/3$ after normalization — the input
+to $H(\lambda)$.
+
+\emph{Import status.} The transfer of $\mathcal D$ to a Dirichlet
+character is \emph{not} an unwritten citation, as earlier versions of
+this article asserted: the source carries it out in its \S7.3, in the
+proof of its Theorem~E — the statement is \cite[Thm.~B]{AF26} in the
+released version, but the structured per-character proof
+($\nu_{X,\chi}$, the parity $\kappa$, $\ell_{1,\chi}$) is compressed
+there to six lines, so v1 remains the citation for the detail used
+below — recording that the unimodular factors
+$\chi(n)n^{\pm i\cdot}$ ``leave the diagonal $\mathcal D$
+unchanged'' ($|\chi(n)|^2 = 1$) and enter every other bound only
+through $|a_n|$, and that $\mu_\chi$ satisfies the source's
+(2.8)--(2.10) with $\ell_1$ replaced by
+$\ell_{1,\chi} := \log\frac{qT}{2\pi} + 2\log 2 - 1$. The
+substitution $\log\frac{T}{2\pi} \rightsquigarrow l$ is therefore
+derived there — and it lives in the archimedean factor $\mu$, i.e.\
+in this article's step~(R3), whose local justification
+Appendix~B.3, Step~6 already supplies, and \emph{not} in
+$\mathcal D$, which carries no density factor at all. What survived
+as item~(G3) of Section~\ref{sec:gaps} was narrower — the source
+states both transfers for \emph{fixed} $q$, while this article needs
+them as $q \to \infty$ with $T = (\log q)^{2+\varepsilon_0}$ — and
+that item is now closed; see the closure record in
+Section~\ref{sec:gaps}. The remaining piece of it was local to this
+lemma: this article writes $l$ where the source writes
+$\ell_{1,\chi} = l + 2\log 2 - 1$. That is now reconciled exactly.
+The source's own (5.12)--(5.13) device evaluates the coefficient at
+$\lambda_1 := L/\ell_{1,\chi} = \lambda(1 - (2\log2-1)/\ell_{1,\chi})$
+rather than at $\lambda$, and the two differ by the identity
+\[
+m(\lambda_1) - m(\lambda)
+\;=\; \frac{2\log 2 - 1}{L}\Bigl(1 - \frac{\lambda\lambda_1}{3}\Bigr)
+\;>\; 0 \quad (\lambda \le 1),
+\]
+so writing $m(\lambda)$ overstates $H = 2 - m$ — anti-conservative,
+but by $3.7\cdot10^{-3}$ at $\log q = 100$ against an endgame margin
+$1/\log\log q = 0.217$, a factor $\approx 60$ below it, and $H$ is
+$C^1$ near $1$ with $H'(1) = 2/3$, so $H(\lambda_1(q)) = 2/3 -
+O(1/\log\log q)$ stands unchanged. The coefficient is to be read at
+$\lambda_1$, mirroring the source's (5.13). The window is \emph{not}
+at issue. The
+Gevrey flat-top of Appendix~\ref{app:gevrey} at $w = 1$ satisfies
+the source's own minimal hypothesis list for its \S\S4--5 (its
+\S7.1: $\varphi \in C_c^2$ even, $0 \le \varphi \le 1$,
+$\operatorname{supp}\varphi = [-\tfrac L2, \tfrac L2]$, $\varphi$
+nonincreasing in $|u|$, $\|\varphi''\|_1, \|(\varphi^2)''\|_1 \ll
+1$), and $w = 1$ is the source's own default: its (2.11) leaves
+$1 \le w \le L/8$ free and remarks that ``the reader loses nothing
+by taking $w = 1$''. The $1.5038$-versus-$1.4111$ measurement of
+Section~\ref{sec:setup}, which an earlier version of this article
+offered as evidence that the import hides a convention, is in fact a
+re-derivation of the source's own Remark~5.9, which prints the exact
+finite-$L$ taper factor $a^2(1+\lambda_1^2/3)/(b+\lambda_1^2J_T)$
+and evaluates it at $w = 1$. Independently, and for this article's
+own window at $w = 1$, the repository verifies in closed form that
+the $(b + \lambda^2 J)$ shape evaluates to
+$m(\lambda) = 1/\lambda + \lambda/3$, with finite-$L$ rate
+$4/3 + 0.6429136/L + O(L^{-2})$ and agreement to
+$\le 8.9\cdot10^{-16}$ against independent quadrature
+(\texttt{gevrey-window-functional.md}), and that $m(\lambda)$ is the
+flat-top limit of the actual Gram object to five digits
+($1.41088$ against $m(0.9) = 1.41111$) and to $2$--$3\%$ against
+$80{,}153$ real per-character instances
+(\texttt{certificate-empirical-check.md} \S3.2).
+\end{proof}
+
+\emph{Notation carried in from the source paper's \S5 (now derived;
+see the closure record for item~(G2) in Section~\ref{sec:gaps}).}
+The weight displays of Lemma~\ref{lem:offdiag} and of
+step~(R5) below carry an outer constant $b$, written there as
+$2\pi b L$. \emph{It is not the source's outer constant, and earlier
+versions of this article described it as one.} The source's (5.10)
+carries the outer factor $1/(2\pi^2)$, and the per-pair prefactor it
+actually uses is $|\alpha_n^\pm| \le \pi b L$, giving a composite
+weight of order $bL/\pi$; the $2\pi bL$ written here is $2\pi^2$
+times that. (The quantity $2\pi bL$ is the source's $\int\Phi^2$,
+which is where the misreading came from.) Because this article states
+the weight as an \emph{upper} bound and $b$ cancels in the ratio
+Lemma~\ref{lem:offdiag} forms against the main term $\asymp Tl$,
+nothing downstream breaks — an over-large constant is safe in that
+direction — but the description was wrong, and this is precisely the
+class of defect item~(G2) of Section~\ref{sec:gaps} existed to catch;
+it is recorded there as that item's first confirmed finding, and it
+is reconfirmed by the derivation that closed the item.
+The constant is now defined rather than carried:
+$b := L^{-1}\int\varphi^4 \in [1 - 2w/L,\,1]$, which is $L$-, $q$-
+and $\chi$-independent and equals $1 + O(1/L)$ for this article's
+window at $w = 1$, and $\int\Phi^2 = 2\pi bL$ by Plancherel. Every
+use of $b$ here is as a factor common to the diagonal main term and
+to the congruence terms, and it cancels in the ratio. (The interval
+$[1-2w/L,1]$ and the value $1 + O(1/L)$ are properties of the flat
+profile; that $b$ cancels is not. Under the Montgomery--Taylor
+profile of Appendix~\ref{app:mt} the same $b$ tends to
+$\tfrac12(1+\sin(\sqrt2\lambda)/(\sqrt2\lambda)) = 0.84923$ at
+$\lambda = 1$, and every display below is unaffected.) That the
+source's (5.10) does supply exactly such a constant, and that the
+weights Lemma~\ref{lem:offdiag} consumes follow from it,
+was the import specification called for in
+Section~\ref{sec:gaps} — item~(G2) there — and is now discharged; the
+derivation is recorded in the repository,
+\texttt{g2-weight-import.md}, with an independent re-verification in
+\texttt{g2g3-verification.md}. The $2\pi bL$ is retained in the
+displays below as a declared over-estimate.
+
+\begin{lemma}[congruence off-diagonal]\label{lem:offdiag}
+Each opposite-sign pair $(m,n)$, $m \ne n$, $m \equiv n \ (q)$,
+enters the reduced second moment with weight at most
+$2\pi b L\min(T, 2/|\log(m/n)|)$; each \emph{same-sign} pair
+with $mn \equiv \pm 1 \pmod q$, $m \ne n$, enters with weight at
+most $2\pi b L \cdot 2/\log(mn)$ (the $\chi\chi$-product
+carries frequency $(mn)^{i\tau}$, so the class weight is the
+same-sign one). The same-sign class
+also has a diagonal, $m = n$ with $m^2 \equiv \pm 1 \pmod q$: the
+$\chi\chi$-product carries no diagonal restriction, so these terms
+are present in the second moment and are \emph{not} covered by the
+off-diagonal restriction $m \ne n$, which belongs to the
+$\chi\bar\chi$-product; they are non-empty (e.g.\ $q = 5$, $m = 2$;
+$q = 17$, $m = 4$; $q = 41$, $m = 9$), and they are accounted for in
+case~(iv)(a) below, where they are shown to contribute
+$O\bigl((\log q)^2 q^{-1/2}\bigr)$ in
+total, absorbed by the standalone $(\log qX)^3$-term. The four
+congruence classes $m \equiv \pm n$, $mn \equiv \pm 1 \pmod q$
+together contribute
+\[
+\ll\; \frac{X(\log X)^3}{q} + \frac{\sqrt X (\log X)^3}{\sqrt q}
++ (\log qX)^3 \;=\; o(T l)
+\qquad (T \ge (\log q)^{2+\varepsilon}),
+\]
+the standalone $(\log qX)^3$-term carried by case (iv) in the
+endgame regime $X < q/2$, where it is dominant and where cases
+(i)--(iii) are empty, and by cases (iii)--(iv) jointly outside it.
+\end{lemma}
+
+\emph{Scope of the uniformity claim.} (An earlier version declared
+the $mn \equiv \pm 1$ class with the opposite-sign weight; corrected
+after a numerical stress test — repository,
+\texttt{case-iv-stress.md}, D1.) The counting bound itself ---
+the three-term $\ll$-display --- is proved uniformly in $T \ge 1$ at
+fixed $\lambda < 1$: no case uses a lower bound on $T$, each pair
+weight being bounded through its $2/|\log(\cdot)|$ branch alone. What
+needs the window is the passage from that bound to $o(Tl)$, and it
+needs exactly the displayed $T \ge (\log q)^{2+\varepsilon}$. We
+state and use the lemma on $X < q/2$, the regime Theorem~1.1
+occupies: at the endgame choice $\lambda = \lambda(q)$,
+$T = (\log q)^{2+\varepsilon_0}$ that holds for every
+$q \ge q_0(\varepsilon_0)$ (Appendix~B.4); there the classes of cases
+(i)--(iii) are empty, the case analysis has been stress-tested, and
+the same-sign diagonal of case~(iv)(a) --- the one sub-argument that
+does invoke $X < q/2$, to get at most one class representative in
+$[1,X]$ --- is elementary. At $X \ge q$ all four classes are live and
+that sub-argument would have to be redone; the regime is in any case
+unreachable from this window, since $X \ge q$ forces
+$T \ge 2\pi q^{(1-\lambda)/\lambda}$, a power of $q$. \emph{The
+restriction is a matter of scope, not of validity, and it is not a
+consequence of Lemma~F}: Lemma~F certifies the \textup{(R2)}
+majorant, whereas this lemma's weight hypothesis comes from
+step~\textup{(R5)} and the source's (5.10), which carry no
+$X$-versus-$q$ condition at all.
+Quantitatively, the $(\log qX)^3$-term is $o(Tl)$ at rate
+$O((\log q)^{-\varepsilon_0})$ relative to the budget at the
+endgame choice $T = (\log q)^{2+\varepsilon_0}$, with derived
+constant $16\pi$: the term is $(\log qX)^3 \approx 8(\log q)^3$
+(since $\log qX = (1+\lambda)\log q + O(\log\log q) \to 2\log q$),
+and the certificate consumes it as a fraction of
+$\avg N \asymp Tl/2\pi$ (Lemma~\ref{lem:trace}, Step~4), so the
+rate is $2\pi \cdot 8(\log q)^3/(Tl) = 16\pi(\log
+q)^{-\varepsilon_0}(1+o(1))$; the specialization
+$\varepsilon_0 = 1$ gives $16\pi/\log q$. (Versions through 1.9
+printed the constant as $8\pi$, which matched neither the shown
+numerator measured against $Tl$, which gives $8$, nor the $\avg
+N$-normalisation the certificate uses, which gives $16\pi$; the
+undocumented $\pi$ is removed and the honest larger constant is
+carried into condition A8 and the thresholds of
+Section~\ref{sec:setup}.) This is an explicit rate in
+place of the bare $o(\cdot)$; it is the slowest-decaying error in
+the assembly and was stress-tested numerically with zero violations
+across $q \le 10^7$ and adversarial $q$/$X$-selection
+(repository, \texttt{case-iv-stress.md}).
+
+\begin{proof}
+The weight bound is the source paper's (5.10): the inner
+$\tau'$-integral over an interval of length $\le T$ against
+$(n/m)^{i\tau'}$ is $\le \min(T, 2/|\log(m/n)|)$ in modulus, and the
+outer structure contributes $2\pi b L$. We treat the class
+$m \equiv n \pmod q$, $m > n$ (the other classes below). Write
+$a_n = \Lambda(n)/\sqrt n$ and split the pairs.
+
+\emph{Case (i), far pairs $m \ge 2n$.} Here $\log(m/n) \ge \log 2$,
+so the weight is $O(L)$ per pair. For fixed $n$, every $m \equiv n
+\pmod q$ with $m \le X$ lies in a residue class whose members are
+spaced $q$ apart, so there are at most $X/q + 1$ of them; and since
+$m - n$ is a positive multiple of $q$, in fact $m \ge n + q \ge q+1$
+(exactly what the machine-checked \texttt{far\_class\_lower}
+proves): partial summation gives\footnote{Lean:
+\texttt{ap\_rsqrt\_sum\_le}, and with the class lower bound
+\texttt{ap\_rsqrt\_sum\_mem\_le}, \texttt{far\_class\_lower}.}
+$\sum_{m} a_m \ll \log X(2\sqrt X/q + (q+1)^{-1/2})$. Against
+$\sum_n a_n \ll \sqrt X \log X$, and with the per-pair weight
+$O(L) = O(\log X)$ carried through, this yields\footnote{Lean:
+\texttt{far\_pairs\_sum\_le\_sharp}.}
+$(i) \ll X(\log X)^3/q + \sqrt X(\log X)^3/\sqrt q$. (Earlier versions
+multiplied the two prime sums and omitted the weight, quoting
+$(\log X)^2$ in both terms; the lemma's second term is corrected
+accordingly. It is immaterial where the lemma is used: under
+$X < q/2$ that term is $O((\log X)^3)$ and is absorbed by the
+standalone $(\log qX)^3$.)
+
+\emph{Case (ii), near pairs $n < m < 2n$.} Write $m = n + kq$,
+$1 \le k \le n/q$. Then $\log(m/n) \ge kq/(2n)$, so the weight is
+$\ll Ln/(kq)$, and $a_m a_n \le \Lambda(m)\Lambda(n)/n$. Summing the
+harmonic factor over $k \le n/q$ gives $1 + \log(n/q) \le 1 + \log X$
+per $n$, hence\footnote{Lean: \texttt{near\_pairs\_assembly},
+\texttt{sum\_vonMangoldt\_le}, \texttt{near\_pairs\_bound} — the
+end-to-end constant is $(\log 4 + 4)$.}
+$(ii) \ll \psi(X)(1 + \log X)\,(\log X)/q \ll X(\log X)^3/q$ using
+only Chebyshev $\psi(X) \ll X$.
+
+\emph{Case (iii), the class $m \equiv -n \pmod q$, near pairs
+$n < m < 2n$.} Write $m = n + j$, $1 \le j \le n$; the congruence
+pins $j \equiv (q-2)n \pmod q$\footnote{Lean:
+\texttt{case3\_class\_eq}, via the ZMod bridge.}. Then
+$\log(m/n) = \log(1 + j/n) \ge j/(2n)$\footnote{Lean:
+\texttt{half\_le\_log\_one\_add}, \texttt{near\_diag\_weight\_le}
+— the formalization found the $T$-cap split of an earlier draft
+unnecessary; an earlier half-offset parametrization of this case had
+its inequality chain backwards and is retired.}, so the weight is
+$\le 4n/j$ uniformly and each pair is dominated by
+$4\log(2X)\Lambda(n)/j$. The $j$-sum over the pinned class splits
+into its least element — run through the $j_0$-cycling engine, $c =
+q-2$ coprime to $q$ — and the $q$-spaced tail; the assembled bound
+is\footnote{Lean: \texttt{ap\_inv\_sum\_split},
+\texttt{cycle\_inv\_sum\_le}, and the end-to-end
+\texttt{opp\_sign\_near\_pairs\_le}:
+$4\log(2X)[\log X(X/q{+}1)(2{+}\log q) + (1{+}\log
+X)(\log 4{+}4)X/q]$.} of the shape $X(\log X)^3/q$ plus a
+standalone $(\log q)^3$-term — both $o(Tl)$. The far pairs
+$m \ge 2n$ of this class are covered by the residue-choice engine of
+case (iv) below with $a(n) := q - (n \bmod q)$.
+
+\emph{Case (iv), $mn \equiv \pm 1 \pmod q$.} For each $m$ the class
+of $n$ is the single residue class of $\pm\bar m \pmod q$ — but,
+contrary to an earlier version of this proof, case (i)'s counting
+does NOT apply verbatim: the class's least element $r(m)$ can be
+small (e.g.\ $q = 101$, $m = 51$, $n = 2$), and the crude bound
+loses a power of $q$. Two repairs, either sufficient. (a) The
+weight: $mn \ge q - 1$ on the class (for $(m,n) \ne (1,1)$, which is
+all that is needed here; the single pair $m = n = 1$ carries
+$\Lambda(1) = 0$), so the
+\emph{same-sign} weight is
+$\le 2\pi bL \cdot 2/\log(mn) \le 4\pi bL/\log(q-1) \ll 1$ —
+not merely $\ll L$: the class lower bound feeds the weight itself,
+since $L = \lambda\log(qT/2\pi) \le (1+o(1))\log q$ at polylog
+$T$, so $L/\log(mn) \le L/\log(q-1) = O(1)$ — and the accounting
+below uses this $O(1)$ form (an earlier reading could take the
+displayed $\ll L$ as the factor carried into Cauchy--Schwarz, which
+would spoil the log-power bookkeeping at small $\varepsilon_0$);
+and by the class lower bound,
+the inner sum is $\le \log X(2\sqrt X/q + r(m)^{-1/2})$
+\footnote{Lean: \texttt{ap\_rsqrt\_sum\_le\_of\_lb}.}. The
+$2\sqrt X/q$-part assembles to $X(\log X)^3/q$ as in case (i); for
+the $r(m)^{-1/2}$-part, Cauchy--Schwarz in $m$ against the
+$\bar m$-cycling average\footnote{Lean: \texttt{choice\_inv\_sum\_le} (the
+generalized-fiber cycling engine — \texttt{cycle\_inv\_sum\_le}
+itself handles only linear maps) and the assembled
+\texttt{same\_sign\_pairs\_sum\_le\_sharp}, whose second factor is
+$\sqrt{1+\log X}$ --- half a log-power above this display; the
+variant certifying the displayed rate itself is
+\texttt{same\_sign\_pairs\_sum\_le\_sharper} (the D2 repair), and
+either suffices for the lemma's three-term $\ll$-display. The fiber
+hypothesis is discharged for $a(m) = \pm\bar m$ by
+\texttt{fib\_of\_class\_choice} (each fiber lies in the single
+residue class $m \equiv \pm\bar v$; for \emph{prime} $q$, the
+standing hypothesis --- composite $q$ would spread the $v = 0$
+fiber).} gives
+$\log X\,(\sum_m \Lambda(m)^2/m)^{1/2}(\sum_m r(m)^{-1})^{1/2}
+\ll (\log X)^{2}\,((X/q+1)(2+\log q))^{1/2}$ — of size
+$(\log q)^{O(1)}(1 + \sqrt{X/q})$, which is $o(Tl)$.
+\emph{The diagonal of this class.} The pairs $m = n$ with
+$m^2 \equiv \pm 1 \pmod q$ are present here (the $\chi\chi$-product
+has no diagonal restriction; the restriction $m \ne n$ belongs to the
+$\chi\bar\chi$-product, whose diagonal is Lemma~\ref{lem:diag}) and
+are not covered by the counting above. They are harmless. For
+$X < q/2$ each of the residue classes $r$ with
+$r^2 \equiv \pm 1 \pmod q$ — two of them ($r = \pm 1$) always,
+and two more when $q \equiv 1 \pmod 4$, so at most four — has at
+most one representative in
+$[1,X]$ --- and the branch $m^2 \equiv 1$ forces $m = 1$, where
+$\Lambda(1) = 0$ --- so at most one $m$ per modulus survives; the
+bound $mn = m^2 \ge q-1$ holds for it as well, so the same-sign
+weight $2\pi bL \cdot 2/\log(m^2) \ll L$ applies unchanged. For that
+single surviving $m$, $m \ge \sqrt{q-1}$ and $\Lambda(m) \le \log m$
+give $\Lambda(m)^2/m \le (\log m)^2/\sqrt{q-1}$, so the whole
+same-sign diagonal contributes
+$\ll L\log q/\sqrt q \asymp (\log q)^2 q^{-1/2}$, absorbed by the
+standalone $(\log qX)^3$-term with room to spare. (Earlier versions
+quoted $O(\log q)$ here, and were wrong in both directions at once:
+the figure dropped the per-pair weight $\ll L$ established four lines
+above --- which alone raises the crude sum
+$\ll \sum_m \Lambda(m)^2m^{-1}(\log m)^{-1} \ll \log X$ to
+$\ll L\log X \asymp (\log q)^2$ --- and discarded the $m^2 \ge q-1$
+saving this same paragraph establishes, which is worth a further
+$\sqrt q$. The term is absorbed under any of the three readings.)
+The class
+is non-empty: $q = 5, m = 2$; $q = 17, m = 4$; $q = 41, m = 9$;
+$q = 73, m = 27$; eight instances for $q < 400$ (enumeration and
+accounting: repository, \texttt{boundary-\allowbreak conditions-\allowbreak audit.md}
+\S4.2). (b)
+Alternatively, for FIXED $\lambda < 1$ (not at the endgame, where
+the divisor loss $X^{o(1)}$ beats the vanishing margin
+$q/X$): divisor-pair counting on $mn = kq \pm 1$, $k \le X^2/q$,
+gives $X^{1+o(1)}/q$. (That $o(1)$ is the divisor bound's; it is
+\emph{not} the $\varepsilon$ of this lemma's window hypothesis
+$T \ge (\log q)^{2+\varepsilon}$, which is Section~\ref{sec:setup}'s
+$T$-range slack. Earlier versions wrote both as $\varepsilon$.)
+Repair (a) is the load-bearing one.
+
+Summing the four cases\footnote{Lean: \texttt{lemma44\_total}
+collects (i)-sharp, (ii) and the crude form of (iv);
+\texttt{opp\_sign\_near\_pairs\_le} is case (iii);
+\texttt{same\_sign\_pairs\_sum\_le\_sharp} is the sharp (iv).} and dividing by the main term $\asymp Tl$ gives the
+lemma. The four counting estimates are uniform in $T \ge 1$ at fixed
+$\lambda < 1$ --- none of them uses a lower bound on $T$ --- and it
+is the division by $Tl$, not the counting, that consumes
+$T \ge (\log q)^{2+\varepsilon}$. Regime
+remark (worth stating): at the endgame choice
+$\lambda = 1 - 1/\log\log q$,
+$T = (\log q)^{2+\varepsilon_0}$ one has $X < q/2$ for large $q$
+(quantified: $\log q > (2+\varepsilon_0)(\log\log q)^2$ suffices,
+so the threshold $q_0$ genuinely depends on $\varepsilon_0$),
+so the classes of cases (i)--(iii) are EMPTY and the entire
+congruence burden is case (iv) via $mn = kq \pm 1$ — the reason its
+repair above is load-bearing. Outside that regime, at $X \ge q$, all
+four classes are live and the same-sign diagonal count of (iv)(a)
+has to be redone, since $X < q/2$ is used there and nowhere else in
+this proof; the weight hypothesis is unaffected, coming from
+step~\textup{(R5)} and the source's (5.10) rather than from Lemma~F,
+which certifies the \textup{(R2)} majorant (see \emph{Scope of the
+uniformity claim} in the statement above).
+\end{proof}
+

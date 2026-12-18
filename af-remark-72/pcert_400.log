@@ -1,0 +1,16 @@
+cells = 400
+anchor: flat profile, beta = 2, C = 1 gives 11/12: OK
+anchor  Johns Table 5 row (1-u)^2: C = 1.603       beta = 2    C = 1.60300:  p >= 0.841248   (1+p)/2 >= 0.920624
+MAIN    C = 1.6029 >= C_G R_w, eta <= 1/500        beta = 2    C = 1.60290:  p >= 0.841260   (1+p)/2 >= 0.920630
+MAIN    C = 1.60286 >= 96/(125 E) (eta -> 0)       beta = 2    C = 1.60286:  p >= 0.841264   (1+p)/2 >= 0.920632
+        same C, bandwidth 3/2                      beta = 3/2  C = 1.60286:  p >= 0.823980   (1+p)/2 >= 0.911990
+        same C, bandwidth 5/3                      beta = 5/3  C = 1.60286:  p >= 0.835428   (1+p)/2 >= 0.917714
+        same C, bandwidth 9/5                      beta = 9/5  C = 1.60286:  p >= 0.839526   (1+p)/2 >= 0.919763
+cmp     C = 1.2634 >= R_w alone, bandwidth 3/2     beta = 3/2  C = 1.26340:  p >= 0.846099   (1+p)/2 >= 0.923049
+cmp     C = 1.2634 >= R_w alone, bandwidth 2       beta = 2    C = 1.26340:  p >= 0.886753   (1+p)/2 >= 0.943376
+cmp     C = 1.5653 >= 3/(4E) (C_T; not proved)     beta = 2    C = 1.56530:  p >= 0.845541   (1+p)/2 >= 0.922770
+A == 1  C = 2.0781 >= 16 pi^4/750, bandwidth 2     beta = 2    C = 2.07810:  p >= 0.801728   (1+p)/2 >= 0.900864
+A == 1  C = 2.0781, bandwidth 3/2                  beta = 3/2  C = 2.07810:  p >= 0.798192   (1+p)/2 >= 0.899096
+A == 1  C = 2.0294 >= pi^4/48 (not proved)         beta = 2    C = 2.02940:  p >= 0.804829   (1+p)/2 >= 0.902414
+kappa = E pi^4/36 <= 1.296475347
+literal weights (1-q/Q)^2, positivity comparison:  simple on line >= 0.794203   distinct >= 0.897101

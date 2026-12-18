@@ -1,0 +1,80 @@
+'Families.thmMain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Families.Hybrid.thmH' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Families.thmMain_Statement : Prop :=
+(∀ (a0 A0 ε : ℝ),
+    0 < a0 →
+      a0 < A0 →
+        0 < ε →
+          ∃ η₀,
+            0 < η₀ ∧
+              ∀ (η : ℝ),
+                0 < η →
+                  η ≤ η₀ →
+                    ∀ (W : Families.Weight),
+                      W.w = Families.wSharpFun η ∨ W.w = Families.wSmoothFun η →
+                        Families.ProportionsAtLeast W a0 A0 (Families.pC 1 - ε)) ∧
+  0.932282 ≤ Families.pC 1
+def Families.ProportionsAtLeast : Families.Weight → ℝ → ℝ → ℝ → Prop :=
+fun W a0 A0 p =>
+  ∀ (ε : ℝ),
+    0 < ε →
+      ∃ Q₀,
+        ∀ (Q : ℝ),
+          Q₀ ≤ Q →
+            ∀ T ∈ Set.Icc (Real.log Q ^ a0) (Real.log Q ^ A0),
+              (p - ε) * Families.Nfam W Q T ≤ Families.Ns0 W Q T ∧
+                (p - ε) * Families.Nfam W Q T ≤ Families.Nstar0 W Q T ∧
+                  ((1 + p) / 2 - ε) * Families.Nfam W Q T ≤ Families.Nd W Q T
+def Families.famSum : Families.Weight → ℝ → ((q : ℕ) → DirichletCharacter ℂ q → ℝ) → ℝ :=
+fun W Q c => ∑ q ∈ Finset.Icc 1 ⌊Q⌋₊, W.omega Q q * ∑ χ ∈ Families.primChars q, c q χ
+def Families.Weight.omega : Families.Weight → ℝ → ℕ → ℝ :=
+fun W Q q => W.w (↑q / Q) * ↑q / ↑q.totient
+def Families.Ns0chi : {q : ℕ} → DirichletCharacter ℂ q → ℝ → ℕ :=
+fun {q} χ T => {ρ | ρ ∈ Families.zerosI χ T ∧ ρ.re = 1 / 2 ∧ Families.mult χ ρ = 1}.ncard
+def Families.Nchi : {q : ℕ} → DirichletCharacter ℂ q → ℝ → ℕ :=
+fun {q} χ T => ∑ᶠ (ρ : ℂ) (_ : ρ ∈ Families.zerosI χ T), Families.mult χ ρ
+def Families.zerosI : {q : ℕ} → DirichletCharacter ℂ q → ℝ → Set ℂ :=
+fun {q} χ T => {ρ | Families.Lfun χ ρ = 0 ∧ T < ρ.im ∧ ρ.im ≤ 2 * T}
+def Families.mult : {q : ℕ} → DirichletCharacter ℂ q → ℂ → ℕ :=
+fun {q} χ ρ => analyticOrderNatAt (Families.Lfun χ) ρ
+def Families.Lfun : {q : ℕ} → DirichletCharacter ℂ q → ℂ → ℂ :=
+fun {q} χ s => if h : q = 0 then 0 else DirichletCharacter.LFunction χ s
+def Families.primChars : (q : ℕ) → Finset (DirichletCharacter ℂ q) :=
+fun q => {χ | χ.IsPrimitive}
+def Families.pC : ℝ → ℝ :=
+fun C => 2 - sInf (Families.Qf (Families.FC C) '' {f | Families.AdmissibleWindow f})
+def Families.Qf : (ℝ → ℝ) → (ℝ → ℝ) → ℝ :=
+fun F f => (∫ (x : ℝ), f x ^ 2) + ∫ (x : ℝ) (y : ℝ), f x * f y * F |x - y|
+def Families.FC : ℝ → ℝ → ℝ :=
+fun C α => if α ≤ 1 then α else C
+def Families.wSharpFun : ℝ → ℝ → ℝ :=
+fun η u => if η ≤ u ∧ u ≤ 1 then u⁻¹ ^ 2 else 0
+def Families.wSmoothFun : ℝ → ℝ → ℝ :=
+fun η u => if η ≤ u ∧ u ≤ 1 then u⁻¹ ^ 2 * Real.sin (Real.pi * Real.log u / Real.log η) ^ 2 else 0
+def Families.Hybrid.thmH_Statement : Prop :=
+(∀ (ε : ℝ),
+    0 < ε →
+      ∃ η₀,
+        0 < η₀ ∧
+          ∀ (a0 κ1 : ℝ),
+            0 < a0 →
+              0 < κ1 →
+                ∀ (η : ℝ),
+                  0 < η →
+                    η ≤ η₀ →
+                      ∀ (W : Families.Weight),
+                        W.w = Families.wSharpFun η ∨ W.w = Families.wSmoothFun η →
+                          Families.Hybrid.ProportionsAtLeastH W a0 κ1 fun κ =>
+                            Families.Hybrid.pB (Families.Hybrid.betaK κ) 1 - ε) ∧
+  Families.Hybrid.certH_Statement
+def Families.Hybrid.ProportionsAtLeastH : Families.Weight → ℝ → ℝ → (ℝ → ℝ) → Prop :=
+fun W a0 κ1 p =>
+  ∀ (ε : ℝ),
+    0 < ε →
+      ∃ Q₀,
+        ∀ (Q : ℝ),
+          Q₀ ≤ Q →
+            ∀ T ∈ Set.Icc (Real.log Q ^ a0) (Q ^ κ1),
+              (p (Families.Hybrid.kappaT Q T) - ε) * Families.Nfam W Q T ≤ Families.Ns0 W Q T ∧
+                (p (Families.Hybrid.kappaT Q T) - ε) * Families.Nfam W Q T ≤ Families.Nstar0 W Q T ∧
+                  ((1 + p (Families.Hybrid.kappaT Q T)) / 2 - ε) * Families.Nfam W Q T ≤ Families.Nd W Q T

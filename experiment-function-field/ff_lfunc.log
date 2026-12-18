@@ -1,0 +1,8 @@
+ff_lfunc verification suite -- exact L-polynomials over F_q[t]
+case list: (q,d,#chars,explicit-formula degree)
+q=2 d=8 M=255 chars=254 (even 254/odd 0)  Weil dev 5.11e-15  trivial-root dev 3.73e-15  explicit-formula rel dev 8.73e-15   [0.1s]
+q=2 d=12 M=4095 chars=39 (even 39/odd 0)  Weil dev 2.53e-14  trivial-root dev 7.03e-15  explicit-formula rel dev 9.13e-15   [0.1s]
+q=3 d=8 M=6560 chars=40 (even 22/odd 18)  Weil dev 5.77e-15  trivial-root dev 8.61e-15  explicit-formula rel dev 6.18e-15   [0.1s]
+q=3 d=10 M=59048 chars=30 (even 13/odd 17)  Weil dev 1.24e-14  trivial-root dev 2.68e-14  explicit-formula rel dev 7.39e-15   [0.6s]
+q=5 d=6 M=15624 chars=30 (even 10/odd 20)  Weil dev 7.99e-15  trivial-root dev 1.34e-14  explicit-formula rel dev 7.15e-15   [0.1s]
+PASS

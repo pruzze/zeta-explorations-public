@@ -1,0 +1,22 @@
+name = "Unconditional"
+version = "0.1.0"
+defaultTargets = ["Unconditional"]
+
+[leanOptions]
+relaxedAutoImplicit = false
+
+# Our formalization of paper 1 (Theorem 1.1 under GRH), by path.
+[[require]]
+name = "ZetaGap"
+path = "../ZetaGap"
+
+# The Lean proof of GRH for Dirichlet L-functions (compact edition),
+# Apache-2.0, pinned to one commit.
+[[require]]
+name = "GRH"
+git = "https://github.com/lsernau/grh-lean"
+rev = "72fead102f663d5c7a407964a13dc0cf9d977207"
+subDir = "grh-compact"
+
+[[lean_lib]]
+name = "Unconditional"

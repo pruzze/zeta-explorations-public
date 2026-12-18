@@ -1,0 +1,115 @@
+\section{Assembly and the parameter choice}\label{sec:assembly}
+
+Fix $\lambda < 1$. By Lemma~\ref{lem:blocks} and Sylvester's law of
+inertia, per character $\Ghat_\chi = P_\chi + Q_\chi + \widehat
+E_\chi$ with the tail controlled by Lemma~\ref{lem:tail} and
+Corollary~\ref{cor:tail} ($\theta_0 \le (\log q)^{-K}$, every $K$).
+Lemma~\ref{lem:ranktrace} is stated for the near-window truncation
+$\widehat A_\chi$; the objects Lemmas~\ref{lem:trace}
+and~\ref{lem:diag} evaluate are those of $\Ghat_\chi$, so the
+passage $\widehat A_\chi \to \Ghat_\chi$ is taken here explicitly
+and not inside the lemma. It is Step~4 of that lemma's proof, taken in its averaged
+form: the trace side costs $\avg_\chi|\tr\widehat E_\chi| \le
+\theta_0$, and the Frobenius side costs
+$\avg_\chi\bigl|\Frob{\widehat A_\chi}^2 - \Frob{\Ghat_\chi}^2\bigr|
+\le 2\theta_0(\avg_\chi\Frob{\Ghat_\chi}^2)^{1/2} + \theta_0^2
+= O(\theta_0\sqrt{Tl}\,) = o(1)$ by Cauchy--Schwarz against the
+averaged second moment (the \textup{(R1)}--\textup{(R6)} reduction of
+Section~\ref{sec:reduction}). Together with the
+buffer return $N_\chi(I'\setminus I) \ll D_0 l = o(Tl)$: the first
+two are $o(\avg N)$, the third is charged as the $4D_0/T$ of
+condition A8.
+With that passage made, the counting inequality is linear in
+$\tr$ and $\Frob{\cdot}^2$, so averaging over the family and
+inserting Lemma~\ref{lem:trace} (trace $\to \avg N$),
+Lemma~\ref{lem:diag} (diagonal $\to (1/\lambda + \lambda/3)\avg N$)
+and Lemma~\ref{lem:offdiag} (congruence classes $\to o(\avg N)$):
+\[
+\frac{\avg s_1}{\avg N} \;\ge\; 4 - 2 - \Bigl(\frac{1}{\lambda} +
+\frac{\lambda}{3}\Bigr) - o(1) \;=\; H(\lambda) - o(1) .
+\]
+The distinct-zero count satisfies $N_d \ge
+(3\tr\widehat A - \Frob{\widehat A}^2)/2$ (per site $1 \ge
+(3m - m^2)/2$, equality at $m = 1, 2$), giving $(3 - m(1))/2 =
+(3 - 4/3)/2 = 5/6$ at $\lambda \to 1$. $H$ is
+continuous with $H(1) = 2/3$; choosing $\lambda(q) = 1 -
+1/\log\log q$ gives $H(\lambda(q)) = 2/3 -
+O(1/\log\log q)$ — the dyadic $\lambda \to 1^-$ device of the source
+paper's Theorem~A proof.\footnote{The $H$-function estimates and the
+case-(iv) counting bounds used in this section are formalized in
+Lean; see Appendix~\ref{app:gevrey}, A.5.} The same two lines run with $m^*(\lambda) =
+(\cot\theta+\theta)/\sqrt2$ in place of $m(\lambda)$ if the window is
+the one of Appendix~\ref{app:mt}, giving $0.6725007$ and $0.8362503$
+there; only $m$ and the value of $H'(1)$ change, and nothing in this
+section's inequality chain or Table~4 does.
+
+\emph{The rate of the $o(1)$.} The factors
+$q^{(\lambda-1)/2} = \exp(-\log q/(2\log\log q))$ do
+beat every $\log$-power, but they are carried only by the
+$X/q$-type terms, whose classes $m \equiv \pm n \pmod q$ are
+\emph{empty} at this choice (Lemma~\ref{lem:offdiag}, condition A5);
+they do not produce the $o(1)$.
+What survives is the third term $(\log qX)^3$ of the
+$mn \equiv \pm 1$ class, which is $o(Tl)$ only at the rate
+$O((\log q)^{-\varepsilon_0})$ and is the slowest-decaying error in
+the assembly — it is the $16\pi(\log q)^{-\varepsilon_0}$ of
+Section~\ref{sec:setup}'s explicit-error display and of condition A8,
+and it dominates $(2/3)/\log\log q$ itself for
+every $q$ below the crossovers listed there.
+
+\emph{Import convention.} Every
+source-paper statement used above and in
+Section~\ref{sec:reduction} is taken in its \emph{fixed
+$\lambda < 1$} form, with $\lambda \to 1^-$ only as a limit; none is
+imported at $\lambda = 1$ exactly. This matters for the
+Montgomery--Vaughan step, whose $\mathrm{OFF}/\mathrm{DIAG} = O(1/L)$
+the source campaign's record justifies only under ``take
+$\lambda < 1$ fixed and let $\lambda \to 1$''
+(\emph{How the two-thirds argument was found}, Anthropic 2026,
+pp.~45, 48). The choice
+$\lambda(q) = 1 - 1/\log\log q$ is of that form and never touches
+the endpoint.
+
+At $\lambda = \lambda(q)$ every error term must be uniform in $q$,
+since $\lambda$ now depends on $q$; the following table records,
+term by term, what must hold and why.
+
+\begin{center}
+{\small\textbf{Table 4.} Uniformity of the error terms at
+$\lambda = \lambda(q)$.}\\*[2pt]
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.30\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}}
+\hline
+\emph{error term} & \emph{what must hold at $\lambda(q)$} &
+\emph{why it does} \\
+\hline
+trace error $\mathcal T_q$ & $o(\avg N)$ uniformly &
+Lemma~\ref{lem:trace}, Step~4: $\mathcal T_q \ll l/T +
+q^{-1/2+o(1)} \asymp (\log q)^{-1-\varepsilon_0}$, both terms
+$\lambda$-free (the archimedean Riemann-sum error dominates) \\
+off-diagonal $m \equiv \pm n$ & $o(Tl)$ &
+\emph{empty} at $\lambda(q)$: that choice has $X < q/2$
+(condition A5), and Lemma~\ref{lem:offdiag} shows both classes
+vacuous on $[1,X]^2$ there. Outside that regime each class would
+carry $q^{(\lambda-1)/2} = e^{-\log q/(2\log\log q)}$, beating every
+$\log$-power — but no uniformity is claimed outside it \\
+off-diagonal $mn \equiv \pm 1$ & $o(Tl)$, including the regime
+$X < q/2$ of Theorem~1.1's parameter choice, where cases
+(i)--(iii) are vacuous &
+the $mn \ge q-1$ weight decay and the residue-class fiber count
+of case~(iv) with Cauchy--Schwarz; constants $\lambda$-free \\
+tail / window & faster than every $\log$-power &
+Gevrey-2 decay with constants fixed in Appendix~A, independent of
+$\lambda$; $\theta_0 \le (\log q)^{-K}$ for every $K$ \\
+\textup{(R2)} end effects $\mathcal E_1 + \mathcal E_2$ &
+$o(L^2\bar M)$ on the $\iint$-scale, uniformly &
+Appendix~B.6: $\mathcal E_1 + \mathcal E_2
+\ll c_\varrho L^3l^2(\log L)(\log T)$ against $L^2\bar M \asymp
+(b/2\pi)L^3Tl^2$, ratio $\asymp
+(2+\varepsilon_0)(\log\log q)^2(\log q)^{-(2+\varepsilon_0)}$;
+constants $\lambda$-free (Section~\ref{sec:gaps}) \\
+$H(\lambda(q)) - 2/3$ & $O(1/\log\log q)$ &
+$H$ is $C^1$ near $1$ with $H'$ bounded \\
+\hline
+\end{tabular}
+\end{center}
+

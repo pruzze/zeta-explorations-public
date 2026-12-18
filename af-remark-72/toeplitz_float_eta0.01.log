@@ -1,0 +1,8 @@
+eta = 0.01, I_w = 0.08328400, t in [2.50e-04, 1], FLOATING POINT
+sup R^m = 0.04359 at t = 0.08113;  R^m = 0 for t >= 0.1322
+S = (): sup R_S = 1.56621 at t = 0.5000; sup_(t<0.2) (R_S + R^m) = 1.12878 at t = 0.19980
+S = (2, 3, 5, 7, 11, 13): sup R_S = 1.56621 at t = 0.5000; sup_(t<0.2) (R_S + R^m) = 1.05588 at t = 0.06282
+max over the 64 sets: sup R_S = 1.56621 (S = (), t = 0.5000)
+max over the 64 sets: sup (R_S + R^m) = 1.56621 (S = (), t = 0.5000)
+3/(4 E (1 - 12 J(eta))) = 1.56621
+/usr/bin/python3 toeplitz_float.py 0.01  8.45s user 0.02s system 99% cpu 8.487 total

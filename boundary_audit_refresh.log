@@ -1,0 +1,153 @@
+
+boundary_audit_refresh.py -- recomputation behind the 18 Aug 2026 addendum of
+boundary-conditions-audit.md.
+
+The audit's original scripts (scratchpad bounds2/3/4.py, 16 Aug) are gone with
+the scratchpad.  This file re-derives, from the article's own definitions, every
+number of the audit that the two v19 corrections touch:
+
+  (A) the off-diagonal constant 8pi -> 16pi (v19 M-2, 17 Aug); the article now
+      DERIVES it: Lemma 4.4's display gives (log qX)^3 ~ 8(log q)^3, consumed
+      against avg N ~ Tl/2pi, so 2pi * 8 = 16pi
+      (latex/family-theorem.tex lines 438-443, 1746-1758).
+  (B) condition A8 charges the trace terms four times, like the buffer
+      (v19 m-5, 17 Aug):
+          A8:  16pi (log q)^{-eps0} + 4 D0/T + 4 l/T + 4 q^{-1/2} < H(lambda)
+      (latex/family-theorem.tex line 390).
+
+Every root below is the LARGEST root of the stated condition, found by a log-scan
+on log q in [3, 10^60] (4e5 points, as in the 16 Aug run) followed by bisection.
+
+Run:  python3 boundary_audit_refresh.py  > boundary_audit_refresh.log
+
+==============================================================================
+1.  REPRODUCTION of the 16 Aug audit (8pi, trace charged once) -- control
+==============================================================================
+  H_eff>0  eps0=0.5  [audit published]           log q > 2103.73   ->  q > 10^913.638
+  H_eff>0  eps0=1.0  [audit published]           log q > 60.685   ->  q > 10^26.3552
+  H_eff>0  eps0=2.0  [audit published]           log q > 13.0174   ->  q > 10^5.6534
+  H_eff>0  eps0=0.1  [audit published]           log q > 9.62984e+15   ->  q > 10^4.18219e+15
+  expected (audit sec.1.5): 2103.730 / 60.685 / 13.017 / 9.62984e15
+
+==============================================================================
+2.  A8 as the article now states it: 16pi + 4D0/T + 4l/T + 4q^{-1/2}
+==============================================================================
+  A8  eps0=0.5                                   log q > 7729.67   ->  q > 10^3356.95
+  A8  eps0=1.0                                   log q > 109.184   ->  q > 10^47.4179
+  A8  eps0=2.0                                   log q > 15.5887   ->  q > 10^6.7701
+  A8  eps0=0.1                                   log q > 8.44295e+18   ->  q > 10^3.66673e+18
+  tex Table 2 / line 443: 10^3356.95 / 10^47.42 / 10^6.77 at 0.5/1/2
+
+  intermediate (16pi, trace charged once -- pre-m-5, PLAN line 1699):
+  A8' eps0=0.5                                   log q > 7729.56   ->  q > 10^3356.9
+  A8' eps0=1.0                                   log q > 109.126   ->  q > 10^47.3926
+  A8' eps0=2.0                                   log q > 15.5345   ->  q > 10^6.74653
+
+==============================================================================
+3.  A7 (Gevrey tail, C_rho^2 = 6.559e8 restored) -- untouched by both fixes
+==============================================================================
+  A7  eps0=0.5                                   log q > 831.966   ->  q > 10^361.318
+  A7  eps0=1.0                                   log q > 390.166   ->  q > 10^169.447
+  A7  eps0=2.0                                   log q > 177.611   ->  q > 10^77.1357
+  A7  eps0=0.1                                   log q > 4687.4   ->  q > 10^2035.71
+  audit sec.1.2 row C9: 832.0 / 390.2 / 177.6 / 4687
+
+==============================================================================
+4.  q0 = max(A7, A8), and the bridge's q0^2
+==============================================================================
+  eps0=0.5 : A7 10^361.318   A8 10^3356.95   -> q0 = 10^3356.95  (binding A8)   q0^2 = 10^6713.91
+  eps0=1.0 : A7 10^169.447   A8 10^47.4179   -> q0 = 10^169.447  (binding A7)   q0^2 = 10^338.894
+  eps0=2.0 : A7 10^77.1357   A8 10^6.7701   -> q0 = 10^77.1357  (binding A7)   q0^2 = 10^154.271
+  eps0=0.1 : A7 10^2035.71   A8 10^3.66673e+18   -> q0 = 10^3.66673e+18  (binding A8)   q0^2 = 10^7.33345e+18
+  tex Table 2: 10^3357 (10^3356.95) / 10^170 (10^169.45) / 10^78 (10^77.14)
+  tex bridge:  10^6714 (10^6713.91) / 10^339 (10^338.89) / 10^155 (10^154.27)
+
+==============================================================================
+5.  Crossover: off-diagonal term vs the endgame term
+==============================================================================
+  old audit sec.2.2 form:  8pi*ell^{-eps0} < 1/loglog q   (factor 2/3 dropped)
+  eps0=2.0                                       log q > 6.99097   ->  q > 10^3.03614
+  eps0=1.0                                       log q > 120.408   ->  q > 10^52.2926
+  eps0=0.5                                       log q > 80620.4   ->  q > 10^35013
+  eps0=0.1                                       log q > 6.03592e+32   ->  q > 10^2.62137e+32
+  article's form: 16pi*ell^{-eps0} < (2/3)/loglog q, criterion 24pi*LL
+  eps0=2.0                                       log q > 14.1309   ->  q > 10^6.13696
+  eps0=1.0                                       log q > 462.73   ->  q > 10^200.961
+  eps0=0.5                                       log q > 1.1001e+06   ->  q > 10^477769
+  eps0=0.1                                       log q > 1.65388e+38   ->  q > 10^7.18273e+37
+  tex line 503-508: 10^6.137 / 10^200.961 / 10^477768.96 at eps0 = 2/1/0.5
+
+==============================================================================
+6.  C10 alone: off-diagonal rate < 1
+==============================================================================
+  eps0=0.5 : 8pi  -> log q > 631.655 = 10^274.324   |  16pi -> log q > 2526.62 = 10^1097.3
+  eps0=1.0 : 8pi  -> log q > 25.1327 = 10^10.915   |  16pi -> log q > 50.2655 = 10^21.83
+  eps0=2.0 : 8pi  -> log q > 5.01326 = 10^2.17723   |  16pi -> log q > 7.08982 = 10^3.07907
+  eps0=0.1 : 8pi  -> log q > 1.00554e+14 = 10^4.367e+13   |  16pi -> log q > 1.02967e+17 = 10^4.47181e+16
+
+==============================================================================
+7.  Sample trajectory at eps0 = 1 (audit sec.1.3)
+==============================================================================
+     log q    lambda    H(lam)  H_eff 8pi/x1  H_eff 16pi/x4
+       100    0.7829   +0.4617       +0.2035        -0.0482
+      1000    0.8552   +0.5457       +0.5199        +0.4947
+     1e+06    0.9276   +0.6128       +0.6127        +0.6127
+     1e+12    0.9638   +0.6412       +0.6412        +0.6412
+  audit sec.1.5 (corrected 16/8) read +0.2035 / +0.5199 / +0.6127 / +0.6412
+
+==============================================================================
+8.  The 5/6 distinct-zero variant (audit sec.6.1)
+==============================================================================
+  lambda-side vacuity: m(lam) = 3  ->  lam = (9-sqrt(69))/2 = 0.346688
+  full thresholds (all errors in):
+  eps0=0.5 : H_dist>0   as published (8pi, no trace terms) log q > 282.691   |  refreshed (16pi, 4x trace) log q > 1067.17
+  eps0=1.0 : H_dist>0   as published (8pi, no trace terms) log q > 19.9697   |  refreshed (16pi, 4x trace) log q > 36.8961
+  eps0=2.0 : H_dist>0   as published (8pi, no trace terms) log q > 6.26837   |  refreshed (16pi, 4x trace) log q > 7.94427
+  audit sec.6.1 published: 282.7 / 19.97 / 6.27  <- reproduced exactly
+  H_dist >= 0.80:
+  eps0=0.5 : as published log q > 2.42156e+06   |  refreshed log q > 6.50436e+06
+  eps0=1.0 : as published log q > 96488.5   |  refreshed log q > 100109
+  eps0=2.0 : as published log q > 92704.4   |  refreshed log q > 92704.5
+  audit sec.6.1 published: 2.42e6 / 9.65e4 / 9.27e4
+  H_dist(eps0=0, q->inf) = (3 - 2*9/64 - 4/3)/2 = 0.692708   (vacuity at D0/T >= 5/6)
+
+==============================================================================
+9.  UNCHANGED blocks -- verified, not assumed
+==============================================================================
+  9a. H(lambda)-only table (audit sec.1.3): no error term enters
+    H = 0            lam >= 0.55051  loglog q >= 2.2247   q >= 10^4.018
+    H >= 0.50        lam >= 0.81386  loglog q >= 5.3723   q >= 10^93.53
+    H >= 0.6044      lam >= 0.91768  loglog q >= 12.1473   q >= 10^8.19e+04
+    H >= 0.60        lam >= 0.91257  loglog q >= 11.4372   q >= 10^4.026e+04
+    H >= 0.65        lam >= 0.97589  loglog q >= 41.4821   q >= 10^(10^17.65)
+    H >= 0.66        lam >= 0.99015  loglog q >= 101.4926   q >= 10^(10^43.72)
+    H >= 2/3 - 0.01  lam >= 0.98533  loglog q >= 68.1557   q >= 10^(10^29.24)
+
+  9b. D0/T table (audit sec.5.1 / 2.1): no error constant enters
+    eps0=0.0 : 0.0734, 0.0994, 0.105, 0.121, 0.131
+    eps0=0.1 : 0.0634, 0.0664, 0.0555, 0.0319, 0.00866
+    eps0=0.5 : 0.0349, 0.0131, 0.00424, 0.000153, 1.65e-07
+    eps0=1.0 : 0.016, 0.00169, 0.000167, 1.89e-07, 2.04e-13
+    eps0=2.0 : 0.00306, 2.64e-05, 2.44e-07, 2.72e-13, 2.94e-25
+    eps0=0 limit (3/8)^2 = 0.140625   vacuity at 1/6 = 0.166667
+    eps0=0 certificate: 2 - 9/16 - 4/3 = 0.104167
+    eps0=0: D0/T first exceeds 0.14 at log q = 3.162e+151 (q = 10^(10^151.1)) -- so "D0/T < 0.14 always"
+      is true throughout every reachable range but false in the limit,
+      the limit being 9/64 = 0.140625 (article finding m-4, 17 Aug)
+
+  9c. X < q/2 (condition A5 / audit sec.2.3): no error constant enters
+    eps0* = 1.50981   (audit: 1.50981)
+    eps0=1.75 : X >= q/2 band  log q in [8.3829, 24.719]   (upper end = 10^10.74)
+    eps0=2.0  : X >= q/2 band  log q in [7.0558, 32.171]   (upper end = 10^13.97)
+    eps0=3.0  : X >= q/2 band  log q in [5.1024, 61.161]   (upper end = 10^26.56)
+    eps0=5.0  : X >= q/2 band  log q in [4.0005, 126.33]   (upper end = 10^54.86)
+    audit sec.2.3 bands: [8.382,24.72] / [7.056,32.179] / [5.101,61.170] / [4.001,126.33]
+
+  9e. C_rho and the two hidden constants (audit sec.1.4) -- unchanged
+    C_rho^2 = 6.559e8, C_rho = 25611
+    lam >= 8/9  <=>  loglog q >= 9  <=>  log q >= 8103.08 = 10^3519.1
+    weaker theta_0 << sqrt(Tl) reading (audit sec.1.4 parenthesis):
+  A7-weak eps0=0.5                               log q > 603.133   ->  q > 10^261.937
+  A7-weak eps0=1.0                               log q > 273.28   ->  q > 10^118.684
+  A7-weak eps0=2.0                               log q > 114.927   ->  q > 10^49.9123
+    audit sec.1.4: 603 / 273 / 115  (q > 10^262 / 10^119 / 10^50)

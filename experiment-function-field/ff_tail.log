@@ -1,0 +1,37 @@
+ff_tail: certificate tail vs real zeros; Weil-informed counting
+
+== (1) blind vs true tail:  q=3, d=10, N=24, w'=2, L = N log q = 26.4 ==
+   window: trapezoid, plateau 20 cells; main = |W(1)|^2 = 484.0; resolution cell 2pi/N = 0.262 rad
+       D0  D0/cell    true/main   blind/main  blind/true  (max over 8 odd characters)
+    0.262        1    6.811e-02    2.077e+09   7.614e+11
+    0.524        2    1.089e-02    9.812e+08   7.614e+11
+    0.785        3    4.363e-03    6.336e+08   7.614e+11
+    1.047        4    1.232e-03    3.366e+08   1.251e+12
+    1.571        6    4.192e-04    8.283e+07   1.251e+12
+    2.094        8    3.489e-04    4.999e+07   7.032e+11
+    2.618       10    2.775e-04    2.875e+07   3.478e+12
+   [q^N = 2.824e+11: the blind strip charge; the architecture must budget it as long as premise (2) is in force]
+
+== (1) blind vs true tail:  q=3, d=10, N=24, w'=8, L = N log q = 26.4 ==
+   window: trapezoid, plateau 8 cells; main = |W(1)|^2 = 256.0; resolution cell 2pi/N = 0.262 rad
+       D0  D0/cell    true/main   blind/main  blind/true  (max over 8 odd characters)
+    0.262        1    9.255e-02    4.447e+08   7.870e+11
+    0.524        2    4.301e-03    1.838e+08   4.137e+11
+    0.785        3    1.298e-03    1.057e+08   5.308e+11
+    1.047        4    4.672e-04    5.671e+07   5.308e+11
+    1.571        6    1.824e-04    2.056e+07   2.382e+11
+    2.094        8    1.030e-04    1.137e+07   5.349e+11
+    2.618       10    2.611e-05    4.813e+06   1.001e+14
+   [q^N = 2.824e+11: the blind strip charge; the architecture must budget it as long as premise (2) is in force]
+
+== (2) Weil-informed arc counting (premise (2) dropped): q=3, d=8 ==
+   count* = (d-1)|I|/2pi + sum_{1<=n<=N} Fejer(n) 2 Re[hat1_I(n) P_n],
+   P_n = -q^{-n/2} c_n(chi)  (prime sums; identity verified in ff_lfunc)
+      N   max |count* - exact|  (over 6 odd chars x 4 arcs)
+      8                  0.795
+     16                  0.540
+     32                  0.508
+     64                  0.490
+   [bandwidth N a small multiple of d suffices to localize zero counts in arcs -- the architecture works once the strip is capped]
+
+done.

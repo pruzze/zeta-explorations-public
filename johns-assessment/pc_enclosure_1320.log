@@ -1,0 +1,11 @@
+about 1320 cells per unit length; exact rational bounds, C = 1
+Thm 1.1      kappa = 0    beta = 2     cells  2640   0.9322826239 <= p <= 0.9322827087   width 8.5e-08
+Thm 1.4      kappa = 1/4  beta = 9/5   cells  2376   0.9125749972 <= p <= 0.9125751271   width 1.3e-07
+             kappa = 1/2  beta = 5/3   cells  2200   0.8949856997 <= p <= 0.8949858311   width 1.3e-07
+             kappa = 1    beta = 3/2   cells  1980   0.8656742546 <= p <= 0.8656743866   width 1.3e-07
+             kappa = 2    beta = 4/3   cells  1760   0.8243560955 <= p <= 0.8243562263   width 1.3e-07
+             kappa = 3    beta = 5/4   cells  1650   0.7972141529 <= p <= 0.7972142823   width 1.3e-07
+             kappa = 5    beta = 7/6   cells  1540   0.7641500885 <= p <= 0.7641502158   width 1.3e-07
+             kappa = 10   beta = 12/11 cells  1440   0.7274851286 <= p <= 0.7274852531   width 1.2e-07
+Montgomery-Taylor         beta = 1     cells  1320   0.6725007036 <= p <= 0.6725008236   width 1.2e-07
+anchor (closed form, not used): Montgomery-Taylor constant = 0.6725007037

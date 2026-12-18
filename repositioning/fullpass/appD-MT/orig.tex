@@ -1,0 +1,466 @@
+\section{The Montgomery--Taylor variant}
+\label{app:mt}
+
+This appendix is a \emph{variant}, not a correction. Theorem~1.1 and
+its constants $2/3$ and $5/6$ are proved for the Gevrey flat-top of
+Section~\ref{sec:setup} and stand unchanged; they remain this
+article's primary claim, and nothing below is used anywhere else in
+the paper. What follows keeps the ramp, the width $w = 1$, the support
+and every other choice of Section~\ref{sec:setup} fixed, and replaces
+only the \emph{profile} on the flat region by the Montgomery--Taylor
+profile. It then derives, at the same level of explicitness as
+Appendix~\ref{app:gevrey}, the window constants that this forces, and
+states the resulting variant. The constants it reaches,
+$0.6725007\ldots$ and $0.8362503\ldots$, are exactly those
+\cite{AF26} prints in the second sentence of its Theorem~A for
+$\zeta$.
+
+\emph{Why the change is not free.} The window of
+Section~\ref{sec:setup} is identically $1$ on its flat top, and the
+article uses that twice: $\varphi^{(k)}$ is then supported in the two
+ramps, which is the shape A.3 integrates by parts, and $a =
+L^{-1}\int\varphi^2 \ge 1 - 2w/L$, which is what condition A3 and
+Lemma~\ref{lem:tail}, Step~1 consume. Both fail for a product window.
+D.2--D.4 redo the first and D.7 the second. Everything else in the
+article is profile-free, and D.6 says so item by item.
+
+\emph{D.1 (the window, and the five hypotheses).} Write $\theta :=
+\lambda/\sqrt2 \in (0, 1/\sqrt2]$ and, with $w = 1$ throughout as in
+Section~\ref{sec:setup},
+\[
+c(u) := \cos\frac{\sqrt2\,\lambda u}{L}, \qquad
+\varrho(u) := \varrho_B\Bigl(\frac{L/2 - |u|}{w}\Bigr), \qquad
+\varphi_{\mathrm{MT}}(u) := c(u)^{1/2}\,\varrho(u) ,
+\]
+so that $\varrho \equiv 1$ on $|u| \le \tfrac L2 - w$ and
+$\varrho \equiv 0$ on $|u| \ge \tfrac L2$. On the support the
+argument of the cosine is at most $\theta \le 1/\sqrt2 =
+0.70710\ldots < \pi/2$, so $c \ge \cos\theta \ge \cos(1/\sqrt2) =
+0.760244\ldots > 0$ and $c^{1/2}$ is real-analytic there. Squaring
+and rescaling, $\varphi_{\mathrm{MT}}^2(u) =
+\psi^*_\lambda(u/L)\,\varrho(u)^2$ with
+\[
+\psi^*_\lambda(s) := \cos(\sqrt2\,\lambda s), \qquad |s| \le \tfrac12 ,
+\]
+and $\psi^*_1$ is the window $\psi_{\mathrm{MT}}$ of
+\cite[(2.6)]{AF26}. (The source's own product window
+\cite[(2.7)]{AF26} has the same shape: a smooth cutoff of $O(1)$
+transition length times $\psi(u/L)^{1/2}$. Only its cutoff is a
+generic $C^\infty$ $\chi$, adequate for its fixed $\chi$; the family
+needs the quantified Gevrey decay, which is why the ramp here stays
+$\varrho_B$.)
+
+For every $\lambda \in (0,1]$ and every $q$ with $L \ge 6$,
+$\varphi_{\mathrm{MT}}$ satisfies the source's minimal hypothesis list
+for its \S\S4--5 --- its \S7.1, quoted in the proof of
+Lemma~\ref{lem:diag} --- with explicit constants:
+
+\emph{(i) $C^2_c$ and even.} $h(t) = \e^{-1/t}\mathbf1_{t>0}$ vanishes
+to infinite order at $0$, so $\varrho_B' = I_b^{-1}h(x)h(1-x)$ vanishes
+to infinite order at both $x = 0$ and $x = 1$ and $\varrho \in
+C^\infty(\mathbb R)$; $c^{1/2}$ is analytic on a neighbourhood of the
+support by the display above; both factors depend on $u$ through
+$|u|$. So $\varphi_{\mathrm{MT}} \in C_c^\infty$ and is even.
+
+\emph{(ii) $0 \le \varphi_{\mathrm{MT}} \le 1$.} $c^{1/2} \le 1$ and
+$0 \le \varrho \le 1$.
+
+\emph{(iii) $\operatorname{supp}\varphi_{\mathrm{MT}} = [-\tfrac
+L2,\tfrac L2]$.} $\varrho(u) = 0$ exactly for $|u| \ge L/2$, and
+$c > 0$ on the support.
+
+\emph{(iv) nonincreasing in $|u|$.} $c$ is decreasing in $|u|$ (the
+cosine is decreasing on $[0,\pi/2]$ and by (i) the argument never
+leaves it) and $\varrho$ is nonincreasing in $|u|$ by construction; a
+product of nonnegative nonincreasing functions is nonincreasing. Since
+$\varphi_{\mathrm{MT}}(0) = 1$ and $\varphi_{\mathrm{MT}}(\pm L/2) =
+0$, the total variation gives
+$\lVert\varphi_{\mathrm{MT}}'\rVert_1 = \lVert
+(\varphi_{\mathrm{MT}}^2)'\rVert_1 = 2$ \emph{exactly} --- the same
+values the flat top has, so the constant $2$ that item~(G3) uses in
+$|\Phi(x)| \le \lVert(\varphi^2)'\rVert_1/|x| = 2/|x|$ is unchanged.
+
+\emph{(v) $\lVert\varphi_{\mathrm{MT}}''\rVert_1$,
+$\lVert(\varphi_{\mathrm{MT}}^2)''\rVert_1 \ll 1$.} The maximum of
+$h(x)h(1-x)$ is at $x = \tfrac12$ and $\varrho_B'$ is unimodal on each
+ramp, so $\lVert\varrho_B'\rVert_\infty = I_b^{-1}\e^{-4} = 2.6054$
+and $\int|\varrho''| = 4\lVert\varrho_B'\rVert_\infty \le 10.43$ over
+the two ramps, whence $\int|(\varrho^2)''| \le 2\lVert\varrho'
+\rVert_\infty\int|\varrho'| + 2\int|\varrho''| \le 31.3$. With
+$\lVert (c^{1/2})^{(j)}\rVert_\infty \le M_0 j! A^j$ of D.2 and
+$\lVert c^{(j)}\rVert_\infty \le (\sqrt2\lambda/L)^j$, Leibniz gives
+\[
+\lVert\varphi_{\mathrm{MT}}''\rVert_1 \le 10.43 + 15.5/L \le 13.1,
+\qquad
+\lVert(\varphi_{\mathrm{MT}}^2)''\rVert_1 \le 31.3 + 7.7/L \le 32.6 ,
+\]
+the flat-top values plus $O(1/L)$. (The second constant is the
+$c_\varrho \le 31.3$ of the B.6 envelope
+$\psi = \min\{L, 2/|r|, c_\varrho/(wr^2)\}$ --- an unrelated use of
+the symbol $c_\varrho$, which there is $\lVert(\varphi^2)''\rVert_1$
+and not the $2/3$ of A.3. It moves by $4\%$ and is absorbed by the
+$\ll$ of Appendix~B.6.)
+
+\emph{D.2 (Cauchy envelope for the profile).} Let $F(z) := (\cos
+z)^{1/2}$, the branch with $F(0) = 1$. For every real $x$ with $|x|
+\le 1/\sqrt2$, $F$ is holomorphic on the closed disc $|z - x| \le
+4/5$ and
+\[
+|F| \le M_0 := \cosh(4/5)^{1/2} = 1.1564752\ldots \ \text{there},
+\]
+\[
+\text{hence}\qquad
+|F^{(j)}(x)| \le M_0\,j!\,(5/4)^j \qquad (j \ge 0).
+\]
+\emph{Proof.} The zeros of $\cos$ are the real points $\pm\pi/2 +
+k\pi$, and $\pi/2 - 1/\sqrt2 = 0.863690\ldots > 4/5$, so no zero lies
+in the disc; the disc is simply connected, so a holomorphic square
+root exists there, normalized at the centre, where $\cos x > 0$.
+Writing $z = s+it$, $|\cos z|^2 = \cos^2 s + \sinh^2 t \le 1 +
+\sinh^2(4/5) = \cosh^2(4/5)$. Cauchy's estimate on $|z-x| = 4/5$ then
+gives the derivative bound. $\square$
+
+Since $c^{1/2}(u) = F(\sqrt2\lambda u/L)$ and $|\sqrt2\lambda u/L|
+\le \theta \le 1/\sqrt2$ on the support, the chain rule gives
+\[
+\bigl\lVert (c^{1/2})^{(j)}\bigr\rVert_\infty \le M_0\,j!\,A^j,
+\qquad A := \frac{5\sqrt2\,\lambda}{4L} \le \frac{1.767767}{L} .
+\]
+\emph{This is the structural point of the whole appendix.} The
+profile is Gevrey-\emph{1} --- analytic --- with scale $A = O(1/L)$,
+while A.1--A.2 make the ramp Gevrey-\emph{2} with base $9$. An
+analytic factor of small scale cannot degrade a Gevrey-2 base; it
+enters D.3 only through the ratio $A/9 \le 0.0328$, and that is why
+$c_\varrho = 2/3$ survives untouched and only $C_\varrho$ moves, and
+moves by $5\%$.
+
+\emph{D.3 (Leibniz over the product).} Write $R_0 := 1$ and, for
+$n \ge 1$, $R_n := I_b^{-1}n\,((n-1)!)^2 9^{n-1}$ --- A.2's bound for
+$\lVert\varrho_B^{(n)}\rVert_\infty$, and (at $w = 1$) also for
+$\lVert\varrho^{(n)}\rVert_\infty$; $R_0 = 1$ because $0 \le \varrho_B
+\le 1$. A.3's input for the flat top is $\lVert\varphi^{(n)}\rVert_1
+\le 2w\lVert\varphi^{(n)}\rVert_{\infty,\mathrm{ramp}} \le 2R_n$ at
+$w = 1$. The claim is
+\[
+\boxed{\;\lVert\varphi_{\mathrm{MT}}^{(n)}\rVert_1 \;\le\;
+2\,\kappa_{\mathrm{MT}}\,R_n \quad (n \ge 1), \qquad
+\kappa_{\mathrm{MT}} \le 1.05 \quad (w = 1,\ \lambda \le 1,\ L \ge 6).\;}
+\]
+
+\emph{(a) The ramps.} There $\varphi_{\mathrm{MT}} = c^{1/2}\varrho$;
+Leibniz and D.2 give, term by term relative to $R_n$:
+\begin{itemize}
+\item $j = 0$: exactly $R_n$, using $\lVert c^{1/2}\rVert_\infty \le 1$;
+\item $1 \le j \le n-1$: $\binom nj M_0 j! A^j R_{n-j} = M_0
+I_b^{-1}A^j\,n!\,(n-j-1)!\,9^{n-j-1}$, whose ratio to $R_n =
+I_b^{-1}n!\,(n-1)!\,9^{n-1}$ is $M_0 (A/9)^j\,(n-j-1)!/(n-1)! \le
+M_0 (A/9)^j$;
+\item $j = n$: $M_0\,n!\,A^n R_0$, ratio $M_0 I_b
+A^n/((n-1)!\,9^{n-1}) \le M_0 I_b A$.
+\end{itemize}
+Summing the geometric series at $A/9 \le 0.0327364$,
+\[
+\lVert\varphi_{\mathrm{MT}}^{(n)}\rVert_{\infty,\mathrm{ramp}}
+\;\le\; \Bigl(1 + \frac{M_0(A/9)}{1 - A/9} + M_0 I_b A\Bigr) R_n
+\;\le\; 1.041536\,R_n =: \kappa_{\mathrm{ramp}} R_n ,
+\]
+so the two ramps, of total length $2w = 2$, contribute at most
+$2\kappa_{\mathrm{ramp}}R_n$ to
+$\lVert\varphi_{\mathrm{MT}}^{(n)}\rVert_1$.
+
+\emph{(b) The flat region --- the term the flat top does not have.}
+On $|u| \le \tfrac L2 - w$ one has $\varrho \equiv 1$ and therefore
+$\varphi_{\mathrm{MT}}^{(n)} = (c^{1/2})^{(n)}$, which does
+\emph{not} vanish. That region has measure $\le L$, so it contributes
+at most $L M_0\,n!\,A^n$, and its ratio to (a) is
+\[
+\Xi_n := \frac{L M_0\,n!\,A^n}{2\kappa_{\mathrm{ramp}}R_n}
+= \frac{M_0 I_b\,A^{n}L}{2\kappa_{\mathrm{ramp}}(n-1)!\,9^{n-1}},
+\qquad
+\frac{\Xi_{n+1}}{\Xi_n} = \frac{A}{9n} \le 0.033 ,
+\]
+so $\Xi_n \le \Xi_1 = M_0 I_b\,(5\sqrt2\lambda/4)/(2\kappa_{\mathrm{
+ramp}}) \le 6.90\cdot10^{-3}$ for all $n \ge 1$ --- and note that
+$L$ cancels in $\Xi_1$, because $A \propto 1/L$. Hence
+$\kappa_{\mathrm{MT}} = \kappa_{\mathrm{ramp}}(1 + \Xi_1) \le
+1.048722 < 1.05$. $\square$
+
+\emph{(c) The hypothesis $w = 1$ is used, and cannot be dropped
+upward.} For $w > 1$ the ramp bound reads $2w^{1-n}R_n$ and shrinks
+in $n$, while (b) does not, so $\Xi_n$ grows like $w^{n-1}$.
+Section~\ref{sec:setup} fixes $w = 1$; the variant inherits that
+convention and is stated only there.
+
+\emph{D.4 (the Gevrey constants for the product window).} A.1 and A.2
+concern $h$ and $\varrho_B$ alone and are \emph{unchanged}, as is the
+Lean certification A.5, which covers exactly A.1--A.2. In A.3 the sole
+input is the $L^1$ bound of D.3: $k$-fold integration by parts gives
+$|\widehat\varphi(r)| \le |r|^{-k}\lVert\varphi^{(k)}\rVert_1$, and
+the optimization $k \approx \tfrac13\sqrt{w|r|}$ acts on $(k!)^2
+9^k (w|r|)^{-k}$, which D.3 leaves untouched up to the single factor
+$\kappa_{\mathrm{MT}}$. Therefore
+\[
+c_\varrho = \tfrac23 \quad\text{is unchanged}, \qquad
+C_\varrho^{\mathrm{MT}} = \kappa_{\mathrm{MT}}\,C_\varrho
+= \kappa_{\mathrm{MT}}\,\frac{2\e^{9/2}}{I_b} \le 2.7\cdot10^4,
+\qquad (C_\varrho^{\mathrm{MT}})^2 \le 7.24\cdot10^8 ,
+\]
+against $C_\varrho \le 2.6\cdot10^4$ and $C_\varrho^2 =
+6.56\cdot10^8$. A.4 uses only $\operatorname{supp}\varphi \subset
+[-\tfrac L2,\tfrac L2]$ and is unchanged, so Lemma~\ref{lem:gevrey}
+holds verbatim for $\varphi_{\mathrm{MT}}$ with $C_\varrho$ replaced
+by $C_\varrho^{\mathrm{MT}}$ and the same $\e^{-\frac23\sqrt{w|r|}}$.
+Everything the article draws from Lemma~\ref{lem:gevrey} ---
+Lemma~\ref{lem:tail}, Corollary~\ref{cor:tail}, the far range of
+Lemma~\ref{lem:trace}, the $\psi$-envelope of Appendix~B.6, condition
+A7 --- therefore transfers with that one substitution and no other.
+
+\emph{D.5 (the moment functional).} With $\varphi^2(u) = v(u/L)$, the
+general shape that Lemma~\ref{lem:diag}'s proof carries \emph{before}
+it evaluates --- v1's (7.1)/(7.3), the $\lambda$-parametrised ancestor
+of \cite[(5.13)]{AF26} --- is
+\[
+m_\lambda(v) = \frac{\int v^2 + \lambda^2\iint|s-s'|\,v(s)v(s')\,ds\,ds'}
+{\lambda\bigl(\int v\bigr)^2},
+\]
+all integrals over $[-\tfrac12,\tfrac12]$, with $m_\lambda(1) =
+1/\lambda + \lambda/3$ and $m_1 = R$ of \cite[Lemma~5.6]{AF26}.
+Stationarity of $m_\lambda$ at $v$ says $G(s) := v(s) +
+\lambda^2\int|s-s'|v(s')ds' \equiv \mathrm{const}$; since
+$\frac{d^2}{ds^2}\int|s-s'|v(s')ds' = 2v(s)$, this forces $v'' +
+2\lambda^2 v = 0$, whose even solution is $v = \psi^*_\lambda =
+\cos(\sqrt2\lambda s)$, positive on $[-\tfrac12,\tfrac12]$ because
+$\theta < \pi/2$. Then
+\[
+G \equiv G(0) = 1 + 2\lambda^2\!\!\int_0^{1/2}\!\! s\cos(\sqrt2\lambda s)\,ds
+= \cos\theta + \theta\sin\theta, \qquad
+\int\psi^*_\lambda = \frac{\sqrt2\sin\theta}{\lambda},
+\]
+and $\int v^2 + \lambda^2\iint|s-s'|vv = \int v\,G = G(0)\int v$, so
+\[
+m^*(\lambda) \;=\; \frac{G(0)}{\lambda\int\psi^*_\lambda}
+\;=\; \frac{\cos\theta + \theta\sin\theta}{\sqrt2\,\sin\theta}
+\;=\; \frac{1 + \theta\tan\theta}{\sqrt2\,\tan\theta}
+\;=\; \frac{\cot\theta + \theta}{\sqrt2},
+\qquad \theta = \frac{\lambda}{\sqrt2} ,
+\]
+which is v1's (7.4). At $\lambda = 1$ this is $m^*(1) = \tfrac12 +
+\tfrac{1}{\sqrt2}\cot\tfrac{1}{\sqrt2} = 1.3274992963\ldots$, the
+constant $R(\psi_{\mathrm{MT}}) = c_{\mathrm{MT}}^{-1}$ of
+\cite[Lemma~5.6]{AF26}, against $m(1) = 4/3$ for the flat profile.
+Since $\frac{d}{d\lambda}m^*(\lambda) = -\tfrac12\cot^2\theta$, the
+certificate $H^*(\lambda) := 2 - m^*(\lambda)$ satisfies
+\begin{gather*}
+H^*(1) = \tfrac32 - \tfrac{1}{\sqrt2}\cot\tfrac{1}{\sqrt2}
+= 0.6725007037\ldots, \\
+\tfrac12\bigl(3 - m^*(1)\bigr) = \tfrac54 -
+\tfrac{1}{2\sqrt2}\cot\tfrac{1}{\sqrt2} = 0.8362503518\ldots, \\
+(H^*)'(1) = \tfrac12\cot^2\tfrac{1}{\sqrt2} = 0.6847550854\ldots
+\qquad\text{(against } H(1) = \tfrac23,\ H'(1) = \tfrac23) .
+\end{gather*}
+The ramp costs $O(1/L)$ here exactly as it does for the flat profile:
+the repository verifies in closed form (\texttt{mt\_window\_\allowbreak constants.py},
+extending \texttt{gevrey-window-functional.md}) that
+$m_\lambda(\varphi_{\mathrm{MT}}^2$ rescaled$) = m^*(\lambda) +
+0.704570/L + O(L^{-2})$ at $\lambda = 1$, and $+0.847935/L$ at
+$\lambda = 0.9$, against $4/3 + 0.6429136/L$ for the flat profile.
+Both are $O(1/\log q)$ --- two log-levels below the theorem's declared
+$O(1/\log\log q)$, hence invisible at its precision. What is
+\emph{not} invisible, and is the entire point, is the permanent gap
+$m(1) - m^*(1) = 0.0058341$ between the two limits.
+
+\begin{theoremMT}[Montgomery--Taylor variant]
+Let $q$, $T$, $l$, $\lambda(q) = 1 - 1/\log\log q$, $L$, $X$, $I$,
+$D_0$, $\{\tau_k\}$, $I'$ and every other choice be exactly as in
+Section~\ref{sec:setup}, but take the window to be
+$\varphi_{\mathrm{MT}}$ of D.1 in place of the Gevrey flat-top. Then,
+as $q \to \infty$,
+\[
+\frac{1}{q-2}\sum_{\chi \ne \chi_0} N^{s}_{0,\chi}(T,2T)
+\;\ge\;
+\Bigl(\tfrac32 - \tfrac{1}{\sqrt2}\cot\tfrac{1}{\sqrt2}
+- O\bigl(\tfrac{1}{\log\log q}\bigr)\Bigr)
+\cdot \frac{1}{q-2}\sum_{\chi \ne \chi_0} N_\chi(T,2T) ,
+\]
+with $\tfrac32 - \tfrac1{\sqrt2}\cot\tfrac1{\sqrt2} = 0.6725007\ldots$,
+and the analogous bound for distinct zeros with $\tfrac54 -
+\tfrac{1}{2\sqrt2}\cot\tfrac1{\sqrt2} = 0.8362503\ldots$ in place of
+$5/6$. The error terms are those of Theorem~1.1 with one change: the
+endgame term is $(H^*)'(1)/\log\log q$, $(H^*)'(1) =
+\tfrac12\cot^2\tfrac1{\sqrt2} = 0.684755\ldots$, resp.\ half of it,
+in place of $H'(1) = 2/3$.
+
+\textup{Status: exactly that of Theorem~1.1, from which every step is
+inherited except D.1--D.5 and D.7 --- the variant is neither more nor
+less secure than the main theorem, and in particular it inherits the
+closure records of (G1)--(G3) unchanged, those items being
+profile-free (D.6). The two constants above are those \cite{AF26}
+prints in the second sentence of its Theorem~A for $\zeta$.}
+\end{theoremMT}
+
+\emph{Remark (where these numbers sit).} Among windows the pair is
+optimal, and this is self-contained: on the slice $\int\psi = 1$ the
+quadratic part of the profile functional $m_\lambda$ is diagonal in
+the basis $\cos(n\pi(s+\tfrac12))$ with coefficients
+$(\tfrac12 - \lambda^2/(n\pi)^2)/\lambda \ge
+(\tfrac12 - \lambda^2/\pi^2)/\lambda > 0$ for $\lambda < \pi/\sqrt2$
+--- coercive and strictly convex --- so
+$\psi^*_\lambda = \cos(\sqrt2\,\lambda s)$ is the \emph{unique
+global} minimiser over $L^2$, every admissibility constraint being
+inactive there (derivation, symbolic verification of all parity
+blocks, and an independent cotangent-identity evaluation of the
+constant: repository, \texttt{window-hunt.md} and
+\texttt{window-hunt-verification.md}). No further profile change can
+improve it --- independently of \cite[Lemma~5.6]{AF26} and
+\cite{CCLM17}, which optimise a different object (pair-correlation
+kernels, not window profiles). At finite $L$ the profile freedom is
+worth even less: optimising the plateau at fixed ramp gains only
+$O(1/L^2)$ (numerically $\approx 0.08/L^2$), and the $O(1/L)$
+convergence rate constant $0.704570$ is not improvable by any
+profile change (repository, \texttt{window-hunt.md} \S6). The ceiling over the wider
+class of all bandwidth-one certificates is $\le 0.6819$
+(\cite[\S7.2]{AF26}), so the variant closes $0.0058$ of the $0.0152$
+that separates Theorem~1.1's $2/3$ from that ceiling; the remaining
+$0.0094$ is not a window question but a moment question, and by
+\cite[\S7.2(e)]{AF26} the higher moments are unavailable
+unconditionally in this range.
+
+\emph{D.6 (what is inherited verbatim).} The following are
+profile-free and are used by the variant exactly as written, with no
+re-derivation and no change of constant.
+\keepnext
+\begin{center}
+{\small\textbf{Table 5.} Objects inherited verbatim by the
+Montgomery--Taylor variant.}\\*[2pt]
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.30\linewidth}>{\raggedright\arraybackslash}p{0.62\linewidth}}
+\hline
+\emph{object} & \emph{why the profile does not enter} \\
+\hline
+Lemma~\ref{lem:blocks} & needs only that $\varphi$ is real and even,
+so that $G_\chi$ is real symmetric \\
+Lemma~\ref{lem:ranktrace} & the full-grid Poisson identity
+$\sum_{k\in\mathbb Z}\widehat\varphi(\tau-\tau_k)^2 = aL^2$ carries
+the \emph{same} $a$ in numerator and denominator of
+$\Ghat_\chi = G_\chi/(aL^2)$; truncation discards nonnegative terms \\
+Lemma~\ref{lem:trace} & its proof uses ``exactly two facts about
+$S$: $0 \le S \le 1$ and $\int_{\mathbb R}S = 2\pi d/L = T+O(1)$'',
+both consequences of the same two identities; $a$ cancels exactly in
+Step~2. It never asserts $a \to 1$ \\
+Lemma~\ref{lem:chars} & pure character orthogonality \\
+Lemma~\ref{lem:offdiag}, cases (i)--(iv), and the $16\pi$ & counting,
+Chebyshev, Cauchy--Schwarz; the outer $b = L^{-1}\int\varphi^4$
+cancels in the ratio against the main term \\
+Steps (R1), (R3)--(R6) of \S\ref{sec:reduction} & prime-side and
+orthogonality; (R3) sees the window only through $2\pi bL$ \\
+(G2) and (G3) closure records & the two inner integrals are
+$|\int_a^b\e^{i\theta\tau}d\tau| \le \min(b-a, 2/|\theta|)$;
+$\int\Phi^2 = 2\pi bL$ is Plancherel; and $|\Phi(x)| \le
+\lVert(\varphi^2)'\rVert_1/|x| = 2/|x|$ survives by D.1(iv) \\
+(G1) and Appendix~B.6, structurally & the end-effect accounting
+$|\mathcal E_1|+|\mathcal E_2| \ll L^3\bar B_I^2\Psi_0(1+\log T)$
+uses ``$\varphi = 1$ on the flat top'' \emph{nowhere}. It sees the
+window only through the envelope $\psi$ --- i.e.\ through A.3, i.e.\
+through D.4 --- and through $a$, $b$, which cancel. $\Psi_0 = 4 +
+2\log\frac{c_\varrho L}{4w}$ carries $c_\varrho$, not $C_\varrho$,
+and is unchanged \\
+Lemma~F and all of Appendix~\ref{app:decouple} & window-free
+outright: full orthogonality mod a prime, $\sum_{n\le x}\Lambda(n)/n
+\le \log x + 2$, Minkowski, Stirling. Its constants $\bar B_I^2 \le
+0.229\,l^2$, $\bar B(\tau) \le 0.478\,l$ stand \\
+Appendix~\ref{app:hls}, $C_{\mathrm{HLS}} = 16$ & its window is the
+Gallagher boxcar, unrelated to $\varphi$ \\
+Appendix~A.1, A.2, A.4, A.5 & about $h$, $\varrho_B$ and the support
+alone \\
+\hline
+\end{tabular}
+\end{center}
+
+What is \emph{redone} is exactly: A.3's $L^1$ input (D.3) and hence
+$C_\varrho$ (D.4); the evaluation of $m_\lambda$ (D.5); and the
+window normalisations $a$, $b$ with the admissibility rows they feed
+(D.7). What is merely \emph{restated} is Section~\ref{sec:setup}'s
+sentence ``$a \to 1$'', the definitional interval $b \in
+[1-2w/L, 1]$ of the paragraph before Lemma~\ref{lem:offdiag}, and the
+phrase ``flat top'' wherever it names the profile rather than the
+region.
+
+\emph{D.7 (admissibility under the variant).} Two normalisations move.
+
+\emph{The $L^2$ normalisation $a = L^{-1}\int\varphi^2$.} For the flat
+top $a \in [1-2w/L, 1] \to 1$; for the variant
+\[
+a \;\longrightarrow\; \int_{-1/2}^{1/2}\psi^*_\lambda
+= \frac{\sqrt2\sin\theta}{\lambda}
+\;\xrightarrow[\lambda\to1]{}\; \sqrt2\sin\tfrac{1}{\sqrt2}
+= 0.9187253\ldots,
+\]
+and $a$ is increasing in $L$ with $a = 0.7636$ already at $L = 6$
+(numerically $a \ge 1/2$ for every $L \ge 2.3745$). What
+Lemma~\ref{lem:tail}, Step~1 consumes is $1/a \le 2$; the variant has
+$1/a \le 1.31$ at $L \ge 6$, so the tail bound \emph{improves}.
+Condition A3 is restated as $L \ge 6$, which is also the hypothesis of
+D.3; it is not binding (A1--A4 hold for $q \ge 10^4$ and $L =
+\lambda l \to \infty$).
+
+\emph{The $L^4$ normalisation $b = L^{-1}\int\varphi^4$.} Here
+\[
+b \;\longrightarrow\; \int_{-1/2}^{1/2}(\psi^*_\lambda)^2
+= \frac12\Bigl(1 + \frac{\sin(\sqrt2\lambda)}{\sqrt2\lambda}\Bigr)
+\;\xrightarrow[\lambda\to1]{}\; \frac12 +
+\frac{\sin\sqrt2}{2\sqrt2} = 0.8492280\ldots,
+\]
+so the declared interval $[1-2w/L, 1]$ is simply replaced by this
+value; $b$ remains $L$-, $q$- and $\chi$-independent in the limit and
+$\lambda$-dependent only through $\psi^*_\lambda$, and, as the
+paragraph before Lemma~\ref{lem:offdiag} records, \emph{every} use of
+$b$ is as a factor common to the diagonal main term and to the
+congruence terms, so it cancels in the ratio. Nothing consumes its
+value.
+
+\emph{Condition A7.} Its constant becomes
+$(C_\varrho^{\mathrm{MT}})^2 = \kappa_{\mathrm{MT}}^2 C_\varrho^2 =
+7.24\cdot10^8$, a factor $1.1025$. Its root therefore rises by the
+amount that restores the balance in $\e^{-\lambda\varepsilon_0 l/8}$,
+namely $\Delta l = 16\log\kappa_{\mathrm{MT}}/(\lambda\varepsilon_0)$,
+i.e.\ $\Delta\log_{10}q_0 \approx 0.43/\varepsilon_0$:
+\[
+q_0(1):\ 10^{169.45} \to 10^{169.88}, \qquad
+q_0(2):\ 10^{77.14} \to 10^{77.35} ,
+\]
+so the thresholds \emph{as quoted} in Section~\ref{sec:setup},
+$10^{170}$ and $10^{78}$, are unchanged under the same round-up
+convention.
+
+\emph{Condition A8.} Its left-hand side is window-free and unchanged;
+its right-hand side is the larger budget $H^*(\lambda(q)) =
+0.6725007 - 0.684755/\log\log q$ against $H(\lambda(q)) = 0.6666667 -
+0.6666667/\log\log q$. The variant's budget is the larger exactly when
+\[
+\log\log q \;>\; \frac{(H^*)'(1) - H'(1)}{H^*(1) - H(1)}
+= \frac{0.0180884}{0.0058341} = 3.1006 ,
+\qquad\text{i.e.}\qquad q > 10^{9.65} ,
+\]
+the constant gain outweighing the steeper endgame slope above that
+point and not below it. A8 binds only at $\varepsilon_0 = 0.5$, where
+its root is far above $10^{9.65}$, so there the variant's threshold is
+strictly the smaller. This is the one place where the variant is
+\emph{cheaper} rather than dearer.
+
+\emph{D.8 (numerical verification).} All of the above is checked in
+the repository, \texttt{mt\_window\_\allowbreak constants.py} with log
+\texttt{mt\_window\_\allowbreak constants.log}: the closed form $m^*(\lambda)$
+against direct quadrature to $6.7\cdot10^{-16}$ at six values of
+$\lambda$; the Euler--Lagrange claim against $400$ random even
+perturbations at $\lambda = 0.9$ and $\lambda = 1$ (none lowers
+$m_\lambda$); the $O(1/L)$ convergence of the mollified product window
+with the rate constants quoted in D.5; D.2's envelope against
+\texttt{mpmath} derivatives of $(\cos x)^{1/2}$ up to $j = 12$ at four
+abscissae (worst ratio $0.86$, so the bound holds with margin
+$1.16\times$); D.3's geometric estimate against the exact Leibniz
+ratio for $n \le 80$ (worst $1.0379$ against the claimed
+$\kappa_{\mathrm{ramp}} \le 1.041536$) and the flat-region ratio
+$\Xi_n$ (worst $6.90\cdot10^{-3}$ at $n = 1$); the values of $a$ and
+$b$ at eleven values of $L$ and the exact A3 threshold; and the A7/A8
+roots, the A7 model reproducing Section~\ref{sec:setup}'s printed
+roots $10^{169.45}$ and $10^{77.14}$ to two decimals.

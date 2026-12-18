@@ -1,0 +1,32 @@
+/Users/pruzze/Dev/zeta-explorations/dirichlet_lambda.py:137: RuntimeWarning: divide by zero encountered in matmul
+  tab[i0:i1] = 2 * L * (np.cos(np.outer(rg[i0:i1] * L, S)) @ wq)
+/Users/pruzze/Dev/zeta-explorations/dirichlet_lambda.py:137: RuntimeWarning: overflow encountered in matmul
+  tab[i0:i1] = 2 * L * (np.cos(np.outer(rg[i0:i1] * L, S)) @ wq)
+/Users/pruzze/Dev/zeta-explorations/dirichlet_lambda.py:137: RuntimeWarning: invalid value encountered in matmul
+  tab[i0:i1] = 2 * L * (np.cos(np.outer(rg[i0:i1] * L, S)) @ wq)
+/Users/pruzze/Dev/zeta-explorations/dirichlet_lambda.py:145: RuntimeWarning: divide by zero encountered in matmul
+  Gz = B @ B.T
+/Users/pruzze/Dev/zeta-explorations/dirichlet_lambda.py:145: RuntimeWarning: overflow encountered in matmul
+  Gz = B @ B.T
+/Users/pruzze/Dev/zeta-explorations/dirichlet_lambda.py:145: RuntimeWarning: invalid value encountered in matmul
+  Gz = B @ B.T
+cue seed 0: 1.0000  0.8789  0.8264
+cue seed 1: 1.0000  0.8790  0.8229
+cue seed 2: 1.0000  0.8789  0.8243
+cue seed 3: 1.0000  0.8776  0.8240
+cue seed 4: 1.0000  0.8788  0.8261
+cue seed 5: 1.0000  0.8831  0.8281
+cue seed 6: 1.0000  0.8734  0.8223
+cue seed 7: 1.0000  0.8788  0.8265
+cue seed 8: 1.0000  0.8798  0.8265
+cue seed 9: 1.0000  0.8818  0.8277
+cue seed 10: 1.0000  0.8770  0.8236
+cue seed 11: 1.0000  0.8766  0.8224
+CUE medel: 1.0000±0.0000  0.8786±0.0007  0.8251±0.0006
+poisson seed 0: 1.0000  0.8749  0.8027
+poisson seed 1: 1.0000  0.8718  0.7977
+poisson seed 2: 1.0000  0.8777  0.8040
+poisson seed 3: 1.0000  0.8807  0.8090
+POISSON medel: 1.0000±0.0000  0.8763±0.0017  0.8034±0.0020
+pred-kvot:  1.0000  0.8572  0.8181
+familj mätt: 1.0000  0.8636  0.8189 (run2)

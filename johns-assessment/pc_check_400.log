@@ -1,0 +1,16 @@
+cells = 400
+anchor: Montgomery-Taylor constant = 0.6725007037
+anchor: flat profile, beta = 2, C = 1: 11/12 (expect 11/12)
+Thm 1.1          p(2; F_1)           exact lower bound 0.93228205   paper: 0.932282   OK
+Thm 1.2          p(2; F_1.2688)      exact lower bound 0.88591230   paper: 0.885912   OK
+(c), 1_[eta,1]   p(2; F_4.175)       exact lower bound 0.73825334   paper: 0.738253   OK
+Cor 1.5, dyadic  p(2; F_5.5657)      exact lower bound 0.72241811   paper: 0.722418   OK
+kappa = 1/4      p(9/5; F_1)         exact lower bound 0.91257447   paper: 0.912574   OK
+kappa = 1/2      p(5/3; F_1)         exact lower bound 0.89498521   paper: 0.894985   OK
+kappa = 1        p(3/2; F_1)         exact lower bound 0.86567382   paper: 0.865673   OK
+kappa = 2        p(4/3; F_1)         exact lower bound 0.82435574   paper: 0.824355   OK
+kappa = 3        p(5/4; F_1)         exact lower bound 0.79721383   paper: 0.797213   OK
+kappa = 5        p(7/6; F_1)         exact lower bound 0.76414981   paper: 0.764149   OK
+kappa = 10       p(12/11; F_1)       exact lower bound 0.72748489   paper: 0.727484   OK
+Montgomery-Taylor p(1; F_1)          exact lower bound 0.67250052   paper: 0.672501   OK (within 2e-5)
+ALL REPRODUCED

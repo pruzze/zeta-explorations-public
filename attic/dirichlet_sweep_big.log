@@ -1,0 +1,6 @@
+numpy-Hurwitz vs mpmath: max relfel = 1.52e-13
+
+   q     L     X   d | per-chi Weil  kollaps  1/(q-2) |  fro/N         n=1-termer   tid
+ 211  7.00  1091  32 |      4.5e-07   0.0097   0.0048 |  1.340               inga   59s
+ 251  7.17  1298  33 |      4.8e-07   0.0562   0.0040 |  1.351                503   84s
+ 307  7.37  1588  34 |      4.7e-07   0.0395   0.0033 |  1.356               1229  126s

@@ -1,0 +1,152 @@
+== provenance (printed, not enforced) ==
+sha256 over      209 files (git ls-files, tracked and untracked-unignored; sha256sum lines, sorted by path): 0f3e45b98b4fd1967a51e48a36114466236ba8ff24a3c7146a0f4973ed4056d6
+
+== the build is up to date with the sources ==
+lake build --no-build Families FamiliesH: All targets up-to-date (9001 jobs).
+
+== textual checks (Families, FamiliesH) ==
+grep: invalid option -- P
+usage: grep [-abcdDEFGHhIiJLlMmnOopqRSsUVvwXxZz] [-A num] [-B num] [-C[num]]
+	[-e pattern] [-f file] [--binary-files=value] [--color=when]
+	[--context[=num]] [--directories=action] [--label] [--line-buffered]
+	[--null] [pattern] [file ...]
+native_decide: none
+axiom declarations: none
+sorry/admit (outside comments and strings; Families, FamiliesH, scripts): none
+
+######## Families: Theorem 1.1 (Families.thmMain) ########
+== 1. Global scan of the Families.* modules ==
+declarations scanned (non-internal): 2488
+`axiom` declarations: none
+axioms other than propext / Classical.choice / Quot.sound / sorryAx (incl. Lean.ofReduceBool = native_decide, Lean.trustCompiler): none
+sorry roots (own body is `sorry`), 0: —
+declarations depending on sorryAx only transitively, 0: —
+
+== 2. Targets ==
+| declaration | TeX / role | class | sorry | standard axioms | (b) hypotheses in type | (a) statements in type |
+|---|---|---|---|---|---|---|
+| lemOmega_ac | lem:Omega (a),(c) | (a) | none | propext, Classical.choice, Quot.sound | — | lemOmega_ac_Statement |
+| lemOmega_d | lem:Omega (d) | (a) | none | propext, Classical.choice, Quot.sound | — | lemOmega_d_Statement |
+| lemOmega_e | lem:Omega (e) | (a) | none | propext, Classical.choice, Quot.sound | — | lemOmega_e_Statement |
+| lemfS | lem:fS | (a) | none | propext, Classical.choice, Quot.sound | — | lemfS_Statement |
+| lemDual | lem:dual | (a) | none | propext, Classical.choice, Quot.sound | — | lemDual_Statement |
+| propCount | prop:count | (a) | none | propext, Classical.choice, Quot.sound | — | propCount_Statement |
+| lemC | lem:C | (a) | none | propext, Classical.choice, Quot.sound | — | lemC_Statement |
+| propSharpLS | prop:sharpLS | (a) | none | propext, Classical.choice, Quot.sound | lemWH_Statement | propSharpLS_Statement |
+| lemCTlimit | lem:CTlimit | (a) | none | propext, Classical.choice, Quot.sound | — | lemCTlimit_Statement |
+| lemB1 | lem:B1 | (a) | none | propext, Classical.choice, Quot.sound | — | lemB1_Statement |
+| eqBMrat | eqB:Mrat | (a) | none | propext, Classical.choice, Quot.sound | — | eqBMrat_Statement |
+| lemB2 | lem:B2 | (a) | none | propext, Classical.choice, Quot.sound | PNT_dlVP | lemB2_Statement |
+| propTIsharp | prop:TIsharp | (a) | none | propext, Classical.choice, Quot.sound | MV_LargeSieve, lemWH_Statement | propTIsharp_Statement |
+| assemblyLimit | §7.3 limit (lem:windows + DCT) | (a) | none | propext, Classical.choice, Quot.sound | — | assemblyLimit_Statement |
+| thmMain_of_parts | glue: (a) statements + MV + Stirling + lem:WH + zero-side conclusion + §5 assembly → thm:main | glue | none | propext, Classical.choice, Quot.sound | MV_LargeSieve, StirlingDigamma, lemWH_Statement, SecondMomentAssembly | propSharpLS_Statement, lemCTlimit_Statement, eqBMrat_Statement, lemB2_Statement, propTIsharp_Statement, assemblyLimit_Statement |
+| thmMain_of_components | glue (bundled form): (a) statements + ClassicalInputs + PortedReductions → thm:main | glue | none | propext, Classical.choice, Quot.sound | ClassicalInputs, PortedReductions | propSharpLS_Statement, lemCTlimit_Statement, eqBMrat_Statement, lemB2_Statement, propTIsharp_Statement, assemblyLimit_Statement |
+| thmMain_of_montgomery | conditional variant: ClassicalInputsReduced (full Montgomery69_Density) → thm:main | glue | none | propext, Classical.choice, Quot.sound | ClassicalInputsReduced | — |
+| thmMain | HEADLINE: thm:main, unconditional (no hypotheses) | glue | none | propext, Classical.choice, Quot.sound | — | — |
+| Ported.Zero.propZero_unconditional | zero side, unconditional: prop:zero ∧ lem:RvM (lower) | glue | none | propext, Classical.choice, Quot.sound | — | — |
+| Hyp.Montgomery.Montgomery69_Density_upTo_proof | Montgomery 1969, q-aspect range T' ≤ Q^A | glue | none | propext, Classical.choice, Quot.sound | — | — |
+| assembly_fixed | glue helper: prop:zero + prop:second at fixed data | glue | none | propext, Classical.choice, Quot.sound | — | — |
+| CTp_ge_one | glue helper: C_T^+ ≥ 1 | glue | none | propext, Classical.choice, Quot.sound | lemWH_Statement | propSharpLS_Statement |
+| bandLS_of_MV | glue helper: band constant from eq:MVLS | glue | none | propext, Classical.choice, Quot.sound | MV_LargeSieve, lemWH_Statement | — |
+| bandProfile_spec | glue helper: the smooth profile C̃_ε | glue | none | propext, Classical.choice, Quot.sound | — | — |
+
+== 2b. Stated only (Prop definition), not proved ==
+| definition | TeX | status | depends on sorryAx | proof constant |
+|---|---|---|---|---|
+| thmConditional_Statement | thm:conditional | stated only (Prop definition), not proved | no | none |
+| thmGauss_Statement | thm:gauss (Theorem 1.2) | stated only (Prop definition), not proved | no | none |
+| thmFixed_Statement | thm:fixed (Theorem 1.3) | stated only (Prop definition), not proved | no | none |
+| lemA_Statement | lem:A | stated only (Prop definition), not proved | no | none |
+| lemHarm_Statement | lem:harm | stated only (Prop definition), not proved | no | none |
+| lemRwlog_Statement | lem:Rwlog | stated only (Prop definition), not proved | no | none |
+| lemRwlog_numeric_Statement | lem:Rwlog (numeric) | stated only (Prop definition), not proved | no | none |
+| lemWH_ratio_Statement | lem:WH (ratio) | stated only (Prop definition), not proved | no | none |
+| propTI_Statement | prop:TI | stated only (Prop definition), not proved | no | none |
+| propCTfixed_Statement | prop:CTfixed | stated only (Prop definition), not proved | no | none |
+
+== 3. Named hypotheses (b): definitions, must not depend on sorryAx ==
+MV_LargeSieve [classical]: axioms propext, Classical.choice, Quot.sound
+Montgomery69_Density [classical]: axioms propext, Classical.choice, Quot.sound
+PNT_dlVP [classical]: axioms propext, Classical.choice, Quot.sound
+StirlingDigamma [classical]: axioms propext, Classical.choice, Quot.sound
+lemWH_Statement [classical]: axioms propext, Classical.choice, Quot.sound
+ClassicalInputs [classical]: axioms propext, Classical.choice, Quot.sound
+ClassicalInputsReduced [classical]: axioms propext, Classical.choice, Quot.sound
+ZeroSideReduction [ported reduction (paper §4/§5)]: axioms propext, Classical.choice, Quot.sound
+SecondMomentAssembly [ported reduction (paper §4/§5)]: axioms propext, Classical.choice, Quot.sound
+PortedReductions [ported reduction (paper §4/§5)]: axioms —
+PortedReductionsReduced [ported reduction (paper §4/§5)]: axioms propext, Classical.choice, Quot.sound
+
+== 4. Headline hypotheses (must be none) and the bundles of the conditional variants ==
+thmMain hypotheses: none
+thmMain type: thmMain_Statement
+ClassicalInputs fields: MV_LargeSieve, Montgomery69_Density, PNT_dlVP, StirlingDigamma, lemWH_Statement
+ClassicalInputsReduced fields: Montgomery69_Density
+PortedReductions fields: ZeroSideReduction, SecondMomentAssembly
+PortedReductionsReduced fields: SecondMomentAssembly
+
+Families sorry roots: none
+stated-only results: 10 Prop definitions, no proof constants, no sorryAx
+== regression against scripts/PrintAxioms.baseline.txt ==
+all       77 baseline lines reproduced unchanged
+PrintAxioms: 131 declarations, none depends on sorryAx
+thmMain axioms: propext, Classical.choice, Quot.sound
+
+######## FamiliesH: Theorem 1.4(a) (Families.Hybrid.thmH) ########
+== 1. Global scan of the FamiliesH.* modules ==
+declarations scanned (non-internal): 567
+`axiom` declarations: none
+axioms other than propext / Classical.choice / Quot.sound / sorryAx: none
+sorry roots (own body is `sorry`), 0: —
+declarations depending on sorryAx only transitively, 0: —
+
+== 2. Glue and statement checks (must not depend on sorryAx) ==
+glue thmH_of_parts: ok [propext, Classical.choice, Quot.sound] — glue: components → Theorem 1.4(a)
+glue thmHcell_of_parts: ok [propext, Classical.choice, Quot.sound] — glue: components → one-cell theorem (§9.4)
+glue thmH_of_cells: ok [propext, Classical.choice, Quot.sound] — glue: one-cell theorem + lem:Mbeta → height-dependent target (§9.4)
+glue assembly_fixedH: ok [propext, Classical.choice, Quot.sound] — glue helper: prop:zeroH + prop:secondH at fixed data
+glue bandLSH_of_MV: ok [propext, Classical.choice, Quot.sound] — glue helper: band constant, intervals anywhere
+glue betaK_ratio_le: ok [propext, Classical.choice, Quot.sound] — glue helper: β(a)/β(b) − 1 ≤ (b−a)/2
+glue pB_two: ok [propext, Classical.choice, Quot.sound] — check: pB 2 C = Families.pC C
+glue admissibleB_two_iff: ok [propext, Classical.choice, Quot.sound] — check: admissible class at β = 2
+glue kappaT_rpow: ok [propext, Classical.choice, Quot.sound] — check: κ_T(Q^κ) = κ
+glue thmMain_of_thmH: ok [propext, Classical.choice, Quot.sound] — check: lem:Mbeta + thmH ⇒ Families.thmMain_Statement
+
+== 3. Headline ==
+thmH hypotheses: none
+thmH type: thmH_Statement
+thmH axioms: propext, Classical.choice, Quot.sound
+
+FamiliesH sorry roots: none (all 15 components proved: packages V, F, Z, S and TS)
+glue and statement checks: sorry-free
+== regression against scripts/PrintAxiomsH.baseline.txt ==
+all       51 baseline lines reproduced unchanged
+PrintAxiomsH: 51 declarations, none depends on sorryAx
+thmH axioms (#print axioms): propext, Classical.choice, Quot.sound
+
+######## statement pin (both headlines) ########
+statement pin: 31 declarations, identical to scripts/Statements.baseline.txt
+
+######## non-vacuity checks (scripts/NonVacuity.lean) ########
+'Families.NonVacuity.weights_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Families.NonVacuity.heights_main_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Families.NonVacuity.heights_hybrid_eventually_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Families.NonVacuity.Nfam_pos_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Families.NonVacuity.Nfam_pos_hybrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Families.NonVacuity.thmMain_ratio_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Families.NonVacuity.thmMain_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Families.NonVacuity.thmMain_ratio_numeric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Families.NonVacuity.thmH_ratio_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Families.NonVacuity.thmH_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Families.NonVacuity.Qf_FC1_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Families.NonVacuity.pB_class_bddBelow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Families.NonVacuity.pB_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Families.NonVacuity.betaK_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Families.NonVacuity.betaK_kappaT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Families.NonVacuity.kappaT_at_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Families.NonVacuity.concrete_kappa2' depends on axioms: [propext, Classical.choice, Quot.sound]
+non-vacuity: 17 theorems, each with axioms among propext, Classical.choice, Quot.sound
+
+thmMain, thmH: no hypotheses; axioms propext, Classical.choice, Quot.sound; statements match the pin
+non-vacuity: N > 0 eventually (uniformly in T), ratio forms, nonempty height ranges, weights exist
+AUDIT PASSED

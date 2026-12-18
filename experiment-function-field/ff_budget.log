@@ -1,0 +1,43 @@
+ff_budget: measured max suppression S* = -log max_{tail}|W| vs
+  Jensen cap  S <= B/m  and blind-strip demand S = L/4 = N log(q)/4
+  analytic budget constant B(w') = 9*2pi(1+log2) + 6pi*log2*w' = 95.75 + 13.07*w'
+
+-- class A (article window class: plateau + monotone ramps), w'=2 --
+   N  D0/pi      m       S*  cap B/m    S*.m  L/4 q=2  L/4 q=3  L/4 q=5 feas(q2,q3,q5)
+  32   0.25  4.712   -0.272    25.86   -1.28     5.55     8.79    12.88  n,n,n
+  32   0.50  3.142    0.879    38.79    2.76     5.55     8.79    12.88  n,n,n
+  32   0.75  1.571    2.660    77.59    4.18     5.55     8.79    12.88  n,n,n
+  64   0.25  4.712   -0.448    25.86   -2.11    11.09    17.58    25.75  n,n,n
+  64   0.50  3.142    0.880    38.79    2.77    11.09    17.58    25.75  n,n,n
+  64   0.75  1.571    2.566    77.59    4.03    11.09    17.58    25.75  n,n,n
+ 128   0.25  4.712   -0.534    25.86   -2.52    22.18    35.16    51.50  n,n,n
+ 128   0.50  3.142    0.878    38.79    2.76    22.18    35.16    51.50  n,n,n
+ 128   0.75  1.571    2.528    77.59    3.97    22.18    35.16    51.50  n,n,n
+ 256   0.25  4.712   -0.582    25.86   -2.74    44.36    70.31   103.00  n,n,n
+ 256   0.50  3.142    0.865    38.79    2.72    44.36    70.31   103.00  n,n,n
+ 256   0.75  1.571    2.511    77.59    3.94    44.36    70.31   103.00  n,n,n
+
+-- class A, ramp-width sweep at N=128, D0 = pi/2 --
+  w'=1: S* = 0.030   cap = 34.64   S*.m = 0.10   realized budget int = 5.79
+  w'=2: S* = 0.878   cap = 38.79   S*.m = 2.76   realized budget int = 6.24
+  w'=4: S* = 2.722   cap = 47.11   S*.m = 8.55   realized budget int = 12.91
+  w'=8: S* = 6.340   cap = 63.75   S*.m = 19.92   realized budget int = 26.15
+
+-- class B (0<=w<=1 free, one pinned cell near top), w'=2 --
+  N=32: S* = 4.152   cap = 70.70   S*.m = 13.04
+  N=64: S* = 4.485   cap = 83.18   S*.m = 14.09
+  N=128: S* = 4.656   cap = 95.65   S*.m = 14.63
+  N=256: S* = 4.699   cap = 108.13   S*.m = 14.76
+
+-- class C (w in [-1,1], leading coefficient w_N = 1), D0 = pi/2 --
+  N=32: S* = 0.904   cap ((2pi-m)/m)logN = 3.47   S*/log N = 0.261
+  N=64: S* = 0.943   cap ((2pi-m)/m)logN = 4.16   S*/log N = 0.227
+  N=128: S* = 0.967   cap ((2pi-m)/m)logN = 4.85   S*/log N = 0.199
+  N=256: S* = 0.953   cap ((2pi-m)/m)logN = 5.55   S*/log N = 0.172
+
+-- feasibility frontier: largest N with S*(N) >= N log(q)/4, class A, w'=2, D0 = pi/2 (bisection over the N grid) --
+  q=2: last feasible N on grid = None   (demand slope log(q)/4 = 0.1733 per unit N)
+  q=3: last feasible N on grid = None   (demand slope log(q)/4 = 0.2747 per unit N)
+  q=5: last feasible N on grid = None   (demand slope log(q)/4 = 0.4024 per unit N)
+
+done.

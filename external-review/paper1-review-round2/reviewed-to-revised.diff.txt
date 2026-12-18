@@ -1,0 +1,449 @@
+diff --git a/after-grh/paper1/cgg-family.tex b/after-grh/paper1/cgg-family.tex
+index d1ce634..cbef3ac 100644
+--- a/after-grh/paper1/cgg-family.tex
++++ b/after-grh/paper1/cgg-family.tex
+@@ -67,10 +67,11 @@ $q^\theta$ for every fixed $\theta<\frac12$. The average over the
+ characters turns the sums involving the von Mangoldt function into
+ sums twisted by additive characters to moduli at most $q^\theta$, whose
+ main terms come from the principal characters and whose remainders are
+-bounded pointwise under the generalised Riemann hypothesis. The proof
+-uses the generalised Riemann hypothesis for Dirichlet $L$-functions,
+-which holds by a Lean~4 proof released in November 2026 and accepted
+-by several independent proof checkers.
++bounded pointwise under the generalised Riemann hypothesis. The argument
++assumes the generalised Riemann hypothesis for Dirichlet
++$L$-functions, which holds by a Lean~4 proof released in November 2026
++and accepted by several independent proof checkers; the bound
++therefore holds without hypothesis.
+ \end{abstract}
+ \maketitle
+ 
+@@ -84,6 +85,7 @@ $0<\beta<1$ and $|\gamma|\le T$, counted with multiplicity, and
+ $N_s(T,\chi)$ the number of those that are simple.
+ 
+ \begin{theorem}\label{thm:main}
++Assume the generalised Riemann hypothesis for Dirichlet $L$-functions.
+ Fix $A\ge1$ and $\varepsilon_0>0$. As $q\to\infty$ through the primes,
+ \[
+ \sum_{\chi\ne\chi_0}N_s(T,\chi)\ \ge\ \Big(\frac{19}{27}-o(1)\Big)
+@@ -99,23 +101,37 @@ Theorem~\ref{thm:prop}, which gives the proportion
+ $C_s(\theta,P)$ of \eqref{eq:Cs} for a mollifier of length $q^\theta$,
+ $\theta<\frac12$, with taper $P$.
+ 
+-The proof uses three forms of the generalised Riemann hypothesis:
+-that the zeros of $L(s,\chi)$ in $0<\Re s<1$ have real part
+-$\frac12$, for the characters $\chi$ modulo $q$
+-(Lemma~\ref{lem:CS} only); that $L(s,\psi)\ne0$ for $\Re s>\frac12$,
+-for the primitive characters $\psi$ of conductor at most $q^\theta$
+-(Section~\ref{sec:nonprincipal}); and the Riemann hypothesis for
+-$\zeta$ (Sections~\ref{sec:principal} and~\ref{sec:cont}). All three
+-hold by a theorem of a Lean~4 development released on 20 November
+-2026 \cite{LeanRelease}, whose proof has been accepted by several
+-independent proof checkers \cite{Sutherland}; the Riemann hypothesis
+-is its case of modulus~$1$. Section~\ref{sec:prov} states that
+-theorem and its relation to $L(s,\chi)$.
++Here the generalised Riemann hypothesis means that, for every
++primitive Dirichlet character $\chi$, including the character modulo $1$ (for
++which $L(s,\chi)=\zeta(s)$), every zero of $L(s,\chi)$ with
++$0<\Re s<1$ has real part $\frac12$. The proof uses three cases of it:
++for the characters $\chi$ modulo $q$ (Lemma~\ref{lem:CS} only); for
++the primitive characters $\psi$ of conductor at most $q^\theta$, in the
++form $L(s,\psi)\ne0$ for $\Re s>\frac12$, with the non-vanishing of
++$L(s,\psi)$ on $\Re s\ge1$ (Section~\ref{sec:nonprincipal}); and the
++Riemann hypothesis for $\zeta$ (Sections~\ref{sec:principal}
++and~\ref{sec:cont}).
++
++\begin{corollary}\label{cor:uncond}
++The conclusion of Theorem~\ref{thm:main} holds without hypothesis.
++\end{corollary}
++
++\begin{proof}
++The hypothesis of Theorem~\ref{thm:main} is the theorem
++\texttt{LFunction\_eq\_zero\_re} of a Lean~4 development released on
++20 November 2026 \cite{LeanRelease}, whose proof has been accepted by
++several independent proof checkers \cite{Sutherland};
++Section~\ref{sec:prov} states that theorem and its relation to
++$L(s,\chi)$ and $\zeta(s)$.
++\end{proof}
+ 
+ Conrey, Ghosh and Gonek \cite{CGG} proved that at least $\frac{19}{27}$
+ of the zeros of $\zeta(s)$ are simple, assuming the Riemann hypothesis
+ and the generalised Lindel\"of hypothesis; Bui and Heath-Brown
+-\cite{BHB} removed the second hypothesis. Under the generalised
++\cite{BHB} removed the second hypothesis. For $\zeta$, Xu
++\cite[Theorem~1]{Xu} reports $0.7127406684$ under the Riemann
++hypothesis, combining the mollified moments with a local multiplicity
++test; that preprint was not checked for this paper. Under the generalised
+ Riemann hypothesis the error terms of the discrete sums are handled by
+ Perron's formula and a shift to $\Re s=\frac12+\varepsilon$
+ \cite[p.~509]{CGG}, \cite[p.~3]{BHB}. We follow their scheme. Three features are specific
+@@ -129,9 +145,10 @@ in place of the sharp cutoff $n\le kT/2\pi$ of \cite[(5.4)]{CGG}
+ (Proposition~\ref{prop:exact}); the principal characters modulo the
+ divisors of $k$ give the main terms of \cite[Section~8]{CGG}, and the
+ other characters are bounded pointwise. Third, the mollified moments
+-of $L(\frac12+it,\chi)$ and $L'(\frac12+it,\chi)$ are evaluated
+-uniformly for $|t|\le q$, with all off-diagonal terms bounded
+-trivially. Both the discrete and the continuous sums require
++of $L(\frac12+it,\chi)$ and $L'(\frac12+it,\chi)$ are evaluated with
++an additive error term uniformly for $|t|\le q$, which is smaller than
++the main term for $|t|\le q^{1-2\theta-\varepsilon}$, with all
++off-diagonal terms bounded trivially. Both the discrete and the continuous sums require
+ $\theta<\frac12$.
+ 
+ \begin{remark}[Related results]\label{rem:known}
+@@ -149,14 +166,20 @@ $T=(\log q)^{2+\varepsilon}$ without hypothesis
+ $|f(\gamma)|^2$ with $f$ a fixed band-limited function, so that the
+ height does not grow with $q$, and obtains $\frac23-o_f(1)$ under the
+ generalised Riemann hypothesis \cite[Corollary~2]{Liu} and
+-$\frac{11}{12}-o_f(1)$ under an additional conjecture of
+-Hardy--Littlewood type \cite[Corollary~5]{Liu}. Pearce-Crump
++$\frac{11}{12}-o_f(1)$ under the generalised Riemann hypothesis and a
++smoothed Hardy--Littlewood conjecture for prime pairs, with error
++$O(x^{1/2+\eta})$ uniformly in the shift
++\cite[Theorem~4 and Corollary~5]{Liu}. Dickinson
++\cite[Corollary~1.1]{Dick} proves without hypothesis that at least
++$0.382$ of the zeros of the $L(s,\chi)$, $\chi$ primitive modulo any
++$q$, with $0<\gamma<T$, are simple and on the critical line, as
++$qT\to\infty$ with $T\gg q^\varepsilon$. Pearce-Crump
+ \cite[Section~8]{PC} proposes a Cauchy--Schwarz inequality over all
+ pairs $(\chi,\rho)$ with mollifiers as an open question.
+ % CITE-CHECK: theorem numbers of [Liu] and [PC, Section 8] are from
+ % prior-art-paper1-2026-12-06.md (statements read there).
+ 
+-(b) \emph{The bandwidth-one ceiling.} Kim \cite[Corollary~A.2]{Kim}
++(b) \emph{The pair-correlation route.} Kim \cite[Corollary~A.2]{Kim}
+ proves $\widehat h(0)+\int_{-1}^1|u|\widehat h(u)\dd u\ge
+ 1.3200964\,h(0)$ for every even, continuous, non-negative, integrable
+ $h$ with $\widehat h(u)\le0$ for $|u|\ge1$. For $f$ and $r$ as in
+@@ -193,7 +216,11 @@ second moment of $L(\frac12+\alpha,\chi)L(\frac12+\beta,\cb)$ twisted
+ by a Dirichlet polynomial of length up to $q^{51/101}$, for shifts with
+ imaginary part $O(\log q)$, and Lin
+ \cite{Lin} the parity-resolved moment with a M\"obius mollifier of
+-length $q^\kappa$, $\kappa<\frac{27}{53}$, at heights up to $C\log q$.
++length $q^\kappa$, $\kappa<\frac{27}{53}$, at heights up to $C\log q$;
++Dickinson \cite[Theorems~1.2 and~1.3]{Dick} evaluates the twisted second
++moment integrated over $T\le t\le2T$, for every modulus $q$, with a Dirichlet polynomial of length
++$(qT)^\kappa$, $\kappa<\frac12+\frac1{66}$ ($\kappa<\frac12+\frac5{128}$
++for a M\"obius mollifier), at heights $T\gg q^\varepsilon$.
+ Theorem~\ref{thm:twisted} has the length $q^\theta$, $\theta<\frac12$,
+ uniformly for $|t|\le q$, which covers the heights up to
+ $(\log q)^A$ needed here.
+@@ -403,8 +430,9 @@ $c\pm iU_j$, and $j\to\infty$, give
+ 
+ \emph{First identity.} On $\Re s=c$, $G_1$ is the integrand of
+ $R_1(\chi)$. The substitution $s\mapsto1-s$ maps the line $\Re s=1-c$
+-onto $\Re s=c$ with the upward orientation preserved, and by the
+-second form $G_1(1-s)=(L'/L)(s,\cb)X(1-s,\chi)L'(s,\cb)M(1-s,\chi)
++onto $\Re s=c$ and reverses its orientation, which with
++$\dd s\mapsto-\dd s$ gives $\int_{(1-c)}G_1(s)\dd s=\int_{(c)}G_1(1-s)\dd s$;
++by the second form $G_1(1-s)=(L'/L)(s,\cb)X(1-s,\chi)L'(s,\cb)M(1-s,\chi)
+ \wt(1-s)$ is the integrand of $I_1(\cb)$. With
+ $Z_1:=-\delta_{\kappa0}\Res_{s=1}G_1$, \eqref{eq:G1} is the first
+ identity. Near $s=1$ (even $\chi$), $\ell^2=(s-1)^{-2}+2a_0(s-1)^{-1}
+@@ -569,9 +597,10 @@ $|(\epsilon-2\pi i)^{s-z}|\le(2\pi)^{c'-x}e^{\pi(\tau-t)_+/2}$ for
+ $s=c'+i\tau$, $z=x+it$, uniformly in $\epsilon\in(0,1]$. By
+ Lemma~\ref{lem:gamma}, $|\Gamma(z-s)|\le\sqrt2\Gamma(x-c')(1+2|t-\tau|)
+ e^{-\pi|t-\tau|/2}$ and $|\Gamma(c'+i\tau)|e^{\pi\tau/2}\le
+-\sqrt2\Gamma(c')(1+2|\tau|)$ (if $c'>\frac32$ use the functional
+-equation of $\Gamma$), so the integrand is dominated by a constant
+-times $(1+2|\tau|)(1+2|t-\tau|)w(\tau)$, and the limit may be taken
++\sqrt2\Gamma(c')(1+2|\tau|)$ for $c'\le\frac32$ (for $c'>\frac32$ the
++functional equation of $\Gamma$ gives a polynomial in $1+|\tau|$ of
++degree depending on $c'$), so the integrand is dominated by a constant
++times such a polynomial times $(1+2|t-\tau|)w(\tau)$, and the limit may be taken
+ inside: $(\epsilon-2\pi i)^{s-z}\to(2\pi)^{s-z}e^{-i\pi(s-z)/2}$. This
+ is the formula. For $\Wh_-$ the phases are conjugate. At $z=1$ and
+ $c'=\frac12$, $\Gamma(s)\Gamma(1-s)=\pi/\sin\pi s$, and at
+@@ -944,11 +973,12 @@ $|s-(2+it_0)|\le\frac32-\delta$, on which $\Re\log L\le2\log X_0$
+ ($X_0:=K(|t_0|+3)$), gives $|\log L(s,\psi)|\le(7/\delta)\log X_0$ on
+ $|s-(2+it_0)|\le\frac32-2\delta$, $0<\delta\le\frac14$. Apply Hadamard's
+ three-circles theorem to $\log L$ on the circles of radii
+-$\frac\epsilon4\le r_2\le\frac12$ about $1+\frac\epsilon2+it$, with
+-$\delta=\frac\epsilon4$: on the inner circle $|\log L|\le
+-\log(5/\epsilon)$, on the outer one $|\log L|\le(28/\epsilon)\log X$,
+-and every $s$ with $\frac12+\epsilon\le\sigma\le1+\frac\epsilon4$ lies
+-on the circle with $r_2=1+\frac\epsilon2-\sigma$. This gives
++$\epsilon/4\le r_2\le1/2$ about $1+\epsilon/2+it$, with
++$\delta=\epsilon/4$: the inner circle lies in $\sigma\ge1+\epsilon/4$,
++where $|\log L|\le\log(5/\epsilon)$; the outer one lies in
++$\sigma\ge\frac12+\epsilon/2$, where $|\log L|\le(28/\epsilon)\log X$;
++and every $s$ with $\frac12+\epsilon\le\sigma\le1+\epsilon/4$ lies
++on the circle with $r_2=1+\epsilon/2-\sigma$. This gives
+ $|\log L(s,\psi)|\le C(\epsilon)(\log X)^{1-\eta(\epsilon)}$ with
+ $\eta(\epsilon):=\log\frac1{1-\epsilon}/\log\frac2\epsilon$, for
+ $\sigma\ge\frac12+\epsilon$, and $C(\epsilon)u^{1-\eta}\le\epsilon u+
+@@ -1285,18 +1315,37 @@ Assume the Riemann hypothesis and $L\ge40$. For $i\ge0$,
+ \end{lemma}
+ 
+ \begin{proof}
+-Take $s$ on $|x|=r_1:=1/4L$ in \eqref{eq:D2int}. With $\Re w=1$ fixed,
+-move the $w'$-line to $\Re w'=-\frac1{20}$; only $w'=0$ is crossed (the
+-pole of $\zeta(1+w+w')$ is at $\Re w'=-1$, $1/\zeta(s+w')$ is
+-holomorphic by the Riemann hypothesis, and $A^{(2)}$ is analytic on
+-$\mathcal R$), and the new line contributes $O(y^{-1/20}L^C)$ by the
++Take $s$ on $|x|=r_1:=1/4L$ in \eqref{eq:D2int}, and write the
++$\alpha,\beta,\gamma$-derivatives as Cauchy integrals on circles of
++radius $r_4:=1/8L$, which keeps the pole $\alpha=-x$ of
++$\zeta(s+\alpha)$ outside. With $\Re w=1$ fixed, move the $w'$-line to
++$\Re w'=-\frac1{20}$; only $w'=0$ is crossed (the pole of
++$\zeta(1+w+w')$ is at $\Re w'=-1$, $1/\zeta(s+w')$ is holomorphic by
++the Riemann hypothesis, and $A^{(2)}$ is analytic on $\mathcal R$).
++The residue at $w'=0$ is a meromorphic function of $w$ whose only
++poles in $-\frac1{20}\le\Re w\le1$ are $w=0$ and $w=x$ (the
++$w'$-derivatives of $\zeta(1+w+w')$ and $1/\zeta(s+w')$ at $w'=0$ are
++$\zeta^{(k)}(1+w)$ and $(1/\zeta)^{(k)}(s)$). Move the $w$-line to
++$\Re w=-\frac1{20}$ in it, and write the two residues as an integral
++over $|w|=r_2:=1/2L$. Both on $|w|=r_2$ and on $\Re w=-\frac1{20}$ one
++has $|w|>r_3:=1/4L$, so there the residue at $w'=0$ equals the
++integral over $|w'|=r_3$, the pole $w'=-w$ of $\zeta(1+w+w')$ lying
++outside that circle. In the term with $\Re w'=-\frac1{20}$ move the
++$w$-line to $\Re w=-\frac1{20}$ as well; this crosses $w=0$, $w=x$ and
++the pole $w=-w'$ of $\zeta(1+w+w')$. Every resulting term except the
++last has $|y^{w+w'}|\ll y^{-1/20}$ and is $O(qy^{-1/20}L^C)$, by the
+ convexity bound for $\zeta$ on $\Re\ge0.85$ and
+-Lemma~\ref{lem:zetaRH}. Write the $\alpha,\beta,\gamma$-derivatives as
+-Cauchy integrals on circles of radius $r_4:=1/8L$, which keeps the
+-poles $\alpha=-x$, $\alpha=-w$ outside. Then move the $w$-line to
+-$\Re w=-\frac1{20}$, crossing $w=0$ and $w=x$, both inside $|w|=r_2:=
+-1/2L$; the $w'$-residue is a circle $|w'|=r_3:=1/4L<r_2$, so $w'=-w$
+-stays outside. Thus, up to $O(qy^{-1/20}L^C)$, the residue is an
++Lemma~\ref{lem:zetaRH}. The residue at $w=-w'$ carries no power of $y$. In it, the factors of
++$Z^{(2)}A^{(2)}$ other than $\zeta(s+\alpha)\zeta(s+\beta)
++\zeta(s+\gamma)/\zeta(s)$ are $\ll(|w'|+3)^{1/10}$ uniformly on the
++circles, since $\Re(1-w')=\frac{21}{20}$ and $\Re(s+w')\ge\frac{9}{10}$
++(Lemma~\ref{lem:zetaRH}), and on $|x|=r_1$, $|\alpha|=|\beta|=|\gamma|
++=r_4$ the remaining quotient is $\ll L^2$; with the factor $r_4^{-3}$
++of the Cauchy integrals, $|x|^i=r_1^i$, $|q^s|\le e^{1/4}q$, the length $2\pi r_1$ of
++the $x$-circle, $(\log y)^{-i'-j}\le(\theta L)^{-2}$ (as $i',j\ge1$)
++and $\int_{(-1/20)}(|w'|+3)^{1/10}|w'|^{-i'-j-2}|\dd w'|<\infty$, this
++residue contributes $O_{\theta,P}(qL^{2-i})$, which is within
++$O(qL^{\nu-i})$. Thus, up to these errors, the residue is an
+ iterated integral over $|x|=r_1$, $|w|=r_2$, $|w'|=r_3$ and
+ $|\alpha|=|\beta|=|\gamma|=r_4$. On these circles every argument $z$
+ of a factor $\zeta(1+z)$ of the numerator has $1/8L\le|z|\le1/L$ and
+@@ -1533,9 +1582,15 @@ $\mathcal B:=\mathcal Z(z+w)A/(\mathcal Z(\xi+z)\mathcal Z(\eta+w))$ and
+ $\mathcal Z(s):=s\zeta(1+s)$, which is entire and zero-free on
+ $|s|\le\frac12$; $\mathcal B$ is holomorphic near $0$ with
+ $\mathcal B(0)=1$. With $r:=1/\log y$ the double residue equals the
+-integral over $|w|=r$, $|z|=2r$ up to
+-$\Res_{w=0}\Res_{z=-w}=O((\log y)^{-2})$, and replacing $\mathcal B$ by
+-$1$ costs $O(r^2)$. In the remaining integral write
++integral over $|w|=r$, $|z|=2r$ minus $\Res_{w=0}\Res_{z=-w}$. The
++inner residue is $(\xi-w)(\eta+w)\mathcal B(\xi,\eta,-w,w)\widehat
++P(-w)\widehat P(w)$. With $\mathcal B$ replaced by $1$ it is a linear
++combination of the powers $w^{-n}$, $n\ge2$, since $\widehat P$
++contains only the powers $z^{-j-1}$, $j\ge1$; so its residue at $w=0$
++vanishes. On $|w|=r$ one has $\mathcal B-1=O(r)$,
++$|(\xi-w)(\eta+w)|\ll r^2$ and $|\widehat P(\pm w)|\ll\log y$, so
++$\Res_{w=0}\Res_{z=-w}=O(r^2)$. Likewise, replacing $\mathcal B$ by
++$1$ in the integral costs $O(r^2)$. In the remaining integral write
+ $1/(z+w)=\log y\int_0^1y^{-(z+w)x}\dd x+y^{-(z+w)}/(z+w)$. The second
+ part vanishes, because $(\xi+z)\widehat P(z)/(z+w)$ is $O(z^{-2})$ at
+ infinity and has all its poles inside $|z|=2r$. The first part
+@@ -1598,8 +1653,17 @@ $\mathcal X_\kappa\ll1$ (Lemma~\ref{lem:stirling}(c)).
+ 
+ \emph{Diagonal.} Write $g=(h,k)$, $h=gh'$, $k=gk'$. Then $mh=nk$ if and
+ only if $m=k'l$, $n=h'l$ with $l\ge1$, and then
+-$m^{-it}n^{it}h^{-it}k^{it}=1$. Inserting the integral for
+-$\mathcal V_\kappa$ and summing over $l$,
++$m^{-it}n^{it}h^{-it}k^{it}=1$. Since $h',k'\le y<q$, the terms with
++$q\mid mn$ are those with $q\mid l$, and they vanish. Restore them: for
++$l=ql_1$ one has $mn/q\ge ql_1^2$ and $1+|t|\le1+q$, so
++$|\mathcal V_\kappa(mn/q)|\ll(1+l_1^2/2)^{-3}$ by
++Lemma~\ref{lem:stirling}, and
++$|m^{-s_1}n^{-s_2}|\ll_{C_0}(mn)^{-1/2}l_1^{1/2}\le q^{-1}l_1^{-1/2}$ for
++$|\alpha|,|\beta|\le C_0/L$ and $L\ge4C_0$; with the factor $(hk)^{-1/2}$ of the
++mollifiers, the restored terms are $\ll q^{-1}\sum_{h,k\le y}
++(hk)^{-1/2}\ll y/q$ in each of the two sums, which after the factor $\frac{q-1}2$ is within the error term
++below. Inserting the integral for $\mathcal V_\kappa$ and summing over
++all $l\ge1$,
+ \[
+ D_\kappa:=\frac1{2\pi i}\int_{(1)}g_\kappa(u;\alpha,\beta,t)G(u)
+ \Big(\frac q\pi\Big)^u\zeta(1+\alpha+\beta+2u)S(\beta+u,\alpha+u)
+@@ -1628,6 +1692,9 @@ $\zeta(\frac12+\alpha+\beta+2iv)\ll(1+|v|)^{1/2}$, and
+ $S\ll y^\epsilon(1+|v|)^\epsilon$ by Lemma~\ref{lem:Ssum}(b); so the two
+ remaining integrals are $\ll q^{-1/4}y^\epsilon$. They are holomorphic in
+ $(\alpha,\beta)$, including $\alpha+\beta=0$; hence so is $\cM_\kappa$.
++These bounds do not depend on $\alpha+\beta$, so the identity, proved
++for $\alpha+\beta\ne0$, holds on the whole polydisc by continuity, and
++the remainder $\Phi_\kappa-\frac{q-1}2\cM_\kappa$ is holomorphic there.
+ \end{proof}
+ 
+ For $1\le|t|\le q$ put $\lambda_t:=(1+|\log(|t|/2\pi)|)/L$, and for
+@@ -1711,8 +1778,8 @@ $O(q^{-1})$. On $\mathcal T$, $\lambda_t\ll\log T_2/L$ and $1/|t|\le
+ 2/T_1$. By Lemma~\ref{lem:stirling}(d), $\ell_\kappa(\frac12+it)^j=
+ L_t^j(1+O(1/|t|))$, so by Theorem~\ref{thm:twisted} and
+ Lemma~\ref{lem:Mstar} (with $\partial_\alpha\partial_\beta=L_t^2
+-\partial_a\partial_b$, the error term being differentiated by Cauchy's
+-formula),
++\partial_a\partial_b$, the error term, which is holomorphic, being
++differentiated by Cauchy's formula on circles of radius $1/L$),
+ \begin{align*}
+ \sum_\kappa\ell_\kappa(\tfrac12+it)^3\Phi_\kappa(0,0,t)&=(q-1)L_t^3
+ \big[\cM^*(0,0)+O(\tfrac{\log T_2}L+\tfrac1{T_1})\big]+O(EL^3),\\
+@@ -1900,7 +1967,8 @@ Let $0<\theta\le1$. Among real polynomials $P$ with $P(0)=0$, $P(1)=1$,
+ $C_s(\theta,P)$ is maximal for $P_\theta(x):=-\theta x^2+(1+\theta)x$,
+ and
+ \[
+-C_s(\theta,P_\theta)=\frac{\mathcal A^2}{\mathcal A^2+\mathcal D},\qquad
++C_s(\theta,P_\theta)=\frac{\mathcal A^2}{\mathcal A^2+\mathcal D}
++=1-\frac1{(1+\theta)^3},\qquad
+ \mathcal A:=\frac12+\frac\theta2+\frac{\theta^2}6,\quad
+ \mathcal D:=\frac1{12}+\frac1{12\theta}+\frac\theta{36}.
+ \]
+@@ -1913,18 +1981,22 @@ With $I:=\int P$ and $J:=\int P'^2$, $\lambda=(\frac12+\theta I)^2+
+ For fixed $I$ let $c:=6(I-\frac12)$ and $P_c(x):=-cx^2+(1+c)x$; then
+ $\int P_c=I$, $\int P_c'^2=1+c^2/3$, and $Q:=P-P_c$ has $Q(0)=Q(1)=0$,
+ $\int Q=0$, so $\int P_c'Q'=2c\int Q=0$ and $J=\int P_c'^2+\int Q'^2$.
+-It remains to minimise $f(c):=\mathcal D(c)/\mathcal A(c)^2$ with
+-$\mathcal A(c)=\frac{1+\theta}2+\frac{\theta c}6$ and
+-$\mathcal D(c)=\frac{1+\theta}{12\theta}+\frac{c^2}{36\theta}$. One finds
+-$f'(c)=2(d_2a_0c-a_1d_0)/\mathcal A(c)^3$ with the obvious
+-coefficients, vanishing only at $c=\theta$; on the branch
+-$\mathcal A>0$ this is the minimum, and on the branch $\mathcal A<0$,
+-$f$ exceeds its limit $\theta^{-3}$ at $-\infty$, while
+-$\theta^3f(\theta)\le\frac79<1$. At $\theta=\frac12$,
++It remains to maximise $\mathcal A(c)^2/\mathcal D(c)$, on which
++$C_s=\mathcal A^2/(\mathcal A^2+\mathcal D)$ depends increasingly, with
++$\mathcal A(c)=a_0+a_1c$ and $\mathcal D(c)=d_0+d_2c^2$, where
++$a_0=\frac{1+\theta}2$, $a_1=\frac\theta6$,
++$d_0=\frac{1+\theta}{12\theta}$ and $d_2=\frac1{36\theta}$. By Cauchy's
++inequality, $(a_0+a_1c)^2\le(a_0^2/d_0+a_1^2/d_2)(d_0+d_2c^2)$, with
++equality if and only if $c=a_1d_0/(a_0d_2)=\theta$, and
++$a_0^2/d_0+a_1^2/d_2=3\theta(1+\theta)+\theta^3=(1+\theta)^3-1$. Hence
++$\mathcal A^2/\mathcal D=(1+\theta)^3-1$ at $c=\theta$, where
++$\mathcal A(\theta)=\mathcal A$ and $\mathcal D(\theta)=\mathcal D$,
++and $C_s(\theta,P_\theta)=1-(1+\theta)^{-3}$. At $\theta=\frac12$,
+ $\mathcal A=\frac{19}{24}$, $\lambda=\frac{57}{64}$.
+ \end{proof}
+ 
+ \begin{theorem}\label{thm:prop}
++Assume the generalised Riemann hypothesis for Dirichlet $L$-functions.
+ Fix $\theta\in(0,\frac12)$, $P$ with $P(0)=0$, $P(1)=1$, $A\ge1$ and
+ $\varepsilon_0>0$. Then, as $q\to\infty$, uniformly for
+ $(\log q)^{1/2+\varepsilon_0}\le T\le(\log q)^A$,
+@@ -1938,9 +2010,9 @@ $(\log q)^{1/2+\varepsilon_0}\le T\le(\log q)^A$,
+ Choose $\omega=\omega(q)\to\infty$ with $2\le\omega\le(\log q)^{\varepsilon_0}/3$,
+ and put $T_2:=T$, $T_1:=T/\omega$, $\sigma:=T_1/(3L^{1/2})$. Then
+ $\sigma\ge1$, $T_1=3\sigma L^{1/2}$ and $2T_1\le T_2\le L^A$, so the
+-triple is $A$-admissible. The three forms of the generalised Riemann
+-hypothesis listed in Section~\ref{sec:intro} hold (Section~\ref{sec:prov}),
+-so Corollary~\ref{cor:weighted} applies. Since
++triple is $A$-admissible. The three cases of the generalised Riemann
++hypothesis listed in Section~\ref{sec:intro} follow from the
++hypothesis, so Corollary~\ref{cor:weighted} applies. Since
+ $0<w\le1$,
+ \[
+ \sum_\chi N_s(T,\chi)\ge\sum_\chi\sum_{\rho\text{ simple}}w(\gamma)
+@@ -1990,62 +2062,27 @@ Proposition~\ref{prop:nonprincipal} gives a smaller range of $\theta$.
+ \section{How the results were obtained and checked}\label{sec:prov}
+ 
+ \emph{Method.} The mathematics and the text were produced by Claude
+-(Anthropic) under the author's direction. The working notes are in the
+-directory \texttt{after-grh/} of the project repository. A feasibility
+-note (\texttt{cgg-family-feasibility.md}) set out the architecture:
+-Propositions~\ref{prop:identity} and~\ref{prop:exact} in outline,
+-Lemmas~\ref{lem:B}, \ref{lem:C}, \ref{lem:G}, \ref{lem:CS},
+-\ref{lem:H}, the mass formula in Proposition~\ref{prop:barnes}, and a
+-list of four unproved steps. A separate instance, instructed to refute
+-it (\texttt{cgg-family-verification.md}), found three errors (two in
+-the proof of the evaluation of $\sum_\chi R_1(\chi)$, one in a claim
+-about the smoothing width), two undeclared gaps (a bound for the
+-kernels and the weighted zero count) and eight minor points, and
+-recomputed Lemmas~\ref{lem:B}, \ref{lem:C}, \ref{lem:G}, \ref{lem:H}
+-and the formula of Proposition~\ref{prop:exact}, the last also
+-numerically end to end for $q=5$ and $q=7$. Each of the four steps was
+-then written by one instance and read by another with the same
+-instruction:
+-the contour identity, the weighted zero count, the deduction of
+-Theorem~\ref{thm:prop} and Proposition~\ref{prop:Eprime}
+-(\texttt{g1-residues-and-zero-count.md},
+-\texttt{g1-hostile-check.md}; the identity of
+-Proposition~\ref{prop:identity} was confirmed against sums over the
+-actual zeros of $L(s,\chi)$ modulo $5$, even and odd $\chi$, to eleven
+-digits or more);
+-Section~\ref{sec:kernels} (\texttt{g2a-kernel-mellin-bound.md},
+-\texttt{g2a-hostile-check.md});
+-Section~\ref{sec:nonprincipal} (\texttt{g2c-mollifier-partial-sums.md},
+-\texttt{g2c-hostile-check.md}; the decomposition \eqref{eq:decomp} with
+-the twist was tested numerically in $792$ cases);
+-Section~\ref{sec:principal} and Proposition~\ref{prop:near1}
+-(\texttt{g3-principal-main-term.md}, \texttt{g3-hostile-check.md};
+-Proposition~\ref{prop:Q} was confirmed in exact rational arithmetic by
+-the writer for twelve random $P$, and by the reader in exact arithmetic
+-and by a floating-point contour integration);
+-and Section~\ref{sec:cont} (\texttt{g4-continuous-moments.md},
+-\texttt{g4-hostile-check.md}; Proposition~\ref{prop:afe} was tested at
+-$q=7$, and the constants of Theorem~\ref{thm:cont} were checked in
+-exact arithmetic by the writer for $40$ random $P$ and by the reader
+-for $60$). The readers reported one error, in the remainder
+-of the diagonal in Theorem~\ref{thm:twisted}, which was repaired and
+-the repair checked, and minor points; the minor points are applied in
+-this text: Theorem~\ref{thm:mellin}(iii) is stated on the strip only,
+-Lemma~\ref{lem:V} uses $\Gamma(s+1)=s\Gamma(s)$ for $c'>\frac32$,
+-Proposition~\ref{prop:Anu} has the exponent $5\epsilon$,
+-Proposition~\ref{prop:near1} assumes $T_2\ge e^4$,
+-Proposition~\ref{prop:reduction} uses $\sigma\ge1$ through $\cK$,
+-Proposition~\ref{prop:euler} has $O(q^{-4/5})$, and
+-Lemma~\ref{lem:ratio} has the constant $0.42$. The proof of
+-Lemma~\ref{lem:R1} applies the repair prescribed by the first reader.
+-A further instance, with the same instruction, then read this text as
+-a whole (\texttt{paper1/HOSTILE-READ.md}); it rederived
+-Lemma~\ref{lem:R1} and recomputed the constants of
+-Sections~\ref{sec:kernels} and~\ref{sec:discrete} and
+-Proposition~\ref{prop:Q}, reported two errors of no consequence (a
+-numerical bound for $\Gamma(\frac14)$ and a description of the poles of
+-$\ell_\kappa$) and a sentence of the introduction without support, and
+-these are corrected here. No human specialist has checked the paper.
++(Anthropic) under the author's direction; the author is responsible
++for the statements and the arguments. Each step was written by one
++model instance and read by another instructed to refute it; the errors
++found were repaired and the repairs read again. The identities were
++also tested numerically: Proposition~\ref{prop:identity} against the
++zeros of $L(s,\chi)$ modulo $5$, Proposition~\ref{prop:exact} for
++$q=5$ and $q=7$, the decomposition \eqref{eq:decomp}, and
++Proposition~\ref{prop:afe} at $q=7$; the constants of
++Proposition~\ref{prop:Q} and Theorem~\ref{thm:cont} were checked in
++exact arithmetic for random $P$. A reader of another model family
++(GPT-6.2, OpenAI) then read the whole text; it found that the proof of
++Lemma~\ref{lem:scaling} omitted the residue at $w=-w'$, that the proof
++of Lemma~\ref{lem:Ssum}(a) asserted a cancellation without proof, and
++that the diagonal in the proof of Theorem~\ref{thm:twisted} included
++terms that vanish. These and several minor points are repaired here.
++Agreement between model instances is not independent verification;
++these checks are neither a formal verification nor a review by a
++human. No human specialist has checked the paper. The working notes,
++the scripts and a record of every check and correction are in the
++directory \texttt{after-grh/} of the project repository
++(\texttt{after-grh/paper1/PROVENANCE.md}).
+ 
+ \emph{The search.} On 6 December 2026 the arXiv (searches of titles and
+ abstracts, and the number-theory listings up to the mailing of
+@@ -2069,9 +2106,10 @@ Dirichlet character $\chi$ modulo $N$ and every $s$ with $0<\Re s<1$, if
+ $L(\chi,s)=0$ then $\Re s=\frac12$. Here $L(\chi,s)$ is Mathlib's
+ \texttt{DirichletCharacter.LFunction}, which for non-principal $\chi$ is
+ entire and equals $\sum_n\chi(n)n^{-s}$ for $\Re s>1$; for $N=1$ it is
+-$\zeta(s)$ away from $s=1$. Together with the non-vanishing of
+-$L(s,\chi)$ on $\Re s\ge1$ \cite[Chapters~4 and~14]{Dav}, the theorem
+-gives the three hypotheses listed in Section~\ref{sec:intro}: for the
++$\zeta(s)$ away from $s=1$. With these identifications the theorem is
++the hypothesis of Theorem~\ref{thm:main}, and together with the
++non-vanishing of $L(s,\chi)$ on $\Re s\ge1$ \cite[Chapters~4
++and~14]{Dav} it gives the three cases listed in Section~\ref{sec:intro}: for the
+ characters modulo $q$, for the primitive characters of conductor at
+ most $q^\theta$ (non-vanishing on $\Re s>\frac12$), and, with $N=1$,
+ the Riemann hypothesis. Sutherland \cite{Sutherland} reports that the
+@@ -2119,6 +2157,13 @@ of the Riemann zeta-function}, Proc.\ London Math.\ Soc.\ (3)
+ 3rd ed., revised by H.~L.~Montgomery, Graduate Texts in Mathematics
+ 74, Springer, New York, 2000.
+ 
++\bibitem{Dick} G.~Dickinson, \emph{Zeros of Dirichlet $L$-functions
++near the critical line}, arXiv:2211.06264, version~1, 11 November
++2022.
++% Statements read in the PDF of v1 (6 December 2026, md5 eb225042...):
++% Theorems 1.2-1.4, Corollary 1.1. CITE-CHECK: a journal version
++% (Mathematika 70 (2024)?) was not confirmed.
++
+ \bibitem{DSouza} O.~D'Souza, \emph{Simple zeros on the critical line of
+ primitive Dirichlet $L$-functions on average over moduli $q\le Q$: the
+ killed kernel and the Shell kernel}, release v1.0,

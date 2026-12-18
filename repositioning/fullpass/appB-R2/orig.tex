@@ -1,0 +1,741 @@
+\section{The freestanding family second moment: the R2 decoupling
+lemma}\label{app:decouple}
+
+\emph{Purpose.} Step (R2) of Section~\ref{sec:reduction} needs the
+majorant $\bar B(\tau)^2 := \avg_\chi \nu_\chi(\tau)^2 \ll l^2$ on the
+window. In the earlier drafting that bound was justified through the
+congruence counting inside the proof of Lemma~\ref{lem:offdiag},
+whose weight hypothesis is in turn certified by (R5) out of the same
+\S5 machinery — a possible logical cycle (repository,
+\texttt{proof-audit.md} \S C5). The lemma below proves the majorant
+from character orthogonality, an elementary Chebyshev--Mertens
+diagonal bound and the size relation $X < q/2$ alone. It never
+mentions a congruence class other than $m \equiv n \pmod q$, never
+mentions the weight $\min(T, 2/|\log(m/n)|)$, and mentions the
+classes $m \equiv -n$ and $mn \equiv \pm 1$ only to prove them empty
+resp.\ absent. After the substitution, (R2)'s only remaining upstream
+dependency inside this article is the Gevrey strip bound
+(Lemma~\ref{lem:gevrey}, Appendix~\ref{app:gevrey}), which is
+acyclic. Full derivation, numerics and the \texttt{[UNSURE]}
+register: repository, \texttt{freestanding-l2-lemma.md}.
+
+\emph{B.1 (the object).} For $\tau \in \mathbb R$ and real $X \ge 2$
+put
+\[
+a_n(\tau) := \Lambda(n)\,n^{-1/2 - i\tau}, \qquad
+S_\chi(\tau) := \sum_{n \le X}\Lambda(n)\chi(n)n^{-1/2-i\tau}
+= \sum_{n \le X} a_n(\tau)\chi(n),
+\]
+so that $P_{X,\chi}(\tau) = -\frac1\pi \Re S_\chi(\tau)$ and
+$\nu_{X,\chi} = \mu_{\kappa(\chi)} + P_{X,\chi}$ as in
+Lemma~\ref{lem:trace} (no pole term: $\chi \ne \chi_0$). Write
+$\avg_\chi := (q-2)^{-1}\sum_{\chi \ne \chi_0}$ and $\avg_\chi^{\rm
+even}$, $\avg_\chi^{\rm odd}$ for the averages over the non-principal
+characters of each parity. Two points of reading, recorded because
+they were flagged in review. (a) $\nu_{X,\chi}$ is a real-valued
+real-analytic \emph{function}, not a zero-counting measure; the
+differential notation $d\nu_{X,\chi}(\tau)$, $dP_{X,\chi}(\tau)$ in
+Lemma~\ref{lem:trace} is shorthand for $\nu_{X,\chi}(\tau)\,d\tau$,
+and $\nu_\chi(\tau)^2$ is an honest pointwise square — no smoothed
+surrogate is needed and none is introduced. (b) There is no smoothing
+weight on the prime sum: the sharp cutoff $n \le X = \e^{L}$ is
+\emph{exact}, not an approximation, because $\operatorname{supp}
+\varphi \subset [-L/2, L/2]$ forces the Weil kernel to be supported in
+$[-L, L]$, so every $n > X$ simply does not occur. The Gevrey object
+of this paper is the window $\varphi$, which enters $K$ and the
+envelope $\psi$, not the Dirichlet polynomial. Finally $\nu$ is
+unnormalised: $\bar B$ lives on the same scale as the per-character
+bound $|\nu_\chi| \le B \approx l + 4\sqrt X$ of (R2).
+
+\emph{B.2 (statement).}\nopagebreak
+
+\begin{lemmaF}[freestanding family second moment]
+Let $q \ge 5$ be prime and let $2 \le X < q/2$. Then, for
+\emph{every} $\tau \in \mathbb R$:
+
+\emph{(i) Exact identity (full family).}
+\[
+\avg_\chi |S_\chi(\tau)|^2 = \frac{q-1}{q-2}\sum_{n \le X}
+\frac{\Lambda(n)^2}{n}
+- \frac{1}{q-2}\Bigl|\sum_{n \le X}\Lambda(n)n^{-1/2-i\tau}\Bigr|^2 .
+\]
+
+\emph{(ii) Exact identities (parity blocks).}
+\begin{align*}
+\avg^{\rm odd}_\chi |S_\chi(\tau)|^2 &= \sum_{n \le X}
+\frac{\Lambda(n)^2}{n} \qquad\text{(exactly)}, \\
+\avg^{\rm even}_\chi |S_\chi(\tau)|^2 &= \frac{q-1}{q-3}\sum_{n \le X}
+\frac{\Lambda(n)^2}{n} - \frac{2}{q-3}\Bigl|\sum_{n \le
+X}\Lambda(n)n^{-1/2-i\tau}\Bigr|^2 .
+\end{align*}
+
+\emph{(iii) Bound.} The subtracted terms in (i) and (ii) are
+$\le 0$, hence with $L = \log X$
+\[
+\avg_\chi |S_\chi(\tau)|^2 \;\le\;
+\Bigl(1 + \tfrac{1}{q-2}\Bigr)\sum_{n \le X}\frac{\Lambda(n)^2}{n}
+\;\le\; \Bigl(1 + \tfrac{1}{q-2}\Bigr) L(L+2),
+\]
+and the same with $1/(q-2)$ replaced by $2/(q-3)$ for each parity
+block; sharply $\sum_{n \le X}\Lambda(n)^2/n = L^2/2 + O(L)$. In
+particular $\avg_\chi|S_\chi(\tau)|^2 \ll L^2 \le l^2$
+\emph{uniformly in $\tau \in \mathbb R$} — the bound does not depend
+on $\tau$ at all.
+
+\emph{(iv) Consequence for the \textup{(R2)} majorant.} With
+$M(\tau) := \max_{\kappa \in \{0,1\}}|\mu_\kappa(\tau)|$,
+\begin{align*}
+\bar B(\tau) := \bigl(\avg_\chi \nu_\chi(\tau)^2\bigr)^{1/2}
+&\;\le\; M(\tau) + \frac1\pi\bigl(\avg_\chi |S_\chi(\tau)|^2
+\bigr)^{1/2} \\
+&\;\le\; M(\tau) + \frac1\pi\Bigl(1+\tfrac{1}{q-2}\Bigr)^{1/2}
+\sqrt{L(L+2)},
+\end{align*}
+and, for all $\tau \in \mathbb R$ and $q \ge 3$,
+\begin{align*}
+M(\tau) &\le \frac{1}{2\pi}\Bigl(\log\frac{q(2+|\tau|)}{2\pi} + 5
+\Bigr), \\
+\bar B(\tau) &\le \frac{1}{2\pi}\bigl(l + \log(2+|\tau|/T)\bigr) +
+\frac{L}{\pi} + O(1) \;\ll\; l + \log(2 + |\tau|/T),
+\end{align*}
+which is exactly the majorant asserted in \textup{(R2)}, with an
+explicit constant: on $|\tau| \le 2T$ one gets
+$\bar B(\tau) \le (3/2\pi + o(1))\,l \le 0.478\,l$, i.e.\ $\bar
+B(\tau)^2 \le 0.229\,l^2$; with the sharp $L^2/2$ in place of
+$L(L+2)$, $\bar B(\tau) \le 0.385\,l$ and $\bar B(\tau)^2 \le
+0.148\,l^2$.
+\end{lemmaF}
+
+Everything is proved from: full orthogonality of the character group
+mod a prime; the elementary bound $\sum_{n \le x}\Lambda(n)/n \le
+\log x + 2$; $|\Re z| \le |z|$; Minkowski's inequality in the finite
+measure space of the family; and Stirling for $\Gamma'/\Gamma$.
+\emph{Of Section~\ref{sec:prime} and Section~\ref{sec:reduction},
+nothing is used except the character-orthogonality identities of
+Lemma~\ref{lem:chars}, invoked in Steps~1--2 below.} That lemma is
+\S\ref{sec:prime}'s most elementary component: its proof is pure
+finite group theory, and it consumes nothing downstream of itself —
+in particular nothing from \textup{(R2)}, \textup{(R5)} or
+Lemma~\ref{lem:offdiag} — so no circularity is introduced. (B.1
+also borrows the \emph{definitions} of $P_{X,\chi}$ and
+$\nu_{X,\chi}$ from Lemma~\ref{lem:trace}; definitions carry no
+proof content. An earlier version printed here ``No lemma of
+\S\ref{sec:prime} or \S\ref{sec:reduction} is used,'' contradicted
+two paragraphs later by Step~1's ``By
+Lemma~\ref{lem:chars}''; the claim is corrected to what is actually
+used.)
+
+\emph{B.3 (proof).}
+\emph{Step 0 — coprimality is automatic.} Every $n \le X$ with
+$\Lambda(n) \ne 0$ is a prime power; if $q \mid n$ then $n$ is a power
+of $q$, hence $n \ge q > 2X$, a contradiction. So
+$\{n \le X: \Lambda(n) \ne 0\} \subseteq \{n : (n,q) = 1\}$ and there
+is no $(n,q)=1$ error term. (Contrast: Lemma~\ref{lem:diag} pays
+$O((\log q)^2/q)$ for dropping the prime powers $n = q^j$. That cost
+is a feature of the $X \ge q$ bookkeeping the source paper's \S5.4
+carries, and is retained there only because the import is taken
+verbatim; under the standing condition A5, $X < q/2$, no $n = q^j$
+lies in $[1,X]$ and the cost is in fact zero, exactly as here. This
+is also the local form of the source's \S7.3 remark that its
+Lemma~5.1 holds for the coefficients $\Lambda(n)\chi(n)$ with
+$O_q(\cdot)$ errors, ``finitely many primes removed'' — one of the
+two uniformity checks item~(G3) recorded, and the one that makes that
+error identically zero here; see the closure record for (G3) in
+Section~\ref{sec:gaps}.)
+
+\emph{Step 1 — orthogonality with the exact principal-character
+correction.} By Lemma~\ref{lem:chars}, $\avg_\chi \chi(m)\bar\chi(n)
+= [\varphi(q)\mathbf 1_{m \equiv n \,(q)} - 1]/(q-2)$ for
+$(mn,q) = 1$, with $\varphi(q) = q-1$; this is pure finite group
+theory. Expanding $|S_\chi(\tau)|^2 = \sum_{m,n \le X} a_m(\tau)
+\overline{a_n(\tau)}\chi(m)\bar\chi(n)$ — a \emph{finite} double sum,
+so the exchange of the two finite sums is unconditional — gives
+\[
+\avg_\chi|S_\chi(\tau)|^2 = \frac{q-1}{q-2}
+\sum_{\substack{m,n \le X\\ m \equiv n \,(q)}}
+a_m(\tau)\overline{a_n(\tau)}
+- \frac{1}{q-2}\Bigl|\sum_{n \le X}a_n(\tau)\Bigr|^2 .
+\]
+
+\emph{Step 2 — $X < q$ collapses the congruence class to the
+diagonal.} If $m, n \le X$ and $m \equiv n \pmod q$ then
+$|m - n| \le X - 1 < q$, and a multiple of $q$ of absolute value $<q$
+is $0$; hence $m = n$ and
+$\sum_{m \equiv n\,(q)} a_m\overline{a_n} = \sum_{n \le X}|a_n|^2
+= \sum_{n \le X}\Lambda(n)^2/n$, which is \emph{independent of
+$\tau$}: every oscillating factor $(n/m)^{i\tau}$ has been
+annihilated. This proves (i). For (ii), the parity-resolved
+orthogonality of Lemma~\ref{lem:chars} gives $\sum_{\chi\ \rm even}
+\chi(m)\bar\chi(n) = \frac{q-1}{2}(\mathbf 1_{m \equiv n} + \mathbf
+1_{m \equiv -n})$ and $\sum_{\chi\ \rm odd}\chi(m)\bar\chi(n) =
+\frac{q-1}{2}(\mathbf 1_{m \equiv n} - \mathbf 1_{m \equiv -n})$.
+\emph{Here is where $X < q/2$, as opposed to merely $X < q$, is
+needed:} for $m,n \le X$ one has $2 \le m + n \le 2X < q$, so $m+n$
+is never a multiple of $q$ and the class $m \equiv -n \pmod q$ is
+\emph{empty} on $[1,X]^2$. The odd block contains no principal
+character, so its average runs over exactly $(q-1)/2$ characters and
+carries no $-1$ correction; the even block has $(q-1)/2 - 1 =
+(q-3)/2$ non-principal members and carries the correction $-1$ per
+pair.
+
+\emph{Step 3 — the diagonal bound.} For $n \le X$, $\Lambda(n) \le
+\log n \le L$, so $\sum_{n \le X}\Lambda(n)^2/n \le L\sum_{n \le
+X}\Lambda(n)/n \le L(L+2)$: by \cite[Thm.~6]{RS62},
+$\sum_{p \le x}(\log p)/p < \log x + E + 1/(2\log x)$ for
+$x \ge 319$ with $E = -1.3325822\ldots$, and the prime-power tail
+adds at most $\sum_p \log p/(p(p-1)) = -E - \gamma < 0.7554$, so
+$\sum_{n \le x}\Lambda(n)/n < \log x - 0.57 + 1/(2\log x)$ for
+$x \ge 319$ and $\le \log x + 2$ for every $x \ge 2$ (the range
+$x < 319$ by direct evaluation) — the $+2$ cushion is quoted with
+margin. The
+sharp form $\sum_{n \le X}\Lambda(n)^2/n = L^2/2 + O(L)$ follows by
+partial summation from $\sum_{p \le x}\log p/p = \log x + O(1)$, the
+prime powers $p^j$, $j \ge 2$, contributing $\sum_p (\log
+p)^2/(p^2-p) = O(1)$.
+
+\emph{Step 4 — the correction has a sign.} The term
+$-(q-2)^{-1}|\sum_{n \le X}\Lambda(n)n^{-1/2-i\tau}|^2$ is a
+\emph{negative} multiple of a modulus squared. For the upper bound it
+is simply dropped, with no estimate required: in particular the
+Montgomery--Vaughan mean-value bounds that (R1) invokes for the
+$-(q-2)^{-1}$-weighted bilinear sums ($\mathcal O_1 \ll L^2X/(q-2)$,
+$\mathcal O_2 \ll XL/(q-2)$) are \emph{not} needed here, so the bound
+is insensitive to the correctness of that accounting. (For
+orientation only: the term is $O(X\log^2 X/q) = o(1)$ under
+$X < q/2$, so (i) is asymptotically an equality with the diagonal.)
+This proves (iii).
+
+\emph{Step 5 — $(\Re S)^2 \le |S|^2$, and why the $mn \equiv \pm 1$
+classes never appear.} Since $P_{X,\chi} = -\frac1\pi\Re S_\chi$, one
+has pointwise in $\tau$ and $\chi$
+\[
+P_{X,\chi}(\tau)^2 = \frac{1}{\pi^2}\bigl(\Re S_\chi(\tau)\bigr)^2
+\;\le\; \frac{1}{\pi^2}\,|S_\chi(\tau)|^2 .
+\]
+\emph{This inequality is the crux of the freestanding character of
+the lemma.} Had we instead expanded exactly, $(\Re S)^2 = \frac14(S^2
++ 2|S|^2 + \bar S^2)$, the term $\avg_\chi S_\chi(\tau)^2$ would
+require the \emph{same-sign} orthogonality $\avg_\chi \chi(m)\chi(n)
+= [\varphi(q)\mathbf 1_{mn \equiv 1\,(q)} - 1]/(q-2)$, whose class
+$mn \equiv 1 \pmod q$ is non-empty for $X^2 > q$ (which holds), and
+whose treatment is precisely the repaired case~(iv) inside
+Lemma~\ref{lem:offdiag}'s proof — the arrow being deleted. Passing
+through $|\Re z| \le |z|$ costs a factor $\le 2$ in a quantity that
+only has to be $\ll l^2$, and buys complete independence from the
+$mn \equiv \pm 1$ counting. Averaging and applying (iii),
+$\avg_\chi P_{X,\chi}(\tau)^2 \le \pi^{-2}(1 + (q-2)^{-1})L(L+2)$
+uniformly in $\tau$.
+
+\emph{Step 6 — archimedean part and cross terms.} $\mu_\kappa$
+depends on $\chi$ only through $\kappa(\chi)$, hence is deterministic
+on each parity block and takes at most two values overall:
+$\avg_\chi \mu_{\kappa(\chi)}(\tau)^2 \le M(\tau)^2$. From the
+repository draft's Appendix B.3 (Binet/Stirling remainder with
+explicit constants, uniformly in $q$ and $\kappa$),
+$|\mu_\kappa(\tau) - \frac{1}{2\pi}\log\frac{q|\tau|}{2\pi}| \le
+\tau^{-2}$ for $|\tau| \ge 1$; and for $|\tau| \le 1$,
+$\Re\psi(\frac14 + \frac\kappa2 + \frac{i\tau}{2}) \ge \psi(\frac14)
+= -\gamma - 3\log 2 - \pi/2 > -4.23$ with $\Re\psi$ increasing in
+$|\tau|$. Both regimes are contained in the displayed bound for
+$M(\tau)$; on the window scale, writing $|\tau| = uT$,
+$\log\frac{q|\tau|}{2\pi} = l + \log u$, so $M(\tau) \le
+\frac{1}{2\pi}(l + \log(2+|\tau|/T)) + O(1)$ and $M(\tau)^2 =
+\frac{l^2}{4\pi^2}(1 + O(1/l))$ on $I$. For the cross terms use
+Minkowski's inequality in $L^2$ of the family — the finite
+probability space $\{\chi \ne \chi_0\}$ with the uniform measure —
+\[
+\bar B(\tau) = \lVert \nu_\cdot(\tau)\rVert_{L^2(\avg)}
+\le \lVert \mu_{\kappa(\cdot)}(\tau)\rVert_{L^2(\avg)} +
+\lVert P_{X,\cdot}(\tau)\rVert_{L^2(\avg)}
+\le M(\tau) + \frac1\pi\bigl(\avg_\chi|S_\chi(\tau)|^2\bigr)^{1/2},
+\]
+equivalently Cauchy--Schwarz over the family between the two pure
+parts. With $L = \lambda l \le l$, $1/2\pi = 0.15916$ and $1/\pi =
+0.31831$ this proves (iv). $\square$
+
+\emph{B.4 (the hypothesis $X < q/2$).} For fixed $\lambda < 1$,
+$X/(q/2) = 2q^{-(1-\lambda)}\bigl((\log q)^{2+\varepsilon_0}/2\pi
+\bigr)^{\lambda} \to 0$, since $q^{-(1-\lambda)}$ beats every power
+of $\log q$; so $X < q/2$ for $q \ge q_0(\lambda,\varepsilon_0)$. At
+the endgame $\lambda(q) = 1 - 1/\log\log q$ the margin is not a power
+of $q$ and must be checked: $X < q/2 \iff \lambda l < \log q - \log 2
+\iff l/\log\log q > (2+\varepsilon_0)\log\log q - \log\pi$, for which
+$\log q > (2+\varepsilon_0)(\log\log q)^2$ is sufficient (using
+$l > \log q$) — the same threshold that
+Lemma~\ref{lem:offdiag}'s regime remark uses, and it holds for all
+$q \ge q_0(\varepsilon_0)$. The dependence on $\varepsilon_0$ is
+real, not cosmetic: numerically the sharp criterion
+$\lambda l < \log q - \log 2$ itself holds for all $\log q \ge 3$ at
+$\varepsilon_0 \in \{0.1, 1.0\}$ but \emph{fails} on the band
+$\log q \in [7.06, 32.18]$ at $\varepsilon_0 = 2$. (The referent is
+the sharp criterion, not the sufficient one
+$\log q > (2+\varepsilon_0)(\log\log q)^2$ displayed above, which is
+strictly more demanding; the band endpoints are the largest roots
+computed in the repository, \texttt{boundary-\allowbreak conditions-\allowbreak audit.md}
+\S2.3.) More generally the sharp criterion holds for every
+$q \ge \e^3$ precisely when $\varepsilon_0 < 1.50981$ (the exact
+root is $\varepsilon_0^* = 1.509810\ldots$; earlier versions quoted
+$1.5099$, which rounds an upper bound in the optimistic direction).
+
+\emph{B.5 ($\tau$-uniformity, verification, and the honest
+limitation).} (R2) needs the majorant on all of $\mathbb R^2$:
+$\mathcal E_1$ is a lattice-tail integral and $\mathcal E_2$ an
+$I'$-truncation error, both over unbounded regions — which is why the
+article inserts the parenthesis that a flat ``$\ll l^2$ pointwise''
+claim would be false there. Lemma~F is \emph{completely
+$\tau$-uniform for the prime part} (the bound in (iii) contains no
+$\tau$ whatsoever, because the diagonal collapse removes every
+oscillating factor), so the entire $\tau$-dependence of $\bar B$ is
+localised in the explicit archimedean function $M(\tau)$ with the
+growth $\log(2+|\tau|/T)$. This is strictly stronger, and more
+transparent, than the shape $\ll (l + \log(2+|\tau|/T))^2$ asserted
+in (R2), which conflated the two parts.
+
+\emph{Verification.} The identity (i) was checked numerically at
+$q = 101$ (all $99$ non-principal characters constructed from a
+primitive root, $\tau \in \{0, 1.7, 33.3\}$, $X \in \{45,60,100\}$)
+to $\le 1.8\cdot 10^{-14}$, and is machine-proved in Lean~4:
+\texttt{lean/ZetaGap/ZetaGap/DecouplingLemma.lean}, theorems
+\texttt{sum\_nonprincipal\_normSq} (unnormalised form),
+\texttt{decoupling\_identity} (the averaged identity of (i)) and
+\texttt{decoupling\_le} (the bound (iii)). Steps~0--2 and~4--5 are
+finite and algebraic; Step~3 rests on a Mertens estimate, which is
+analytic and is cited, not formalized.
+
+\emph{Scope and limitation} (carried over unchanged). What
+Lemma~F bounds is the \emph{diagonal}
+$\avg_\chi\nu_\chi(\tau)^2$, not
+$\avg_\chi\nu_\chi(\tau)\nu_\chi(\tau')$; that is legitimate \emph{only
+because} (R2) applies Cauchy--Schwarz over the family first, and a
+revision wanting the sharp off-diagonal kernel (as (R1) does) is not
+served by it — there the $mn \equiv \pm 1$ classes return (the
+sharp-kernel accounting of (R1)'s $-(q-2)^{-1}$-weighted full sums
+is B.7). Two
+further honesty points. First, Lemma~F removes (R2) from the cycle,
+and step~(R5) of Section~\ref{sec:reduction} establishes
+one-directionality along the chain source~(5.10) $\to$ (R5) $\to$
+Lemma~\ref{lem:offdiag}; together these make the dependency graph
+acyclic as written. What that does \emph{not} do is certify the
+weights at the source node: the validity and normalisation of the
+source-(5.10) import is a separate question, carried as item~(G2)
+of Section~\ref{sec:gaps}, the (5.10) weight-import audit, and closed
+there on 17 August 2026 by a local derivation of both inner integrals
+and of the outer constant. Earlier
+versions of this appendix described the surviving pair
+Lemma~\ref{lem:offdiag}/(R5) as a two-node cycle whose
+well-foundedness was open; with the chain one-directional that
+description is obsolete — the pair is a leaf consumed only by the
+assembly of Section~\ref{sec:assembly}, and what is open is the
+import, not the shape of the graph. Second, the item that was the
+single genuinely open item in (R2) — whether the source paper's
+Lemma~5.4 survives the replacement of its \emph{constant} pointwise
+bound $B^2$ by the \emph{function} $\bar B(\tau)\bar B(\tau')$,
+i.e.\ whether the envelope integrals
+$\int \psi(r)(l + \log(2+|r|/T))\,dr$ and their two-dimensional
+analogues converge with the claimed size — is not established by
+Lemma~F, which supplies only the majorant's shape; it was closed
+on 17 August 2026 by two independent blind re-derivations
+and a blind adjudication (Section~\ref{sec:gaps}, item (G1)): the
+two unbounded-range integrals converge with size
+$\ll c_\varrho l/T$, absorbed by the $c_\varrho/r^2$ envelope
+branch alone. The import, and its closed accounting, are written
+out in~B.6. With the matching verified, this appendix is a
+validated decoupling of (R2).
+
+\emph{B.6 (the Lemma 5.4 import specification and its closed
+accounting; repository draft,
+Appendix C.1$'$; adjudicated 17 August 2026, Section~\ref{sec:gaps}
+item (G1)).} With $K_d(\tau,\tau') := \sum_{0 \le k < d}
+\widehat\varphi(\tau-\tau_k)\widehat\varphi(\tau'-\tau_k)$ and
+$K_\infty$ its bi-infinite extension, the two end effects of passing
+from the lattice sum to the double integral are
+\[
+\mathcal E_1 := \iint_{I \times I}\bigl(K_d^2 - K_\infty^2\bigr)
+\nu\nu'\,d\tau\,d\tau', \qquad
+\mathcal E_2 := \iint_{(I \times I)^c} K_d^2\,
+\nu\nu'\,d\tau\,d\tau' \ \ \text{(the truncation error)},
+\]
+$\mathcal E_1$ bounded through the source paper's (5.7),
+$|K_d^2 - K_\infty^2| \le 2aL^2|K_{\rm out}|$ with $K_{\rm out}$ the
+outside-lattice part. (Kernel corrected: an earlier draft wrote
+$(K_\infty - K_d)^2$ here, which is wrong algebra. Region corrected:
+an earlier version wrote $\mathcal E_1$ over $\mathbb R^2$; there
+the display is $(\text{finite}) - (+\infty)$ and void, since
+$\iint_{\mathbb R^2}K_\infty^2\nu\nu'$ diverges —
+$K_\infty = L\Phi(\tau-\tau')$ with $\int\Phi^2 = 2\pi bL > 0$
+against the archimedean growth $\nu \asymp \log(q|\tau|)$ on the
+diagonal strip. The source's own proof takes $\mathcal E_1$ on
+$I \times I$, the window matched to the lattice span, and so does
+this specification; taking instead $I' \times I'$ with the lattice
+kept at $0 \le k < d$ would put omitted lattice points \emph{inside}
+the window at distance zero and degrade the bound, so window and
+lattice span must be matched.) \emph{What Lemma 5.4 needs} is
+exactly two inputs: (a) an envelope $|\widehat\varphi(r)| \le
+\psi(r)$ with $\psi$ integrable and decaying — take
+\[
+\psi(r) \;:=\; \min\Bigl\{\|\varphi\|_1,\;
+C_\varrho(1+w|r|)\,|r|^{-1}\e^{-\frac23\sqrt{w|r|}}\Bigr\},
+\]
+the minimum of the trivial bound $|\widehat\varphi| \le
+\|\varphi\|_1$ and the Gevrey bound of
+Appendix~\ref{app:gevrey}~(A.3). This is the same device the source
+uses in its own (2.17), $\psi = \min\{L, 2/|r|, c_\varrho/(wr^2)\}$:
+a \emph{minimum}, not a split at a fixed abscissa. The constant
+branch is active only on $|r| \lesssim C_\varrho/\|\varphi\|_1
+\asymp C_\varrho/L$, so it repairs the $|r|^{-1}$-singularity of the
+Gevrey form at the origin at a cost of $O(C_\varrho)$ in mass, and
+\[
+\int_{\mathbb R}\psi \ll \log L, \qquad
+\int_{\mathbb R}\psi(r)|r|\,dr \ll \log L, \qquad
+\int_{\mathbb R}\psi^2 \ll L,
+\]
+with absolute implied constants at $w = 1$ — exactly the three
+envelope moments the source's (2.18) supplies and its Lemma~5.4
+consumes. The distinction is not cosmetic. An earlier version of this
+appendix split at $|r| = 1$, setting $\psi := \|\varphi\|_1$ on
+$|r| \le 1$; that is a valid pointwise bound but gives
+$\int\psi \ge 2\|\varphi\|_1 \asymp L$ in place of $\ll \log L$, and
+since $\Psi_0 := \int_0^\infty\psi$ enters the source's end-effect
+bounds \emph{linearly} — in $\mathcal E_2$ through $|\mathcal E_2|
+\ll L^2\Psi_0B\cdot BLl$, and in $\mathcal E_1$ linearly as well,
+the $\Psi_0^2$ term of the lattice-tail sum being subdominant to
+its $\Psi_0 L$-term whenever $\Psi_0 = o(L)$ (an earlier version
+said ``quadratically in $\mathcal E_1$'', which the source's own
+display $10\Psi_0^2 + 6c_\varrho\Psi_0/h$ contradicts in the
+regime that matters) — it would
+inflate both by a factor $\asymp L/\log L$ and manufacture, out of a
+repair to an unrelated singularity at the origin, precisely the
+failure (G1) was about. With the minimum in place the envelope is
+integrable at the origin and decays past the $r^{-2}$ the proof needs
+at infinity, on the whole line rather than on half of it — and
+(b) a \emph{pointwise} bound
+$|\nu(\tau)\nu(\tau')| \le B^2$ on the relevant region.
+\emph{The $\bar B$-substitution.} Both $\mathcal E_1$ and $\mathcal
+E_2$ are bilinear in $(\nu,\nu')$; the family average is a finite sum
+over $q-2$ characters and, for each $\chi$, the double integral
+converges absolutely: $|K| \le \sum_k\psi(\tau-\tau_k)
+\psi(\tau'-\tau_k)$ with $\psi$ of stretched-exponential decay, and
+$|\nu_{X,\chi}(\tau)| \ll l + \sqrt X + \log(2+|\tau|/T)$ on all of
+$\mathbb R$ (prime sum $O(\sqrt X)$ by Chebyshev; the archimedean
+term grows logarithmically), the logarithmic growth being integrable
+against $\psi$'s envelope. (Through version 2.4 this parenthetical
+asserted the constant bound $|\nu_{X,\chi}| \le l + 4\sqrt X$ on all
+of $\mathbb R$ --- false globally, exactly the growth this same
+paragraph uses below; caught by an external adversarial review,
+23 August 2026, repaired at no change to any power.) So the average
+commutes with the integrals and
+with the $\mathcal E_1/\mathcal E_2$ splitting and both may be run on
+the averaged kernel $W(\tau,\tau') := \avg_\chi[\nu_\chi(\tau)
+\nu_\chi(\tau')]$. Per character $B \approx l + 4\sqrt X$ is fatal
+($\sqrt X = (qT)^{\lambda/2}$ is a power of $q$); the substitution
+replaces (b) by $|W(\tau,\tau')| \le \bar B(\tau)\bar B(\tau')$ with
+$\bar B$ the function of Lemma~F. Because $\mu_\kappa$ grows
+logarithmically in $|\tau|$, the substituted bound is \emph{not}
+uniform on all of $\mathbb R^2$; the growth is absorbed by the
+stretched-exponential envelope exactly as in Lemma~\ref{lem:gevrey} —
+the verification of this step is (R2)'s own content, not Lemma~F's;
+it is now closed
+(Section~\ref{sec:gaps}, item (G1)).
+\emph{The resulting accounting (adjudicated form; one scale
+throughout).} Everything below lives on the $\iint$-scale of the
+source's (5.6) — the scale on which $\mathcal E_1, \mathcal E_2$
+are defined — and every logarithmic factor is named. Write
+$\bar B_I := \sup_{|\tau| \le 2T}\bar B(\tau)$, so
+$\bar B_I^2 \le 0.229\,l^2$ by Lemma~F(iv). (The density here is
+$l = \log\frac{qT}{2\pi}$ throughout, as in Lemma~F and as in the
+archimedean factor $\mu_\kappa$ on $I$; earlier versions printed
+this accounting in $\ell = \log q$, which quoted Lemma~F(iv) below
+the constant it proves. Nothing moves: the ratio at the end of this
+subsection cancels the factor, and $l = \ell(1+o(1))$.) For the
+lattice tail, exactly as in the source's own proof,
+\[
+|\mathcal E_1| \;\le\; 2L^2\bar B_I^2 \sum_{k \notin [0,d)}
+\Bigl(\int_I \psi(\tau - \tau_k)\,d\tau\Bigr)^2
+\;\ll\; L^2\bar B_I^2\bigl(10\Psi_0^2 + \tfrac{3}{\pi}
+c_\varrho\Psi_0 L\bigr)
+\;\ll\; c_\varrho\,L^3\,\bar B_I^2\,\Psi_0 ,
+\]
+$\Psi_0$ entering linearly (the $\Psi_0^2$ term is subdominant
+since $\Psi_0 = o(L)$). The nearest omitted lattice points
+$\tau_{-1}$ and $\tau_d, \tau_{d+1}$ sit at distance $h = 2\pi/L$
+(or $0$) from $I$ and each carries envelope mass $\asymp \Psi_0$
+over $I$ — the lattice tail is of size $\asymp L^3l^2\Psi_0$,
+\emph{not} exponentially small. (An earlier version of this
+paragraph claimed the lattice-tail piece was $\ll \ell^2
+L(qT)^{-K'}$, ``the Gevrey tail at distance $\ge$ the window
+length''; that is geometrically false — the omitted points sit at
+lattice-spacing distance from $I$, not at the window length — and
+the claim is withdrawn.) For the truncation piece,
+\[
+|\mathcal E_2| \;\ll\; L^3\,\bar B_I^2\,\Psi_0\,
+(\log T + \log\Psi_0 + O(1)) \;\ll\; L^3\,\bar B_I^2\,\Psi_0\log T,
+\]
+the factor $\log T$ being the source's own — its printed $l$ in
+$|\mathcal E_2| \ll L^3B^2l\log L$ is produced in its proof as
+$\log T$ (the display $\le 2B(\Psi_0 + c_\varrho L\log T)$) and
+transcribes here as $\log T = (2+\varepsilon_0)\log\log q$ — and
+the two unbounded-range envelope integrals (the item B.5 declared
+open) converging with size $\ll c_\varrho l/T$: the growth
+$\log(2+|\tau|/T)$ costs an additive constant, not a factor, and
+the $c_\varrho/r^2$ branch absorbs it without the stretched
+exponential. Collected, with $\Psi_0 \asymp \log L$,
+$\log T = (2+\varepsilon_0)\log\log q$ and $\log\Psi_0 \asymp
+\log\log\log q$ (absorbed):
+\[
+\mathcal E_1 + \mathcal E_2 \;\ll\;
+c_\varrho\,L^3l^2\,(\log L)(\log T) \;\asymp\;
+(2+\varepsilon_0)\,L^3l^2\,(\log\log q)^2 ,
+\]
+against the main term on the same scale,
+$\iint_{I\times I}K_\infty^2\nu\nu' = L^2\bar M$ with archimedean
+part $(b/2\pi)L^3Tl^2\,(1+o(1))$ (Prop.~5.5's method with
+$W_{\mathrm{arch}} = (l^2/4\pi^2)(1+O(1/l))$ on $I \times I$
+and $\iint_{I\times I}\Phi(\tau-\tau')^2\,d\tau\,d\tau' =
+2\pi bLT(1+o(1))$; the main-term \emph{lower} bound — no prime-part
+cancellation in $\bar M$ — is \textup{(R1)}/\S5.4 content outside
+this item). The ratio is
+\[
+\frac{\mathcal E_1 + \mathcal E_2}{L^2\bar M} \;\asymp\;
+(2+\varepsilon_0)\,(\log\log q)^2\,(\log q)^{-(2+\varepsilon_0)}
+\;=\; o(1) \quad\text{for every fixed } \varepsilon_0 > 0 .
+\]
+No step uses a per-character pointwise bound; this is the
+display consumed in (R2). (Earlier versions printed here the ratio
+$Ll/T \asymp l^2/T = (\log q)^{-\varepsilon_0}$, obtained by
+dividing the $\iint$-scale error by the \emph{trace}-scale main
+term $\asymp L^2Tl$; that division mixes scales — see the (G1)
+closure record in Section~\ref{sec:gaps}, which this accounting
+supersedes.) \emph{Retired justification.} The
+repository's C.1/C.1$'$ justified the pointwise input by ``the
+diagonal $\sum\Lambda^2/n \ll l^2$ plus congruence classes $o(1)$ —
+where the $mn \equiv \pm 1$ classes use the REPAIRED case-(iv)
+counting''; that route is superseded by Lemma~F. Under $X < q/2$
+there are no congruence terms to count, and no $mn \equiv \pm 1$
+class enters the diagonal at all.
+
+\emph{B.7 (the \textup{(R1)} accounting: the
+$-(q-2)^{-1}$-weighted full bilinear sums $\mathcal O_1$,
+$\mathcal O_2$).} Step \textup{(R1)} of Section~\ref{sec:reduction}
+asserts that, besides the congruence classes $m \equiv \pm n$ and
+$mn \equiv \pm 1 \pmod q$, the character average leaves two
+congruence-\emph{unrestricted} bilinear prime sums with coefficient
+$-(q-2)^{-1}$, obeying $\mathcal O_1 \ll L^2X/(q-2)$ and $\mathcal
+O_2 \ll XL/(q-2)$. This subsection is the full accounting of that
+assertion — the objects, their weights, both bounds with explicit
+constants, and the main-term comparison — derived from this
+article's own definitions. It supersedes Lemma~4.5 of the
+repository draft (\texttt{family-theorem-draft.md}), which carried
+the same claim as a two-line pointer to the source's proof and
+whose inlining was the declared writing task recorded at
+\textup{(R1)} through Version~2.2.
+
+\emph{The objects.} By Lemma~\ref{lem:chars}, for $(nm, q) = 1$ the
+plain averages
+\begin{align*}
+c^{\mathrm{rat}}_{nm} &:= \avg_\chi \chi(n)\bar\chi(m)
+= \frac{(q-1)\mathbf 1_{n \equiv m\,(q)} - 1}{q-2},\\
+c^{\mathrm{prod}}_{nm} &:= \avg_\chi \chi(n)\chi(m)
+= \frac{(q-1)\mathbf 1_{nm \equiv 1\,(q)} - 1}{q-2},
+\end{align*}
+exact, real, and symmetric in $(n,m)$; terms with $q \mid nm$ are
+absent outright ($\chi$ vanishes there). With
+$P_{X,\chi} = -\frac1\pi\Re S_\chi$ as in B.1, $a_n :=
+\Lambda(n)n^{-1/2}$ and $y_n := \log n$, splitting $\Re
+S_\chi(\tau)\,\Re S_\chi(\tau')$ into its $\bar SS'$- and $\bar
+S\bar S'$-pairings (the coefficients are real, so $\Re$ passes
+through the average),
+\[
+\avg_\chi\bigl[P_{X,\chi}(\tau)P_{X,\chi}(\tau')\bigr]
+= \frac{1}{2\pi^2}\,\Re \sum_{n,m \le X} a_na_m\,
+\bigl[\,c^{\mathrm{rat}}_{nm}\, n^{i\tau}m^{-i\tau'}
++ c^{\mathrm{prod}}_{nm}\, n^{i\tau}m^{i\tau'}\bigr].
+\]
+The main-term form left by \textup{(R2)} integrates this against
+$\Phi(\tau-\tau')^2$ over $I \times I$; the end effects $\mathcal
+E_1, \mathcal E_2$ were run on the averaged kernel under the
+class-blind majorant $\bar B(\tau)\bar B(\tau')$ (B.6), so no class
+decomposition is consumed there, and the decomposition below
+concerns only the surviving double integral. Substituting $\tau =
+\tau' + x$ exactly as in the (G2) derivation
+(Section~\ref{sec:gaps}) reproduces the source's (5.10)
+(\cite[(5.12)]{AF26}, byte-identical) with the coefficients
+inserted: with $x^\pm := \max(\pm x, 0)$, the prime block of the
+double integral is
+\[
+\frac{1}{2\pi^2}\,\Re\sum_{n,m\le X}a_na_m
+\int_{-T}^{T}\!\Phi(x)^2\, n^{ix}\Bigl[
+c^{\mathrm{rat}}_{nm} \int_{T+x^-}^{2T-x^+}\!\Bigl(\frac
+nm\Bigr)^{i\tau'}\!d\tau'
++ c^{\mathrm{prod}}_{nm}\int_{T+x^-}^{2T-x^+}\!(nm)^{i\tau'}
+d\tau'\Bigr]dx .
+\]
+Each coefficient splits as $\frac{q-1}{q-2}\mathbf
+1_{\mathrm{class}} - \frac{1}{q-2}$, and the ledger is: the
+ratio-block diagonal $n = m$ carries $\frac{q-1}{q-2} -
+\frac{1}{q-2} = 1$ exactly and is Lemma~\ref{lem:diag}/(R4) — its
+$-\frac{1}{q-2}$ half is consumed there, inside the exact
+coefficient $1$, and is \emph{not} re-counted below; the
+$\frac{q-1}{q-2}$-weighted congruence classes are
+\textup{(R5)}/Lemma~\ref{lem:offdiag}. What remains is
+\begin{align*}
+\mathcal O_1 &:= -\frac{1}{q-2}\cdot\frac{1}{2\pi^2}\,\Re
+\sum_{\substack{n,m \le X\\ n \ne m}} a_na_m
+\int_{-T}^{T}\Phi(x)^2\,n^{ix}
+\int_{T+x^-}^{2T-x^+}\Bigl(\frac nm\Bigr)^{i\tau'}d\tau'\,dx ,\\
+\mathcal O_2 &:= -\frac{1}{q-2}\cdot\frac{1}{2\pi^2}\,\Re
+\sum_{n,m \le X} a_na_m
+\int_{-T}^{T}\Phi(x)^2\,n^{ix}
+\int_{T+x^-}^{2T-x^+}(nm)^{i\tau'}\,d\tau'\,dx ,
+\end{align*}
+i.e.\ $-(q-2)^{-1}$ times, verbatim, the $O_1$- and $O_2$-terms of
+the source's Prop.~5.6 (\cite[Prop.~5.4]{AF26}, whose proof — the
+$D + O_1 + O_2$ split of (5.10) — survives unchanged in the
+released version; the citation here is at proof level, checked
+against both pinned copies). Equivalently: the full-sum correction
+is exactly $-(q-2)^{-1}$ times the bilinear moment of the $q$-free
+density $P_0(\tau) := -\frac1\pi\sum_{n \le X, (n,q)=1} a_n
+\cos(\tau y_n)$ — the $\zeta$-type object of Lemma~\ref{lem:trace},
+Step~3(ii) — whose Prop.-5.6 evaluation $D_0 + O_1 + O_2$ has its
+diagonal $D_0$ merged into Lemma~\ref{lem:diag}'s exact coefficient
+and its $O_1, O_2$ carried here. On the slice $\tau = \tau'$ the
+correction is $-(q-2)^{-1}P_0(\tau)^2 \le 0$ and may simply be
+dropped for upper bounds (Lemma~F, Step~4); against
+$\Phi(\tau-\tau')^2$ over $I \times I$ it has no sign, and must be
+estimated. After the inner $\tau'$-integration the two oscillation
+types carry exactly the weights of the \textup{(R5)} machinery:
+$|\int(n/m)^{i\tau'}d\tau'| \le \min(T, 2/|\log(m/n)|)$ for the
+ratio frequency, $|\int(nm)^{i\tau'}d\tau'| \le \min(T, 2/\log(nm))
+\le 2/\log 4$ for the product frequency — here, with no congruence
+restriction available, the second branch is active only through
+$nm \ge 4$, where Lemma~\ref{lem:offdiag}'s classes sharpen it
+through $nm \ge q-1$.
+
+\emph{The bound for $\mathcal O_2$ (triangle inequality).} Every
+term has $nm \ge 4$, so the inner integral is $\le 2/\log 4 =
+1/\log 2$ in modulus; with $\int_{\mathbb R}\Phi^2 = 2\pi bL$
+(Plancherel, as in the (G2) record) and the Chebyshev bound
+$\sum_{n \le X}\Lambda(n)n^{-1/2} < 2.08\sqrt X$ — partial
+summation from $\psi(x) < 1.03883\,x$ for all $x > 0$
+(\cite[Thm.~12]{RS62}: the quotient $\psi(x)/x$ takes its maximum
+at $x = 113$): $\psi(X)X^{-1/2} +
+\frac12\int_1^X\psi(t)t^{-3/2}dt < 1.03883\bigl(\sqrt X + (\sqrt X
+- 1)\bigr)$; the source's Lemma~5.1 states $\le 3\sqrt x$ for
+$x \ge x_0$, and either constant serves —
+\[
+|\mathcal O_2| \;\le\; \frac{1}{q-2}\cdot\frac{1}{2\pi^2}
+\cdot\frac{1}{\log 2}\cdot 2\pi bL
+\Bigl(\sum_{n \le X}\frac{\Lambda(n)}{\sqrt n}\Bigr)^2
+\;\le\; \frac{(2.08)^2\,b}{\pi\log 2}\cdot\frac{XL}{q-2}
+\;<\; 2\,\frac{XL}{q-2}
+\]
+($b \le 1$): the claimed $\mathcal O_2 \ll XL/(q-2)$, with
+constant $2$.
+
+\emph{The bound for $\mathcal O_1$ (Montgomery--Vaughan).} Follow
+the source's proof verbatim. For $n \ne m$ put $\vartheta := y_n -
+y_m \ne 0$; the inner integral equals $\bigl[(n/m)^{i(2T-x^+)} -
+(n/m)^{i(T+x^-)}\bigr]/(i\vartheta)$, and with
+\[
+\alpha^+_n := \int_0^T \Phi(x)^2 n^{ix}\,dx, \qquad
+\alpha^-_n := \int_{-T}^0 \Phi(x)^2 n^{ix}\,dx, \qquad
+|\alpha^\pm_n| \le \tfrac12\textstyle\int\Phi^2 = \pi bL
+\]
+($\Phi$ even), collecting the $x$-integration by the sign of $x$,
+\[
+\mathcal O_1 = -\frac{1}{q-2}\cdot\frac{1}{2\pi^2}\,\Re
+\sum_{n \ne m}\frac{a_na_m}{i\vartheta}
+\Bigl[\Bigl(\frac nm\Bigr)^{2iT}(\alpha^+_m + \alpha^-_n)
+- \Bigl(\frac nm\Bigr)^{iT}(\alpha^+_n + \alpha^-_m)\Bigr],
+\]
+a combination of four bilinear sums $\sum_{n\ne m}x_nz_m/(y_n-y_m)$
+with $\{|x_n|, |z_n|\} = \{a_n,\ a_n|\alpha^\pm_n|\}$. The weighted
+bilinear Hilbert inequality of Montgomery--Vaughan
+(\emph{Hilbert's inequality}, J. London Math. Soc. (2) 8 (1974),
+Theorem~2; Montgomery, \emph{Ten Lectures}, Ch.~7), imported in the
+form of the source's Lemma~5.2 (\cite[Lemma~2.2]{AF26}; statement
+and constant $\frac{3\pi}2$ unchanged, and this is its only
+appearance in the whole argument, there as here), gives, over the
+prime powers $\{y_n : n \le X\}$ with spacing $\delta_n :=
+\min_{n' \ne n}|y_n - y_{n'}|$, $\delta_n^{-1} \le 2n$ (consecutive
+prime powers: $\log(n'/n) \ge \log(1 + 1/n) \ge 1/2n$; the source's
+(5.3) $=$ \cite[(2.12)]{AF26}), hence $\sum_n a_n^2/\delta_n \le
+2\sum_{n \le X}\Lambda(n)^2 \le 2L\,\psi(X) < 2.08\,XL$:
+\[
+\Bigl|\sum_{n\ne m}\frac{x_nz_m}{y_n-y_m}\Bigr|
+\le \frac{3\pi}{2}\Bigl(\sum_n\frac{|x_n|^2}{\delta_n}\Bigr)^{1/2}
+\Bigl(\sum_m\frac{|z_m|^2}{\delta_m}\Bigr)^{1/2}
+\le \frac{3\pi}{2}\cdot\pi bL\cdot
+2\sum_{n\le X}\Lambda(n)^2 ,
+\]
+and, with the four sums and the outer $\frac{1}{2\pi^2}$,
+\[
+|\mathcal O_1| \;\le\; \frac{1}{q-2}\cdot\frac{4}{2\pi^2}\cdot
+\frac{3\pi}{2}\cdot\pi bL\cdot 2\sum_{n \le X}\Lambda(n)^2
+\;=\; \frac{6bL}{q-2}\sum_{n\le X}\Lambda(n)^2
+\;\le\; 6.3\,\frac{L^2X}{q-2},
+\]
+the claimed $\mathcal O_1 \ll L^2X/(q-2)$, with constant $6.3$
+($b \le 1$, $\Lambda(n) \le L$). No prime-distribution input beyond
+Chebyshev enters, and no congruence information is used or
+available: the Montgomery--Vaughan step is what replaces the
+$q$-thinning that Lemma~\ref{lem:offdiag}'s classes enjoy.
+
+\emph{Comparison with the main term (one scale).} Both bounds live
+on the scale of the double integral above — the $\iint$-scale of
+the source's (5.6) divided by $L^2$ (recall $K_\infty =
+L\Phi(\tau-\tau')$) — and on that scale the main term is $\bar M
+\asymp (b/2\pi)LTl^2$ (B.6: $L^2\bar M \asymp
+(b/2\pi)L^3Tl^2$); the ratios are scale-invariant:
+\[
+\frac{|\mathcal O_1|}{\bar M}
+\;\ll\; \frac{L^2X/(q-2)}{LTl^2}
+\;\le\; \frac{X}{(q-2)\,Tl}, \qquad
+\frac{|\mathcal O_2|}{\bar M} \;\ll\; \frac{X}{(q-2)\,Tl^2},
+\]
+using $L \le l$. Since $X = (qT/2\pi)^\lambda$, $X/(qT) =
+(2\pi)^{-\lambda}(qT)^{\lambda-1} \le q^{\lambda-1}$: at fixed
+$\lambda < 1$ both ratios are $o(1)$ with a power-of-$q$ margin —
+the \textup{(R1)} claim ``$o(\mathrm{main})$ since $X/q \to 0$'',
+with room. At the endgame $\lambda(q) = 1 - 1/\log\log q$,
+\[
+(qT)^{\lambda-1} = \exp\Bigl(-\frac{\log qT}{\log\log q}\Bigr)
+= \exp\Bigl(-(1+o(1))\,\frac{\log q}{\log\log q}\Bigr),
+\]
+faster than every fixed power of $\log q$ — the same
+super-polylogarithmic decay as the other $q$-power terms in the
+endgame audit of Section~\ref{sec:assembly}.
+
+\emph{Parity blocks.} The parity-resolved bookkeeping changes only
+the coefficient. Over the even characters $\sum_{\chi\
+\mathrm{even}}\chi(n)\bar\chi(m) = \frac{q-1}2(\mathbf 1_{n \equiv
+m} + \mathbf 1_{n \equiv -m})$, so the non-principal even average
+carries the classes with coefficient $\frac{q-1}{q-3}$ and the full
+sums with coefficient $-\frac{2}{q-3}$; the odd block contains no
+principal character and carries no correction at all; likewise for
+the product block with $mn \equiv \pm 1$. Recombining the
+$(q-3)/2$ even and $(q-1)/2$ odd non-principal characters restores
+exactly $-\frac{1}{q-2}$, and per block the two bounds above hold
+verbatim with $\frac{2}{q-3} \le \frac{3}{q-2}$ ($q \ge 5$). The
+$\tau = \tau'$ slice of this bookkeeping is Lemma~F(i)--(ii),
+machine-checked (\texttt{decoupling\_identity}; the parity
+identities are Lemma~\ref{lem:chars}'s, Lean
+\texttt{sum\_even\_characters}, \texttt{sum\_odd\_characters}).
+
+\emph{Scope, cross terms, and the import record.} Three closing
+points. (1) The $\mu_\kappa \times P$ cross terms carry their own
+$-(q-2)^{-1}$ correction, but it is a \emph{single} prime sum, not
+a bilinear one: on the trace scale it is bounded in
+Lemma~\ref{lem:trace}, Step~3(ii), and on the moment scale by the
+source's Prop.~5.7 value $M[\mu, P_X] \ll l\sqrt X$, giving $\ll
+l\sqrt X/(q-2)$ — the four-bound v1 form of that proposition is the
+import, per the bibliography note; the merged released statement
+(\cite[Prop.~5.5]{AF26}) is not consumed. (2) Nothing here feeds
+Lemma~\ref{lem:offdiag} or is fed by it: the inputs are
+Lemma~\ref{lem:chars}, Chebyshev--Mertens, Plancherel
+($\int\Phi^2 = 2\pi bL$) and Montgomery--Vaughan, all upstream, so
+the dependency graph of Section~\ref{sec:reduction} stays acyclic
+with B.7 added as a leaf. (3) The Step-4 remark of Lemma~F's proof
+(B.3) — that the $X < q/2$ upper bound there never needs this
+accounting — is unaffected and remains true: $\mathcal O_1,
+\mathcal O_2$ are carried for the second-moment \emph{evaluation},
+not for Lemma~F's upper bound.

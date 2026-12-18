@@ -1,0 +1,60 @@
+zeta-explorations — exploratory work on family-averaged critical-line
+zero proportions, including the Lean 4 development under lean/ZetaGap.
+Copyright 2026 Fredrik Prüzelius. The project's own code is licensed
+under the Apache License, Version 2.0 (LICENSE); its text and data under
+CC BY 4.0 (see README.md, "Licence").
+
+A copy of the Apache License, Version 2.0, under which the third-party
+software listed below is licensed, is included in this repository as
+LICENSES/Apache-2.0.txt.
+
+This repository includes software derived from Zeta23
+(https://github.com/anthropics/zeta-23-lean, tag v1.0,
+commit 3635e74826a4c1fcece7d1cd2b6fa75e43a00510),
+Copyright 2026 Anthropic, PBC, licensed under the Apache License,
+Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0).
+The derived files are the ones under lean/ZetaGap/ZetaGap/Upstream/;
+each carries an upstream notice (source file, upstream tag and commit,
+original copyright line) and a description of the local modifications.
+
+The upstream NOTICE of Zeta23 is reproduced in relevant part:
+
+    Zeta23 — a Lean 4 formalization of critical-line zero-proportion theorems
+    Copyright 2026 Anthropic, PBC
+
+    This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+    This product includes software derived from PrimeNumberTheoremAnd
+    (https://github.com/AlexKontorovich/PrimeNumberTheoremAnd),
+    Copyright the PrimeNumberTheoremAnd contributors, licensed under the
+    Apache License, Version 2.0.  The derived files are the ones under
+    Zeta23/FromPNTPlus/; each carries its upstream notice.
+
+This repository therefore also includes software derived from
+PrimeNumberTheoremAnd (via Zeta23's ports under Zeta23/FromPNTPlus/,
+vendored here under lean/ZetaGap/ZetaGap/Upstream/FromPNTPlus/),
+Copyright the PrimeNumberTheoremAnd contributors, licensed under the
+Apache License, Version 2.0.  Each such file carries the full provenance
+chain (PrimeNumberTheoremAnd source commit, Zeta23 port modifications,
+and the local import renaming) in its header.
+
+This repository also includes four Prop-valued definitions (the
+statements of the Lean 4 proof of the generalised Riemann hypothesis)
+copied from grh-lean (https://github.com/lsernau/grh-lean, commit
+72fead10, file grh-compact/src/Statements.lean), Copyright 2026
+Anthropic, PBC, licensed under the Apache License, Version 2.0
+(http://www.apache.org/licenses/LICENSE-2.0).  The copied text is the
+file lean/ZetaGap/ZetaGap/Paper1/GRHStatements.lean, which carries an
+upstream notice (source repository, commit and file, original copyright
+line) and a description of the local modifications (an enclosing
+namespace and comments).  Nothing else is copied from grh-lean.
+grh-lean's own NOTICE states: "This product is a rewriting of Levent
+Alpöge's Lean proof (see README.md). src/Statements.lean and the names
+and types of the five theorems in src/Main.lean are taken from that proof
+unchanged; lakefile.toml is adapted from it."
+
+The Lean development under lean/ZetaGap depends on, but does not include,
+Lean 4 (https://github.com/leanprover/lean4) and mathlib4
+(https://github.com/leanprover-community/mathlib4) with its standard
+dependency set, fetched by the build tool at the revisions pinned in
+lean/ZetaGap/lake-manifest.json.

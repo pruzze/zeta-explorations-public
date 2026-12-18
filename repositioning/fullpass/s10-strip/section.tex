@@ -1,0 +1,112 @@
+\section{The strip-conditional theorem}
+\label{sec:stripthm}
+
+Fix $\lambda \in (1,2)$, $\delta > 0$ and $B > 2 + \varepsilon_0$
+(strictly: the hypothesis height must exceed the window height).
+
+\begin{definition}[Hypothesis $\mathrm{ZFS}(\lambda, \delta, B)$]
+No Dirichlet $L$-function of conductor $k \le Q^{\lambda-1+\delta}$
+(including $k = 1$, i.e.\ $\zeta$) has a zero $\rho = \beta +
+i\gamma$ with $\beta > 1/\lambda$ and $|\gamma| \le (\log Q)^B$.
+\end{definition}
+
+\begin{theorem}[Theorem S; modular]\label{thm:strip}
+Assume $\mathrm{ZFS}(\lambda, \delta, B)$, and let the dyadic prime
+weight be the Gevrey-2 ramp of Section~\ref{sec:setup} (a standing
+hypothesis: the small-block module uses its quantified transform
+decay). Then, as $Q \to \infty$, in the CLLR family,
+\[
+\mathrm{avg}\, N_0^s(T, 2T) \;\ge\; (H_2(\lambda) - o(1))\,
+\mathrm{avg}\, N, \qquad H_2(\lambda) = 1 - \frac{1}{3\lambda^2},
+\]
+simple AND on the critical line; under $\mathrm{ZFS}(2-\varepsilon,
+\delta, B)$ for each $\varepsilon$: at least $11/12 - o(1)$.
+\end{theorem}
+
+The hypothesis is weaker than GRH in three independent directions —
+strip width ($\beta > 1/\lambda$, not $1/2$), conductor range
+(exponent $\lambda - 1 + \delta$, not all $k \le Q$), height
+(polylog, not all) — while the conclusion adds \emph{on the line} to
+CLLR's GRH-conditional \emph{simple}. At $\lambda \to 1^+$ the
+hypothesis thins toward a near-$1$ strip for a conductor range of
+exponent $\delta + o(1)$ and the conclusion tends to the
+unconditional Part I.
+
+\emph{Which pieces of Part~I are imported, and under which
+bandwidth hypotheses.} Part~I's prime side is scoped to $X < q/2$ and therefore to
+$\lambda < 1$, while Theorem~\ref{thm:strip} runs at
+$\lambda \in (1,2)$. The imported pieces are the
+\emph{bandwidth-agnostic} ones: Lemma~\ref{lem:blocks} (block
+structure and the inertia decomposition, which carries over verbatim),
+Lemma~\ref{lem:ranktrace} (the rank--trace certificate, likewise),
+the Gevrey window of Section~\ref{sec:setup} and
+Appendix~\ref{app:gevrey} (a \emph{standing} hypothesis here, not a
+convenience), Lemma~\ref{lem:tail} and Corollary~\ref{cor:tail}
+(the tail, at a quadrupled constant --- the linear factor
+$3\lambda/8$ of $D_0$ doubles, so $D_0$ itself goes up by $4$:
+$D_0 \le 0.57\,l^2$ at
+$\lambda = 2 - \delta$ against Part~I's $0.14\,l^2$, still
+$O(l^2)$, so one height $T = (\log Q)^{2+\varepsilon_0}$ serves all
+$\lambda < 2$; both figures are the coefficient of $l^2$ in $D_0$,
+not the ratio $D_0/T$ that the A6 row of
+Section~\ref{sec:setup} bounds by a numerically identical $0.14$),
+and the archimedean uniformity and interchange
+material of the repository draft's Appendices~B and~C ($\lambda$-free
+and monotone in $L = \lambda l$ respectively). This
+article's Appendix~\ref{app:decouple} is not among them:
+Lemma~F's hypothesis is $X < q/2$ and it belongs to Part~I's prime
+side. Together with the certificate arithmetic of
+Section~\ref{sec:partII} these constitute the zero side, and none of
+them uses $X < q/2$.
+
+Section~\ref{sec:reduction}'s reduction (R1)--(R6) is not
+imported, and could not be: it is Part~I's prime side for a single
+prime modulus, its step~(R2) rests on Lemma~F and its step~(R5)
+feeds Lemma~\ref{lem:offdiag}, both of which carry the hypothesis
+$X < q/2$; at $\lambda \in (1,2)$ with $X = Q^\lambda$ that
+hypothesis fails by a power of the conductor, which is precisely the
+case Lemma~\ref{lem:offdiag}'s scope note says would have to be
+redone. Nothing in the repository ledger
+(\texttt{strip-theorem.md} \S2, \S5) or in the companion note
+establishes the (R1)--(R6) statements in that regime. What plays
+their role at $\lambda \in (1,2)$ is instead the named prime-side
+hypothesis $P(\lambda)$ of Section~\ref{sec:partII} — the family
+trace and second-moment asymptotics for the CLLR family, a
+different family in which the congruence classes
+$m \equiv \pm n \pmod q$ are not the relevant objects at all — and
+$P(\lambda)$ is what $\mathrm{ZFS}$ is invoked to discharge.
+Theorem~\ref{thm:strip} therefore assumes
+$P(\lambda)$-under-$\mathrm{ZFS}$ at bandwidth $\lambda$; it does not
+transport Section~\ref{sec:reduction} past its declared scope.
+
+\emph{Proof architecture} (full ledger: repository,
+\texttt{strip-theorem.md}): the zero side is the imported material
+listed above, evaluated at bandwidth
+$\lambda$;\footnote{The corner evaluations are Lean-checked.} the
+trace, the $\Delta_0$-cancellation and the $\Delta_2$-piece are
+unconditional \cite{CIS}; the hybrid-large-sieve block assembly closes
+conductors $k \ge Q^{\lambda-1+\delta}$ unconditionally, and
+$\mathrm{ZFS}$ enters the small blocks through the pointwise bound
+$|A - \mathrm{pole}| \ll X^{1/\lambda - 1/2}\,\mathrm{polylog}$,
+with the aggregation exponents closing under the free-parameter
+constraints $\varepsilon_C < \varepsilon/2$,
+$\delta > 2\varepsilon_C$. The
+$k = 1$ pole content equals the $S_{U_0}/S_{L_0}$ pair of \cite{CLLR} evaluated
+at our weights (Lemma~P of the repository), whose cancellation is an
+exact residue identity surviving the $\tau$-twist \emph{pointwise}
+(the symmetrization factor $2$ of the untwisted case is not valid for
+$\tau \ne \tau'$; the two-term kernel is even in the
+Mellin variable, which is exactly what the half-residue collapse
+requires), and the surviving saturation residue takes the
+cross-correlation form
+$\int \hat\Phi(iu)\hat\Phi(-i(u+\tau-\tau'))\,du$ — the
+diagonal-localized Gabor kernel the moment hypothesis expects.
+Lemma~5 of \cite{CLLR} is RH-strength as
+stated, so the pole-pair evaluation itself uses
+$\mathrm{ZFS}$ (at conductor $1$, which the hypothesis range
+contains); the substitute evaluation carries error
+$O(X^{1/\lambda-1/2}(\log Q)^{O(1)})$ and every budget closes.
+The hybrid-large-sieve constant is derived explicitly
+($C_{\mathrm{HLS}} = 16$, Gallagher window-smoothing plus the sharp
+Selberg--Montgomery--Vaughan additive sieve); the derivation and its
+instantiation at this use site are Appendix~\ref{app:hls}.

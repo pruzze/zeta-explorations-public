@@ -1,0 +1,134 @@
+\section{AI-assisted methodology and provenance}
+\label{sec:methodology}
+
+Full transparency about how this document was produced, in place of
+a conventional authorship narrative. The mathematical derivations,
+the prose, the Lean formalizations, the numerical experiments and
+the drafts of every section were produced by Anthropic's Claude in
+extended autonomous sessions; the author set the goals, directed
+the program, made every strategic decision, and takes
+responsibility for the content. The method itself extends the
+source paper's inertia machinery, whose original development was
+likewise AI-assisted and externally validated. That result now has a
+human-authored released form, Alp\"oge--Furman \cite{AF26}, which
+prints the same division of labor on its first page — the mathematical
+argument discovered and written by Claude, the listed authors having
+verified the proof and taking responsibility for its content — and
+which carries a Lean~4 formalisation of \emph{both} its Theorem~A and
+its Dirichlet Theorem~B, in the same \texttt{zeta-23-lean} development
+that the machine layer of this article's imports points at (tag
+\texttt{v1.0}, toolchain v4.33.0-rc2, Mathlib \texttt{51e6992efd06};
+\texttt{\#print axioms} returning only \texttt{propext},
+\texttt{Classical.choice}, \texttt{Quot.sound}, with no
+\texttt{sorry}). Two boundaries of that verification are worth
+naming: what is formalised as Theorem~B is the printed Theorem~B, a
+statement about one fixed primitive $\chi$, so no family statement is
+formalised there either (repository,
+\texttt{scoop-assessment.md}); and, as the paper states of itself, the
+numerical ceiling of its \S7.2 rests on form-factor enclosures
+certified by interval arithmetic and \emph{not} checked by the Lean
+kernel.
+
+Internal quality control was adversarial: fresh AI instances with
+no stake in the text were repeatedly instructed to break the
+proofs. This process found and repaired genuine errors — among them
+a false ``case (i) applies verbatim'' claim in the
+$mn \equiv \pm 1$ off-diagonal (a real hole, with counterexample,
+repaired by a different argument), a threshold inconsistency pair
+in the Part~II frontier, and a misattributed unconditionality in a
+cited contour lemma. All rounds are documented in the repository
+(\texttt{referee-notes.md}); a per-step audit with
+claim/dependencies/failure-mode/verification status is maintained
+in \texttt{proof-audit.md}. Before any formal submission, every
+load-bearing step currently written out only in repository notes is
+slated for inclusion in the article or its appendices — the
+repository is an audit trail, not the final home of critical
+lemmas. The first batch is inlined here: the R2 decoupling lemma and
+the Lemma-5.4 import specification as Appendix~\ref{app:decouple}
+(B.6 for the latter), the $C_{\mathrm{HLS}}$ derivation as
+Appendix~\ref{app:hls}. A second batch follows in this version: the
+\textup{(R1)} accounting of the $-(q-2)^{-1}$-weighted bilinear
+sums (the repository draft's Lemma~4.5), inlined as
+Appendix~\ref{app:decouple}, B.7. These controls are \emph{internal}:
+no external mathematician has yet reviewed the argument, and the
+validation model we aspire to is the source paper's — an
+AI-produced argument is a promising draft until it has survived
+expert human attack.
+
+\emph{Comparison with the source campaign's review process.} The
+published account of how the source paper was produced records, for
+the claim this article imports: three blind hostile AI referees,
+forbidden to read one another and each assigned one joint of the
+argument; a separate re-derivation agent forbidden to read the
+proof; a cold-read AI referee of the finished draft; two further
+AI referees on the two-thirds lemma; and, in nearly every brief, a
+mandatory control case on which the Riemann Hypothesis is known to
+fail (\emph{How the two-thirds argument was found}, Anthropic 2026,
+pp.~4, 10--12; the volume states that no text in it was written or
+edited by a human and that its mathematics has not been
+independently verified). The process behind this article has a
+different shape: five documented rounds of adversarial re-reading by
+fresh instances (\texttt{referee-notes.md}), sequential rather than
+blinded from one another, together with external critical readings
+archived in the repository (\texttt{external-review/}); the
+falsification controls are the synthetic off-line-zero and
+adversary-lattice worlds of \texttt{zeta\_synth.py} and
+\texttt{stress\_case\_iv.py}, the same instrument used less
+systematically than the source campaign used it; and formal
+verification (Lean~4, 70 theorems) with a committed log per
+numerical claim, which the source campaign did not have. One number
+from that account is imported directly into our audit: its own
+hostile AI referee assigned credence $\approx 0.4$ to ``at least two
+thirds unconditionally'', the doubt attaching to the prime-side
+background that this article consumes, so no credence in Theorem~1.1
+can exceed it (repository, \texttt{proof-audit.md}, Part~D).
+
+\emph{The blind protocol, for the one item that needed it.} The
+closure of (G1) — the Lemma-5.4 majorant matching of
+Section~\ref{sec:gaps} — was produced under a pre-registered blind
+protocol rather than by a single derivation. A task brief was frozen
+and committed before any run (commit \texttt{14e8091}, 854 lines): it
+reproduced verbatim every extract of the two sources needed for the
+matching, fixed the notation collisions between them, declared the
+source gaps, and stated non-negotiable requirements — line-by-line
+treatment of every displayed inequality, every logarithm named and
+bounded, every interchange licensed with its majorant exhibited, and a
+final inequality with written exponents. Two solvers of different
+models then ran that identical brief independently and sealed (Opus,
+15~August, 1150 lines; Fable, 17~August, 847 lines), with no
+mathematical content — not even the verdict — returned to the
+coordinator before both had finished; a third agent then graded them
+blind, as $X$ and $Y$ with no model labels, having first recomputed
+the load-bearing steps from the brief itself, and the model identities
+were revealed only after the grading was fixed. Both solvers returned
+\textsc{closes} and, by visibly different routes and presentations,
+derived the \emph{same} error bound with consistent constants,
+\[
+|\mathcal E_1| + |\mathcal E_2| \;\ll\; c_\varrho L^3l^2\Psi_0
+\bigl(\log T + \log\Psi_0 + O(1)\bigr) \;\asymp\;
+(2+\varepsilon_0)L^3l^2(\log\log q)^2 ,
+\]
+agreeing on every exponent, on all three named logarithms, on the two
+structural corrections to Appendix~B.6 (the region for
+$\mathcal E_1$, the envelope), and on the decisive transcription point
+that the source's printed factor $l$ is $\log T$ in origin and is
+therefore $(2+\varepsilon_0)\log\log q$, not $\log q$, in the family.
+The strengths proved complementary rather than redundant: the Opus
+solution was the more complete certificate (explicit constants,
+including $c_\varrho \le 31.3$ computed from this article's own
+profile, and full coverage of the brief's checklist, including a
+lattice-window mismatch the other missed), while the Fable solution
+was the sharper diagnostician (the scale analysis that resolved this
+article's two conflicting accountings, and a geometrically false
+lattice-tail claim in B.6 that the other never stated) — each caught
+something the other did not, so the consolidated verification of
+record uses the first's derivation with the second's diagnosis.
+Two caveats belong with the result: it is a single experiment
+($n = 1$) on one problem, so it supports no general claim about the
+models; and agreement between two solvers is weaker evidence than it
+looks when both read the same brief — they shared one error (an
+understated counterfactual, off by a factor $L$, caught only in
+adjudication), which is the measurable trace of a common blind spot.
+The brief, both sealed solutions, the blind comparison and the
+consolidated verification of record are in the repository
+(\texttt{experiment-5.4/}).

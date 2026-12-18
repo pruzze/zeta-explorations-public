@@ -1,0 +1,57 @@
+# --- OS / editor noise -------------------------------------------------
+.DS_Store
+*~
+
+# JetBrains project files are currently TRACKED (.idea/*.xml, *.iml).
+# Recommendation, not yet acted on: untrack them
+#   git rm -r --cached .idea
+# and uncomment the next line. They are one machine's editor state and
+# carry no mathematical content, but removing them is the repo owner's
+# call, not a cleanup script's.
+# .idea/
+
+# --- Python ------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+
+# --- Lean / lake -------------------------------------------------------
+# The build tree and the vendored Mathlib checkout (~7.7 GB) must never be
+# committed. lean/ZetaGap/.gitignore already carries "/.lake"; this is the
+# belt-and-braces version for any nested or future Lean project.
+.lake/
+**/.lake/
+*.olean
+*.ilean
+
+# --- LaTeX build products ----------------------------------------------
+# The PDFs in latex/ ARE tracked on purpose: latex/review-package.pdf is
+# what gets mailed to reviewers, and scripts/check_consistency.py
+# cross-checks the recomputed numbering against latex/family-theorem.pdf,
+# so a reader who cannot run tectonic still gets the check. Only the
+# intermediate files are ignored.
+# NB: a bare "*.log" is deliberately NOT used — the numerical run
+# transcripts in the repo root (dirichlet_family.log, k1_choke.log, ...)
+# are tracked evidence. Only latex/'s build log is ignored.
+latex/*.log
+*.aux
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# --- Deliberately NOT ignored ------------------------------------------
+# data/*.npz, data/*.txt  (~10 MB total): the computed Dirichlet zeros and
+#   the Odlyzko tables. Tracked ON PURPOSE — they are the input to every
+#   numerical claim in the article, and regenerating the q <= 307 family
+#   costs ~20 min of Hurwitz-zeta evaluation. Reproducibility beats repo
+#   size at this scale. Revisit only if the family is extended by an order
+#   of magnitude, at which point Git LFS (not .gitignore) is the answer.
+# G_zero.npy, meta.npy, tau.npy (~1.5 MB): regenerable in ~2 s by
+#   `python3 zeta_gram.py`, so these are genuinely build artifacts and
+#   could be ignored. Left tracked because `zeta_synth.py` reads them and
+#   the documented run order assumes they exist. Low-stakes either way.
+
+# (Experiment 5.4 seal lifted 17/8 after the blind comparison)

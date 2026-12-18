@@ -1,0 +1,17 @@
+ window eps_win eps0 c_pair   log10 q0
+ ingham     0.5    2      1 12313295.0
+ ingham     0.5    2      2 20000000.0
+ ingham     1.0    2      1     4507.1
+ ingham     1.0    2      2     5910.4
+ ingham     1.5    2      1     2100.1
+ ingham     1.5    2      2     2126.5
+ ingham     2.0    2      1     2060.7
+ ingham     2.0    2      2     2061.1
+   kbox     0.5    2      1  2063584.3
+   kbox     0.5    2      2  7861307.1
+   kbox     1.0    2      1     3710.1
+   kbox     1.0    2      2     5135.7
+   kbox     1.5    2      1     2087.4
+   kbox     1.5    2      2     2113.9
+   kbox     2.0    2      1     2060.6
+   kbox     2.0    2      2     2061.0

@@ -1,0 +1,8 @@
+R_w = 16 pi^2/125 = 1.263309; cells = 300; FLOATING POINT
+beta= 1.00  plateau(R)=0.67250  ramp(R)=0.67250 [(1+p)/2=0.83625]  allramp(R)=0.58833
+beta= 1.25  plateau(R)=0.79020  ramp(R)=0.78770 [(1+p)/2=0.89385]  allramp(R)=0.69274
+beta= 1.40  plateau(R)=0.82836  ramp(R)=0.82082 [(1+p)/2=0.91041]  allramp(R)=0.72377
+beta= 1.50  plateau(R)=0.84611  ramp(R)=0.83395 [(1+p)/2=0.91697]  allramp(R)=0.73632
+beta= 1.60  plateau(R)=0.85949  ramp(R)=0.84205 [(1+p)/2=0.92102]  allramp(R)=0.74422
+beta= 1.75  plateau(R)=0.87361  ramp(R)=0.84777 [(1+p)/2=0.92389]  allramp(R)=0.75002
+beta= 2.00  plateau(R)=0.88677  ramp(R)=0.84913 [(1+p)/2=0.92456]  allramp(R)=0.75158

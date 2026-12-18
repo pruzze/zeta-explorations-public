@@ -1,0 +1,148 @@
+\section{The reduction through the source paper's \S 5}
+\label{sec:reduction}
+
+Lemma~\ref{lem:offdiag} \emph{assumed} that each opposite-sign
+off-diagonal pair carries the weight $\min(T, 2/|\log(m/n)|)$, and
+each same-sign pair (the $mn \equiv \pm 1$ classes) the weight
+$2/\log(mn)$. This section certifies both assumptions by running
+the averaged second moment through the source paper's \S 5
+machinery, averaging \emph{before} estimating.
+Write, per character, $L^2\tr\widetilde G_\chi^2 = \iint_{\mathbb R^2}
+K(\tau,\tau')^2\,\nu_\chi(\tau)\nu_\chi(\tau')\,d\tau\,d\tau'$
+— the paper's (5.6), an exact identity over $\mathbb R^2$ with the lattice
+kernel $K$, whose proof is $\chi$-blind; the main-term form with
+$\Phi(\tau-\tau')^2$ over $I \times I$ is what remains after the
+Lemma-5.4 error treated in (R2). Average over the $q-2$
+non-principal characters. Six steps:
+
+\emph{(R1) Averaged density product.} $\nu_\chi = \mu_{\kappa(\chi)}
++ P_{X,\chi}$ splits the average into parity blocks; the character
+sums of Lemma~\ref{lem:chars} (plain and parity-resolved) leave the
+classes $m \equiv \pm n$ and $mn \equiv \pm 1 \pmod q$
+\emph{plus} the $-(q-2)^{-1}$-weighted full bilinear sums that the
+orthogonality identity carries: by Montgomery--Vaughan mean-value
+bounds these obey $\mathcal O_1 \ll L^2 X/(q-2)$ and $\mathcal
+O_2 \ll XL/(q-2)$, both $o(\mathrm{main})$ since $X/q \to 0$ at
+$\lambda < 1$; they are carried, not dropped. The full accounting —
+the objects, their weights, both bounds with explicit constants,
+and the main-term comparison — is written out in
+Appendix~\ref{app:decouple}, B.7, superseding Lemma~4.5 of the
+repository draft (\texttt{family-theorem-draft.md}), which carried
+it as a two-line pointer while its inlining was a declared writing
+task (through Version~2.2). It is deliberately \emph{not} listed
+among (G1)--(G3) of Section~\ref{sec:gaps}, the bounds being
+standard Montgomery--Vaughan applications at sizes comfortably
+below the main term.
+The $-1$ classes are real: at $q = 43$ one has $2^7 = 128 \equiv -1$,
+and the measured parity-resolved averaged prime density (rms
+$0.0908/0.0906$ against predicted $0.0893$) confirms the $128$-term.
+
+\emph{(R2) End effects must be averaged first.} The paper's
+$\mathcal E_1, \mathcal E_2$ bounds (its Lemma 5.4) use the
+pointwise bound $|\nu_\chi| \le B \approx l + 4\sqrt X$; per
+character, $\sqrt X = (qT)^{\lambda/2}$ is a fatal power of $q$. But
+both errors are bilinear in $(\nu, \nu')$, so we run them on the
+\emph{averaged} kernel $\mathrm{avg}_\chi[\nu_\chi(\tau)
+\nu_\chi(\tau')]$. By Cauchy--Schwarz over the family this is
+$\le \bar B(\tau)\bar B(\tau')$ with $\bar B(\tau)^2 :=
+\mathrm{avg}_\chi\,\nu_\chi(\tau)^2 \ll
+\bigl(l + \log(2 + |\tau|/T)\bigr)^2$ — bounded $\ll l^2$ on
+compact windows, with the archimedean growth at large $|\tau|$
+absorbed by the stretched-exponential Gevrey envelope exactly as in
+the paper's own $\mathcal E_2$ treatment (a flat ``$\ll l^2$
+pointwise'' claim would be false on the unbounded region): the
+effective $B^2$ is $l^2$, not $X$, and the substituted Lemma-5.4
+errors obey $|\mathcal E_1| \ll L^3\bar B_I^2\Psi_0$ and
+$|\mathcal E_2| \ll L^3\bar B_I^2\Psi_0\log T$ with
+$\bar B_I := \sup_{|\tau| \le 2T}\bar B(\tau)$,
+$\bar B_I^2 \le 0.229\,l^2$, $\Psi_0 \asymp \log L$ and
+$\log T = (2+\varepsilon_0)\log\log q$; on the $\iint$-scale of
+(5.6) the main term is $L^2\bar M \asymp (b/2\pi)L^3Tl^2$, and
+the relative error is $\asymp (2+\varepsilon_0)(\log\log q)^2(\log
+q)^{-(2+\varepsilon_0)} = o(1)$ for every fixed $\varepsilon_0 > 0$
+— the matching is closed (Section~\ref{sec:gaps}, item (G1), and
+Appendix~B.6).
+The majorant $\bar B(\tau)^2 \ll l^2$ is proved \emph{freestanding}
+in Appendix~\ref{app:decouple} — from character orthogonality, an
+elementary Chebyshev--Mertens diagonal bound and the size relation
+$X < q/2$ alone, with no input from Lemma~\ref{lem:offdiag}, and
+fully uniform in $\tau$, with its exact identity machine-checked in
+Lean~4 (secondary: repository,
+\texttt{freestanding-l2-lemma.md}). That appendix also writes out, in
+B.6, the exact import specification this step consumes from the
+paper's Lemma 5.4, together with the closed, adjudicated accounting
+of the substitution of $\bar B(\tau)\bar B(\tau')$ for its constant
+$B^2$ (two independent blind derivations, blindly adjudicated;
+Section~\ref{sec:gaps}, item (G1)).
+
+\emph{(R3) Archimedean square.} The paper's Prop.~5.5 ports per
+parity $\kappa \in \{0,1\}$ verbatim ($\mu_\kappa$ is smooth,
+$\ll l$ on $I$, monotone in $|\tau|$; the conductor enters only
+additively); the parity average changes the main term by an
+$O(1/T)$-relative amount, giving the $2\pi b L\int \bar\mu^2$ term.
+
+\emph{(R4) Diagonal.} Lemma~\ref{lem:diag}: the
+principal-character-subtracted coefficient is
+$[\varphi(q)-1]/(q-2) = 1$ exactly for prime $q$ (no $O(1/q)$ here),
+prime powers of $q$ cost $(\log q)^2/q$, and the paper's $\mathcal D$
+appears with density $l$.
+
+\emph{(R5) Congruence off-diagonals — the weights certified.} From
+the paper's (5.10), the opposite-sign pair $(m,n)$, $m \ne n$, enters
+through the inner $\tau'$-integral of $(n/m)^{i\tau'}$ over an
+interval of length $\le T$: modulus at most $\min(T, 2/|\log(m/n)|)$,
+times the outer $2\pi b L$-structure. For the same-sign
+($\chi\chi$) terms the same inner integral runs over the product
+frequency $(mn)^{i\tau'}$, giving modulus at most
+$\min(T, 2/\log(mn)) = 2/\log(mn)$ on the $mn \equiv \pm 1$
+classes (where $mn \ge q-1$ makes the second branch active). These
+are precisely the weights consumed by Lemma~\ref{lem:offdiag},
+whose four-case counting then disposes of all four congruence
+classes. Both weights, and the outer structure, are now derived in
+this article's own normalisation rather than read off: see the
+closure record for item~(G2) in Section~\ref{sec:gaps}. The
+$2\pi bL$ written here is retained as a declared over-estimate — the
+derived per-pair constant is $(bL/\pi)(1 + O(1/q))$, smaller by a
+factor $2\pi^2$. The dependency chain \emph{within this step} is
+strictly one-directional — source (5.10) $\to$ weight extraction
+(this step) $\to$ Lemma~\ref{lem:offdiag}'s counting — and no
+output of Lemma~\ref{lem:offdiag} feeds back into the weight
+extraction.
+
+\emph{What the decoupling establishes, and what it does not.} What
+is proved beyond that one-directionality is exactly the decoupling
+of Appendix~\ref{app:decouple}: Lemma~F supplies (R2)'s majorant
+$\bar B(\tau)^2 \ll l^2$ from character orthogonality, an elementary
+diagonal bound and $X < q/2$ alone, with no input from
+Lemma~\ref{lem:offdiag}. Hence \textbf{(R2) is out of the cycle}
+(R2) $\to$ family kernel bound $\to$ Lemma~\ref{lem:offdiag} $\to$
+(R5) $\to$ (R2) that an earlier draft carried. With that edge
+removed, and with the chain of the previous paragraph
+one-directional, \emph{the dependency graph is acyclic as written}.
+The validity and normalisation of the source-(5.10) import — item~(G2)
+of Section~\ref{sec:gaps}, the ``(5.10) weight-import audit'' — is a
+separate question, and it is now settled affirmatively by the
+derivation recorded there. The two
+statements should still be read as the distinct things they are and
+neither weakened into the other: acyclicity is a property of the
+graph this article writes
+down, and it says nothing about whether the weights at
+its source node are the right ones; that is what the audit
+establishes. Earlier versions of this step
+asserted acyclicity without recording that (G2) is what the
+one-directionality rests on, and described the surviving
+Lemma~\ref{lem:offdiag}/(R5) pair as a two-node cycle of open
+well-foundedness; the chain above does not support that description —
+the pair is a leaf consumed only by the assembly of
+Section~\ref{sec:assembly}.
+
+\emph{(R6) Parity resolution.} The $\mu_\kappa \times P$ cross terms
+require the parity-resolved sums of Lemma~\ref{lem:chars}; the
+$\pm 1$-class structure is machine-checked\footnote{Lean:
+\texttt{sum\_even\_characters}, \texttt{sum\_odd\_characters}.} and
+the cross terms reduce to single prime sums over the classes
+$n \equiv \pm 1$, bounded as in Lemma~\ref{lem:trace}.
+
+Together (R1)--(R6) reduce the averaged second moment to
+$(1/\lambda + \lambda/3)\avg N(1 + o(1))$, closing the loop used in
+Section~\ref{sec:assembly}.

@@ -1,0 +1,37 @@
+\section{Part II outlook: the family window at support 2}
+\label{sec:partII}
+
+At bandwidth $\lambda \in (1, 2)$, with the $W(q/Q)$-averaged family
+of primitive characters and the saturated pair-correlation input
+$F(\beta) = \min(|\beta|, 1)$, the certificate of
+Lemma~\ref{lem:ranktrace} evaluates in closed form:
+\[
+m_F(\lambda) = \frac{1}{\lambda} +
+\frac{2}{\lambda^2}\int_0^\lambda (\lambda - \beta) F(\beta)\,
+d\beta, \qquad
+H_2(\lambda) := 2 - m_F(\lambda) = 1 - \frac{1}{3\lambda^2},
+\]
+\emph{exactly} the \"Ozl\"uk--CLLR function $1 - 1/(3\alpha^2)$
+(\cite[Lemma~9]{CLLR}, whose ancestor is \cite{Ozluk})
+— here obtained from Sylvester inertia with no positivity of pair
+sums and hence no GRH, and certifying \emph{on the critical line} in
+addition to \emph{simple}. Endpoints $H_2(1) = 2/3$,
+$H_2(2) = 11/12$; monotone. \emph{(Lean:
+\textup{\texttt{certificate\_closed\_form}},
+\textup{\texttt{certificate\_support\_two}},
+\textup{\texttt{family\_mean\_\allowbreak square\_counting}}.)} The modular theorem
+(repository, \texttt{part2-inertia-port.md}): under a single named
+prime-side hypothesis $P(\lambda)$ — the family trace and second
+moment asymptotics, whose saturation main term is CLLR's exact
+$S_{L_0}$ residue identity (the identity is hypothesis-free; its
+evaluation rides on a zero-free-strip input, see
+Section~\ref{sec:stripthm}) and whose auxiliary-moduli blocks
+$d \ge \sqrt X$ close by the large sieve —
+at least $11/12 - \varepsilon$ of primitive Dirichlet zeros at
+polylogarithmic height are simple and on the critical line, with no use of GRH
+anywhere. What remains of $P(\lambda)$ is quantified in the frontier
+section below: sufficiency reduces to $(\lozenge\lozenge)$, whose
+unconditional proof is quasi-RH-hard; the strip-conditional theorem
+is the sharpest available formulation.
+
+

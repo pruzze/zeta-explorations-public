@@ -1,0 +1,15 @@
+/Users/pruzze/Dev/zeta-explorations/dirichlet_lambda.py:137: RuntimeWarning: divide by zero encountered in matmul
+  tab[i0:i1] = 2 * L * (np.cos(np.outer(rg[i0:i1] * L, S)) @ wq)
+/Users/pruzze/Dev/zeta-explorations/dirichlet_lambda.py:137: RuntimeWarning: overflow encountered in matmul
+  tab[i0:i1] = 2 * L * (np.cos(np.outer(rg[i0:i1] * L, S)) @ wq)
+/Users/pruzze/Dev/zeta-explorations/dirichlet_lambda.py:137: RuntimeWarning: invalid value encountered in matmul
+  tab[i0:i1] = 2 * L * (np.cos(np.outer(rg[i0:i1] * L, S)) @ wq)
+/Users/pruzze/Dev/zeta-explorations/dirichlet_lambda.py:145: RuntimeWarning: divide by zero encountered in matmul
+  Gz = B @ B.T
+/Users/pruzze/Dev/zeta-explorations/dirichlet_lambda.py:145: RuntimeWarning: overflow encountered in matmul
+  Gz = B @ B.T
+/Users/pruzze/Dev/zeta-explorations/dirichlet_lambda.py:145: RuntimeWarning: invalid value encountered in matmul
+  Gz = B @ B.T
+q=151 (syntetisk), lams=[1.0, 1.4, 1.73]
+     cue: R = 1.3534  1.1923  1.1213   kvot = 1.0000  0.8810  0.8285   pred-kvot = 1.0000  0.8572  0.8181
+ poisson: R = 2.0231  1.7742  1.6248   kvot = 1.0000  0.8770  0.8031   pred-kvot = 1.0000  0.8572  0.8181

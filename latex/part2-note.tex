@@ -1,0 +1,1090 @@
+% part2-note.tex — standalone Part II companion note: the certificate at
+% support 2, the strip-conditional Theorem S, Lemma D and the four-wall map,
+% with the C_HLS = 16 derivation (which is Part II machinery only).
+% Sources of truth remain part2-inertia-port.md, strip-theorem.md and
+% part2-dispersion-draft.md in the repository; the polished statements are
+% those of the Part I article (latex/family-theorem.tex), from which this
+% note is assembled.
+% Compile: tectonic part2-note.tex  (no packages beyond ams* + geometry).
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.2in]{geometry}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem*{thmHLS}{Theorem HLS}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\avg}{\operatorname{avg}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Frob}[1]{\lVert #1\rVert_F}
+\newcommand{\Ghat}{\widehat{G}}
+\newcommand{\e}{\mathrm{e}}
+
+\title[The family window at support 2]{The family window at support
+$2$: a strip-conditional theorem, and the frontier of the prime
+side\\ \normalsize Part~II companion note to \emph{Two thirds of the
+low-lying zeros of Dirichlet $L$-functions, on average}}
+
+\author{Fredrik Pr\"uzelius}
+\address{Independent researcher, Sweden \\
+ORCID: \texttt{0009-0006-9202-9610}}
+\email{fredrik@pruzelius.se}
+\thanks{Produced with extensive AI assistance (Anthropic's Claude);
+the division of labor, the adversarial review process and the
+provenance conventions are those of the Part~I article
+\cite{partI}, Section~8, and are not repeated here. Nothing in this
+note has been refereed. Formal verification (Lean~4 + Mathlib) covers
+the certificate arithmetic of Section~\ref{sec:cert} at its corners
+only; no analytic step of this note is formalized.}
+
+\date{Version 0.1-draft, August 16, 2026}
+
+\begin{document}
+\begin{abstract}
+This is a companion note, and everything in it is conditional or
+programmatic. It collects the Part~II material of \cite{partI}: the
+evaluation of the inertia certificate at bandwidth
+$\lambda \in (1,2)$, where it takes the closed form
+$H_2(\lambda) = 1 - 1/(3\lambda^2)$ --- exactly the
+\"Ozl\"uk--Chandee--Lee--Liu--Radziwi\l\l{} Lemma~9 function, here
+obtained from Sylvester inertia with no positivity of pair sums and
+hence \emph{without GRH on the zero side}, and certifying zeros
+\emph{on the critical line} in addition to \emph{simple}; a
+strip-conditional theorem (Theorem~\ref{thm:strip}) stating that a
+zero-free strip $\beta > 1/\lambda$ for conductors up to
+$Q^{\lambda-1+\delta}$ at polylogarithmic heights --- far weaker than
+GRH in strip width, conductor range and height --- already yields
+$H_2(\lambda)$, hence $11/12$ as $\lambda \to 2^-$; and the
+obstruction analysis of the prime side, whose single open statement
+is Lemma~\ref{lem:D} and whose verdict is that the unconditional
+completion is quasi-RH-hard. \textbf{No unconditional theorem is
+proved here.} The unconditional result of this program --- at least
+$2/3 - o(1)$ of the low-lying zeros of Dirichlet $L$-functions mod a
+prime $q$ simple and on the critical line, on average over the
+non-principal characters --- is Theorem~1.1 of the Part~I article
+\cite{partI}, which is where the reader should look for a theorem;
+this note assumes Part~I's zero-side machinery, its Gevrey window and
+its certificate as explicit imports (Section~\ref{sec:imports}) and
+never reproves them. The status of every module is declared in the
+ledgers of Sections~\ref{sec:cert}--\ref{sec:frontier} and the open
+items are collected in Section~\ref{sec:open}; nothing here is
+refereed, and no record or priority claim of any kind is made.
+\end{abstract}
+\maketitle
+
+\section{What this note is}\label{sec:scope}
+
+The Part~I article \cite{partI} proves --- modulo one declared
+analytic step of its own --- an unconditional statement at bandwidth
+$\lambda \to 1^-$. Its closing sections then sketch what happens when
+the bandwidth is pushed past $1$: the same certificate keeps
+evaluating, in closed form, all the way to support $2$, and the
+target becomes $11/12$ of the low-lying zeros of primitive Dirichlet
+$L$-functions simple and on the critical line. That is Part~II, and
+it is the subject of this note.
+
+Three external readers have suggested that Part~I and Part~II want to
+be separate documents. This note exists so that the option can be
+inspected rather than argued about: it is what the Part~II material
+looks like when it is made to stand on its own. It is a decision aid.
+It is \emph{not} a committed split: \cite{partI} is unchanged and
+still contains all of this material in compressed form, and if the
+split is not adopted this file is simply deleted.
+
+\emph{Status conventions} (the same as Part~I's). A statement called a
+theorem or a lemma here is either (a) explicitly conditional on a
+named hypothesis, (b) marked \emph{open}, or (c) an import from
+\cite{partI} carrying that article's own status. Module ledgers use
+three values --- \textsc{proved/written}, \textsc{written}
+(a complete argument exists at the stated rigor level but has not
+been refereed), \textsc{verified-in-outline} (the exponent
+bookkeeping has been checked, the prose has not been written out) ---
+and every row is shown, including the ones that are not green. Where
+this note is fuller than \cite{partI}, the extra material is drawn
+from the repository working documents and its provenance is marked in
+the text.
+
+\section{Relation to Part~I: the imports}\label{sec:imports}
+
+This note is self-contained as a \emph{statement}, not as a proof: it
+consumes the following from \cite{partI} without reproving them. All
+of them are bandwidth-agnostic --- this is the reason the program
+exists at all --- except where a constant is noted to change.
+
+\begin{itemize}
+\item[(I1)] \emph{Block structure and the inertia decomposition}
+(\cite[Lemma~3.1]{partI}). For each $\chi$ the zero multiset of
+$L(s,\chi)$ is invariant under $\rho \mapsto 1 - \bar\rho$, so the
+near-window truncation splits as
+$\widehat A_\chi = P_\chi + Q_\chi$ with $P_\chi \succeq 0$,
+$\operatorname{rank}P_\chi \le s_1(\chi) + s_2(\chi)$,
+$\tr P_\chi \le N_{\mathrm{on},\chi}(I')$ and
+$n_+(Q_\chi) \le p(\chi)$. That the negative index of a truncation of
+Weil's quadratic functional counts off-line zero pairs is Bombieri's
+\cite{Bom00}; the rank-and-positive-index form is the source paper's
+Proposition~4.1 \cite{paper}. \emph{Ports verbatim to
+$\lambda \in (1,2)$.}
+\item[(I2)] \emph{The certificate} (\cite[Lemma~3.2]{partI}, the
+source paper's Lemma~3.2 + Prop.~4.4(ii)): per character
+\[
+s_1(\chi) \;\ge\; 4\tr\Ghat_\chi - 2N_\chi(I') -
+\Frob{\Ghat_\chi}^2 - (\text{tails}),
+\]
+linear in $\tr$ and $\Frob{\cdot}^2$ with $\chi$-independent
+coefficients, hence averaging termwise over the family. This is the
+one object the whole of Part~II is built on. \emph{Ports verbatim.}
+\item[(I3)] \emph{The Gevrey window} (\cite[\S1 and
+Appendix~A]{partI}): the compactly supported flat-top $\varphi$ with
+the integral-of-bump ramp
+$\varrho_B(x) = I_b^{-1}\int_0^x h(t)h(1-t)\,dt$,
+$h(t) = \e^{-1/t}\mathbf 1_{t>0}$, $I_b = 7.0299\cdot 10^{-3}$, which
+is Gevrey-2 with provable constants and has transform decay
+\[
+|\widehat\varphi(r - iy)| \le \e^{L|y|/2}C_\varrho(1+w|r|)|r|^{-1}
+\e^{-\frac23\sqrt{w|r|}}, \qquad
+C_\varrho = 2\e^{9/2}/I_b \le 2.6\cdot 10^4,
+\]
+for $|y| \le 1/2$. This is a \emph{standing hypothesis} of
+Theorem~\ref{thm:strip}, not a convenience: the small-block module of
+Section~\ref{sec:stripthm} uses the quantified super-polynomial decay
+and would not close for a generic smooth bump.
+\item[(I4)] \emph{The tail bound}, at the doubled constant
+(\cite[Lemma~3.4, Cor.~3.5]{partI}). The only $\lambda$-dependence on
+the zero side is the strip factor $X^{1/2} = (qT/2\pi)^{\lambda/2}$,
+beaten by $\e^{2c_\varrho\sqrt{wD_0}}$ once
+$D_0 = ((\lambda + \varepsilon_0/2)l/(4c_\varrho))^2/w$; at
+$\lambda = 2-\delta$, $c_\varrho = 2/3$, this is
+$D_0 \le 0.57\,l^2$ --- four times Part~I's $0.14\,l^2$, still
+$O(l^2)$, and the window bookkeeping error $O(D_0 l) = O(l^3)$ still
+loses to the main term $T l$. Consequently \emph{one} height
+$T = (\log Q)^{2+\varepsilon_0}$ serves all $\lambda < 2$: the
+certificate is $T$-agnostic above that (repository,
+\texttt{part2-inertia-port.md} \S5.2).
+\item[(I5)] \emph{Archimedean uniformity and the interchanges}
+(\cite[Appendices~B, C]{partI}): $\lambda$-free and monotone in
+$L = \lambda l$ respectively, hence uniform on compacta of $(1,2)$.
+\item[(I6)] \emph{Not the reduction.} An earlier version of this
+list imported Part~I's \S6 reduction (R1)--(R6) at bandwidth
+$\lambda \in (1,2)$. That was a scope violation, corrected here to
+match \cite[\S10]{partI}: Part~I's prime side is scoped to
+$X < q/2$, hence to $\lambda < 1$, and nothing in the repository
+ledger establishes the (R1)--(R6) statements at $\lambda \in
+(1,2)$. What plays their role here is the named prime-side
+hypothesis $P(\lambda)$, which is what ZFS is invoked to discharge;
+(I4)'s doubled constant is spent in the tail passage instead.
+\end{itemize}
+
+Two honesty points about the imports. First, Part~I's formerly
+self-declared open analytic items — the last of them the Lemma-5.4
+majorant matching — were closed on 17~August 2026, with dated records
+in \cite[\S7]{partI}; they are \emph{prime-side} items, so none of
+(I1)--(I6) ever depended on them, but the $\lambda \to 1^+$ limit of
+Theorem~\ref{thm:strip} degenerates to Part~I's theorem and therefore
+inherits its status: the closures are internal work, and nothing in
+either document is externally refereed. Second, the family here is the
+Chandee--Lee--Liu--Radziwi\l\l{} arrangement --- moduli $q \asymp Q$
+with a smooth weight $W(q/Q)$ supported in $(1,2)$, primitive
+characters $\chi$ mod $q$ --- and not Part~I's single prime modulus.
+The $W$-average over moduli is exactly what buys support beyond $1$
+on the prime side; the zero side does not notice the difference,
+except that complex characters now genuinely occur and are handled by
+the $\chi \leftrightarrow \bar\chi$ pair blocks of
+Section~\ref{sec:cert}.
+
+Throughout: $T = (\log Q)^{2+\varepsilon_0}$, $I = (T, 2T]$,
+$\lambda \in (1,2)$ fixed, $L = \lambda\log(qT/2\pi)$,
+$X = \e^L = (qT/2\pi)^\lambda$, Gabor lattice
+$\tau_k = T + 2\pi k/L$, $0 \le k < d = \lfloor LT/2\pi\rfloor$,
+$\Ghat_\chi$ the normalized Gram matrix of the Weil form against the
+lattice states, and $\avg$ the $W(q/Q)/\varphi^*(q)$-weighted family
+average.
+
+\section{The certificate at bandwidth $\lambda \in (1,2)$}
+\label{sec:cert}
+
+\subsection*{The closed form}
+
+The certificate (I2) is linear in $\tr\Ghat_\chi$ and
+$\Frob{\Ghat_\chi}^2$, so everything reduces to the family averages of
+those two quantities. Write $m_F$ for the second-moment functional
+with pair-correlation input $F$,
+\[
+m_F(\lambda) = \frac{1}{\lambda} +
+\frac{2}{\lambda^2}\int_0^\lambda (\lambda-\beta)F(\beta)\,d\beta ,
+\]
+and take the GUE-saturated input $F(\beta) = \min(|\beta|, 1)$. For
+$\lambda \in [1,2]$,
+\[
+\int_0^\lambda(\lambda-\beta)F(\beta)\,d\beta
+= \int_0^1(\lambda-\beta)\beta\,d\beta +
+\int_1^\lambda(\lambda-\beta)\,d\beta
+= \Bigl(\frac\lambda2 - \frac13\Bigr) + \frac{(\lambda-1)^2}{2},
+\]
+so
+$m_F(\lambda) = \frac1\lambda + \frac1\lambda - \frac{2}{3\lambda^2} +
+\frac{(\lambda-1)^2}{\lambda^2}$, and the common denominators
+collapse:
+\[
+\boxed{\;H_2(\lambda) \;:=\; 2 - m_F(\lambda)
+\;=\; \frac{3\lambda^2-1}{3\lambda^2} \;=\; 1 - \frac{1}{3\lambda^2}.\;}
+\]
+\sloppypar
+Endpoints $H_2(1) = 2/3$ (continuous with Part~I) and
+$H_2(2) = 11/12$; $H_2'(\lambda) = 2/(3\lambda^3) > 0$, so every
+increment of provable bandwidth buys proportion; $H_2(\sqrt3) = 8/9$.
+\emph{(Lean: \texttt{certificate\_\allowbreak closed\_form},
+\texttt{certificate\_\allowbreak support\_two},
+\texttt{certificate\_mono},
+\texttt{family\_mean\_\allowbreak square\_counting}.)}
+
+\subsection*{Identification with the \"Ozl\"uk--CLLR function, and what
+inertia adds}
+
+\"Ozl\"uk \cite{Ozluk} and Chandee--Lee--Liu--Radziwi\l\l{}
+\cite{CLLR} evaluate, on GRH, the Fej\'er-kernel pair sum for this
+family to $(1 + 1/(3\alpha^2))N$ (their Lemma~9), whence a simple-zero
+proportion $\ge 2 - (1 + 1/(3\alpha^2)) = 1 - 1/(3\alpha^2)$:
+\emph{the same function of the same bandwidth}. The identification is
+term by term and not an analogy --- $4\tr - 2N$ is Montgomery's
+$(2 - m_\rho)$-trick in inertia language and $\Frob{\Ghat}^2$ is the
+kernel pair sum --- with two differences, both in our favour and both
+structural:
+
+\begin{itemize}
+\item The certificate never mentions the ordinates $\gamma$, so it
+does not need them to be real. That is the entire GRH-removal on the
+zero side: no positivity of pair sums, no reality of zeros, no
+Fej\'er kernel is used anywhere in Section~\ref{sec:cert}.
+\item Inertia certifies zeros \emph{on the critical line}
+($\operatorname{rank}P \le s_1 + s_2$ lives on the line), which no
+Fej\'er argument sees. CLLR's GRH-conditional conclusion is
+\emph{simple}; ours is \emph{simple and on the line}.
+\end{itemize}
+
+\emph{No pair data enters} (checked against the source campaign's own
+account; repository, \texttt{part2-inertia-port.md} \S4 and
+\texttt{companion-volume-notes.md} \S5.1). The certificate is the
+$c = 2$ form of the rank--trace lemma in the application shape the
+source run used for $\zeta$, which uses only $\tr$, $N(I')$ and
+$\Frob{\cdot}^2$; that run states explicitly that its per-pair item
+is not needed and that optimising $c$ instead of fixing $c = 2$ gains
+nothing at the extremal configuration. This note carries no per-pair
+or edge-pair argument and none is added. The $\chi \leftrightarrow
+\bar\chi$ pairing below is a \emph{block} pairing, a different object.
+
+\subsection*{Complex characters: the pair blocks}
+
+For real $\chi$ the Gram matrix $G_\chi$ is real symmetric on its own.
+For complex $\chi$ the correct object is the pair block
+$G_{\chi,\bar\chi} := \operatorname{diag}(G_\chi, G_{\bar\chi})$: with
+$J$ the intertwining of $u_\rho \mapsto u_{1-\bar\rho}$ one has
+$JG_\chi J^{-1} = \overline{G_{\bar\chi}}$, so the pair block commutes
+with the antilinear symmetry and Sylvester applies to its real form.
+The counting inequality then holds per pair, and since $N$, $s_1$,
+$\tr$ and $\Frob{\cdot}^2$ are all additive over the pair and
+symmetric under $\chi \leftrightarrow \bar\chi$, the family average
+over pairs equals the family average over characters --- no double
+counting, no loss. (Implicit in Part~I, where the modulus is prime and
+the point does not arise as sharply; made explicit here because at
+$\lambda \in (1,2)$ the CLLR family carries genuinely complex
+Gauss-sum phases, none of which enter the certificate. Repository,
+\texttt{part2-inertia-port.md} \S5.1.)
+
+\subsection*{The modular theorem}
+
+All the arithmetic is isolated in one hypothesis.
+
+\begin{definition}[Hypothesis $P(\lambda)$]\label{def:P}
+As $Q \to \infty$, with $\avg$ the family average,
+\[
+\text{(P-tr)}\quad \avg \tr\Ghat_\chi = \avg N\cdot(1 + o(1)),
+\qquad
+\text{(P-mom)}\quad \avg \Frob{\Ghat_\chi}^2 =
+\avg N\cdot\bigl(m_F(\lambda) + o(1)\bigr),
+\]
+with $F(\beta) = \min(|\beta|,1)$, uniformly for $\lambda$ in
+compacta of $(1,2)$.
+\end{definition}
+
+\begin{theorem}[modular; unconditional zero side]\label{thm:modular}
+Fix $\lambda \in (1,2)$ and assume $P(\lambda)$. Then, as
+$Q \to \infty$,
+\[
+\avg N^{s}_{0,\chi}(T, 2T) \;\ge\; (H_2(\lambda) - o(1))\cdot\avg N,
+\qquad H_2(\lambda) = 1 - \frac{1}{3\lambda^2},
+\]
+simple and on the critical line. In particular, under $P(\lambda)$ for
+every fixed $\lambda < 2$ with errors uniform on compacta: at least
+$11/12 - \varepsilon$, with no use of GRH anywhere.
+\end{theorem}
+
+\begin{proof}[Proof (given the imports)]
+Average (I2) termwise, insert $P(\lambda)$, and get
+$\avg s_1/\avg N \ge 4 - 2 - m_F(\lambda) = H_2(\lambda)$; the tails
+are (I4) at the doubled constant, the complex characters are the pair
+blocks above, the interchanges are (I5). The endgame
+$\lambda(Q) = 2 - 1/\log\log Q$ uses only continuity and
+monotonicity of $H_2$ and the uniformity clause. No new idea.
+\end{proof}
+
+\begin{remark}[what $P(\lambda)$ does and does not contain]
+$P(\lambda)$ contains \emph{no zero-side statement whatsoever}. It is
+a theorem of CLLR on GRH for the low-lying window (their Theorem~2 +
+Lemma~2); the height-$T$ version is the same computation with the
+$p^{-i\tau}$-twist carried through. One amendment, found in review and
+recorded here because it is easy to get wrong: the $S_{L_0}$
+saturation entry is height-uniform \emph{only on the diagonal}
+$\tau_k = \tau_l$. Off the diagonal it is the cross-correlation
+\[
+\frac{1}{2\pi}\int\widehat\Phi(iu)\widehat\Phi(-i(u+\tau_k-\tau_l))\,du
+\cdot A Q\log(Q/X)\cdot X^{-i(\tau_k-\tau_l)},
+\]
+the unimodular phase dropping in $\Frob{\cdot}^2$ but not in an
+entrywise quote; quoting $\int|\widehat\Phi|^2$ entrywise off the
+diagonal is wrong. (Repository,
+\texttt{part2-inertia-port.md} Remark~(i), as amended in
+adversarial internal review; computation in \texttt{shift-computation.md} \S5.2.)
+\end{remark}
+
+\subsection*{Status ledger for the zero side}
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.42\textwidth}p{0.54\textwidth}@{}}
+\hline
+piece & status \\
+\hline
+certificate arithmetic, $H_2 = 1 - 1/(3\lambda^2)$ &
+proved; endpoints and monotonicity Lean-checked \\
+per-$\chi$ inertia blocks, rank--trace & import (I1)--(I2), ports
+verbatim \\
+Gevrey tail at $\lambda < 2$ & import (I4), $\lambda^2$-constant,
+same $T$ \\
+consistency with \"Ozl\"uk--CLLR Lemma~9 & exact: the same function
+$1 - 1/(3\alpha^2)$ \\
+(P-tr) & unconditional in skeleton (divisor kernel; Lean:
+\texttt{congruent\_prime\_moduli\_le}) \\
+(P-mom), saturation main term & residue identity hypothesis-free;
+its \emph{evaluation} is ZFS-conditional \\
+(P-mom), blocks $d \ge \sqrt X$ & unconditional (large sieve) \\
+(P-mom), blocks $d < \sqrt X$ & \textbf{open} --- the dispersion
+program, Section~\ref{sec:frontier} \\
+\hline
+\end{tabular}
+\end{center}
+
+The zero side is done. Everything that remains is a purely prime-side,
+GRH-free analytic-number-theory statement --- which is the subject of
+the next two sections. (Repository, \texttt{part2-inertia-port.md}
+\S7.)
+
+\section{The strip-conditional theorem}\label{sec:stripthm}
+
+This is the sharpest formulation the obstruction analysis of
+Section~\ref{sec:frontier} permits, and the positive product of that
+analysis. Fix $\lambda \in (1,2)$, $\delta > 0$ and
+$B > 2 + \varepsilon_0$ \emph{strictly}.
+
+\begin{definition}[Hypothesis $\mathrm{ZFS}(\lambda,\delta,B)$]
+\label{def:zfs}
+No Dirichlet $L$-function of conductor $k \le Q^{\lambda-1+\delta}$
+(including $k = 1$, i.e.\ $\zeta$) has a zero $\rho = \beta + i\gamma$
+with
+\[
+\beta > \frac1\lambda \qquad\text{and}\qquad |\gamma| \le (\log Q)^B .
+\]
+\end{definition}
+
+The strictness of $B > 2 + \varepsilon_0$ is load-bearing and is
+stated here because \cite{partI} compresses it to a parenthesis: the
+hypothesis height must exceed the window height by a positive power of
+$\log Q$, since a hypothetical zero sitting just above height
+$(\log Q)^{2+\varepsilon_0}$ would be at $O(1)$ distance from the
+integration range, where $\widehat\varphi$ gives no decay. Strict
+separation is exactly what lets the Gevrey tail beat $X^{1/2}$; see
+the tail computation in the proof architecture below. (Repository,
+\texttt{strip-theorem.md} \S1.)
+
+\begin{theorem}[Theorem S; modular]\label{thm:strip}
+Assume $\mathrm{ZFS}(\lambda,\delta,B)$, and let the dyadic prime
+weight $w$ be the Gevrey-2 ramp of import (I3) --- a standing
+hypothesis, since the small-block module uses its quantified transform
+decay. Then, as $Q \to \infty$, in the CLLR family,
+\[
+\avg N_0^s(T, 2T) \;\ge\; (H_2(\lambda) - o(1))\,\avg N,
+\qquad H_2(\lambda) = 1 - \frac{1}{3\lambda^2},
+\]
+simple AND on the critical line; under
+$\mathrm{ZFS}(2-\varepsilon,\delta,B)$ for each $\varepsilon$: at
+least $11/12 - o(1)$.
+\end{theorem}
+
+\begin{remark}[on the hypothesis]\label{rem:zfs}
+(i) It is weaker than GRH in three independent directions: strip
+width ($\beta > 1/\lambda$, not $\beta > 1/2$), conductor range
+(exponent $\lambda - 1 + \delta$, not all $k \le Q$), and height
+(polylog, not all heights). (ii) Its content is nevertheless
+asymptotic in $Q$ with a \emph{growing} conductor range, so
+finite computations of Platt class illustrate it but cannot verify
+it --- a point worth making explicitly, since ``weaker than GRH''
+invites the wrong kind of optimism. (iii) At $\lambda \to 1^+$ the
+hypothesis thins toward a near-$1$ strip for a conductor range of
+exponent $\delta + o(1)$ --- a power of $Q$, never a bounded set ---
+and the conclusion tends to the unconditional Part~I; the two limits
+are consistent. (iv) CLLR obtain $11/12$ \emph{simple} from full GRH;
+Theorem~\ref{thm:strip} obtains $11/12$ \emph{simple and on the line}
+from the thin strip. (Repository, \texttt{strip-theorem.md} \S1,
+remarks (i)--(iv); (ii) and the correction in (iii) are review
+findings that \cite{partI} does not carry.)
+\end{remark}
+
+\subsection*{Proof architecture, module by module}
+
+\begin{itemize}
+\item \textbf{(Z) Zero side} [\textsc{proved/written}]. Exactly
+Section~\ref{sec:cert}: per-character Sylvester inertia and
+rank--trace, certificate arithmetic $H_2 = 1 - 1/(3\lambda^2)$,
+Gevrey tails at the doubled constant, complex-character pair blocks,
+uniformity ledger. Consumes precisely (P-tr) and (P-mom); contributes
+no zero-location input.
+\item \textbf{(P-tr) Family trace} [\textsc{proved}, unconditional in
+skeleton]. Divisor-kernel counting, archimedean factor per parity.
+\item \textbf{(P-mom) decomposition} [\textsc{proved} on the CIS
+template \cite{CIS,CIS2}]: $\Delta = \Delta_0$-parts (which cancel
+exactly, coefficient-blind) $+\;\Delta_2$ (free coefficients, CIS
+Prop.~5.1, surviving the $\tau$-twist and the $W$-weights with polylog
+losses) $+\;\Delta_1$ (the $SS_1$-piece). The diagonal main term is
+unconditional; the saturation main term is the $S_{L_0}$ residue,
+whose \emph{identity} is hypothesis-free and whose \emph{evaluation}
+is $\mathrm{ZFS}$-conditional --- see Lemma~P below.
+\item \textbf{($SS_1$ assembly)} [\textsc{written}]. Compactly
+supported $\Lambda$-weights are finite Dirichlet polynomials, so no
+analytic continuation is needed anywhere; the
+$1/\varphi(k)$-weighted dyadic hybrid-large-sieve blocks give
+$\sum_{k \asymp \kappa} \ll (\kappa T + X/\kappa)\cdot\mathrm{polylog}$,
+so blocks with $\kappa \ge Q^{\lambda-1+\delta}$ are inside the budget
+$Q^{1+\varepsilon}/C$ \emph{unconditionally}. This is where the
+conductor range of $\mathrm{ZFS}$ comes from: only smaller $\kappa$
+need help.
+\item \textbf{(Small blocks under $\mathrm{ZFS}$)}
+[\textsc{verified-in-outline}, arithmetic independently re-derived] --- the one
+conditional module; see the explicit assembly below.
+\item \textbf{(Endgame)} $\lambda(Q) \to 2^-$ under
+$\mathrm{ZFS}(2-\varepsilon)$: continuity and monotonicity of $H_2$
+(Lean: \texttt{certificate\_mono}) plus the (Z)-uniformity ledger.
+\end{itemize}
+
+\subsection*{Lemma P: the pole content}
+
+\begin{lemma}[Lemma P; written]\label{lem:P}
+In the small-block assembly, the total pole content --- what is
+obtained by replacing each conductor-$1$ prime polynomial by its pole
+term $P(t) = \int w(x)x^{-1/2-it}dx$ --- equals the
+$S_{U_0} + S_{L_0}$ pair of CLLR \S3 evaluated at our weights, whose
+mutual cancellation and residual saturation main term are an exact
+residue identity. The evaluation of each member rests on CLLR's
+Lemma~5, which is RH-strength as stated; under
+$\mathrm{ZFS}(\lambda,\delta,B)$ --- conductor $1$ being in range ---
+a substitute Lemma~$5'$ holds with error
+$O(X^{1/\lambda-1/2}(\log Q)^{O(1)})$, and the pole identity, hence
+the cancellation, is untouched.
+\end{lemma}
+
+Three things in this deserve to be said out loud, since they are the
+kind of thing a compressed account loses.
+
+\emph{(a) $\mathrm{ZFS}$ is consumed twice.} It powers the
+pole-subtracted remainder, and it also powers the pole-pair
+evaluation itself. An earlier version of this program described the
+pole content as unconditional; that was wrong (adversarial-review
+finding F1) and is corrected here. The contour arithmetic and the
+residue structure are hypothesis-free; only the error term is
+conditional.
+
+\emph{(b) The cancellation survives the $\tau$-twist pointwise.} Both
+the $U_0$ main term and the $L_0$ residue at $s = 0$ land on the
+identical factor
+$\widehat\Phi(\tfrac12-i\tau)\widehat\Phi(\tfrac12-i\tau')
+X^{1-i(\tau+\tau')}\widehat W(0)K(0)\Sigma$ with opposite signs, so
+their sum is identically zero. One trap was navigated: CLLR's
+symmetrization factor $2$ is illegal for $\tau \ne \tau'$, and the
+honest two-term kernel is \emph{even} in the Mellin variable, which is
+exactly what the half-residue collapse requires. What survives is the
+$s = 1$ residue --- the saturation main term --- and it is not
+twist-blind: it becomes the cross-correlation
+$\int\widehat\Phi(iu)\widehat\Phi(-i(u+\tau-\tau'))du$ times a
+unimodular phase, i.e.\ the diagonal-localized Gabor kernel that
+(P-mom) expects. (Repository, \texttt{shift-computation.md}.)
+
+\emph{(c) Two hygiene points from round~5.} $\mathrm{ZFS}$ clears only
+$\beta > 1/\lambda$, so zeros may sit near the parked contour
+$\Re w' = \tfrac12 + 2\varepsilon$ where $\zeta'/\zeta$ is not
+$\ll \log$; place that line generically, at distance
+$\gg (\log Q)^{-B-1}$ from the $\le (\log Q)^{B+1}$ window-zero real
+parts by pigeonhole, and use partial fractions --- no exponent moves.
+And Lemma~$5'$ is asserted only on the $\tau$-domain
+$|\tau| \le 2T$ of all its applications; at $|\tau| \approx
+(\log Q)^B$ the tail separation degenerates and nothing is claimed.
+
+Two further recorded caveats, for the record rather than because they
+bite: induced-versus-primitive corrections (an induced $\Psi$ mod $d$
+differs from its primitive $\psi$ at $m$ with $(m,d) > 1$, which on
+$\Lambda$-support is prime powers $p^j \mid d$, of total mass
+$\ll X^{1/2+o(1)}$ --- negligible, but corrections, not identities);
+and the case restriction that the saturation $s = 1$ residue exists in
+CLLR's Case~1, $1 < \alpha < 2$ only, consistent with
+$\lambda \in (1,2)$.
+
+\subsection*{The block assembly, with explicit constants}
+
+The following is the level of detail at which the exponent
+bookkeeping can actually be checked; \cite{partI} compresses it to two
+sentences. Write
+$A_\chi(t) := \sum_{X < m \le 2X}\Lambda(m)w(m)\chi(m)m^{-1/2-it}$
+(a finite polynomial of length $\le 2X$; the $\tau$-twist is absorbed
+into $t$). Source: repository, \texttt{strip-theorem.md} \S5.
+
+\emph{(5a) Coefficient mass.} With $|w| \le 1$ and
+$\Lambda(m) \le \log 2X$,
+\[
+M_2 := \sum_{X<m\le 2X}\frac{\Lambda(m)^2w(m)^2}{m}
+\le (\log 2X)^2\log 2\,(1 + 1/X).
+\]
+
+\emph{(5b) The hybrid large sieve block.} By Theorem~HLS of
+Appendix~\ref{app:hls} with $K = K_1 = 2\kappa$ and $T_0 = 2T$ (the
+symmetric window $[-2T,2T]$ contains the shifted $(T,2T]$, the
+$\tau$-twist's effective ordinates having been checked to stay
+inside),
+\[
+\sum_{\kappa \le k < 2\kappa}\;\sideset{}{^*}\sum_{\chi\,(k)}
+\int_{-2T}^{2T}|A_\chi(t)|^2dt \;\le\;
+16\,(8\kappa^2T + X)M_2 = (128\kappa^2T + 16X)M_2 ,
+\]
+and with Rosser--Schoenfeld $1/\varphi(k) \le (C_0\log\log
+4\kappa)/\kappa$, $C_0 = \e^\gamma + o(1) \le 2$ in our range (the
+$\log\log$ is a polylog and is carried), the weighted block obeys
+$\le C_0\log\log(4\kappa)(128\kappa T + 16X/\kappa)M_2$.
+
+\emph{(5c) Dyadic summation.} Over $\kappa = 2^j$ with
+$\kappa_+ \le \kappa \le K = Q^{1-\varepsilon_C}$, where
+$\kappa_+ := Q^{\lambda-1+\varepsilon_C-\varepsilon}$ is the
+conditional/unconditional crossover,
+\begin{align*}
+\sum_{\text{blocks}} &\le C_0\log\log(4K)(256KT + 32X/\kappa_+)M_2 \\
+&= C_0\cdot\mathrm{polylog}\cdot(Q^{1-\varepsilon_C} +
+Q^{1+\varepsilon-\varepsilon_C})M_2
+\;\ll\; Q^{1+\varepsilon-\varepsilon_C}(\log Q)^A ,
+\end{align*}
+using $X = Q^\lambda$ --- the budget, with room.
+
+\emph{(5d) The small blocks $k < \kappa_+$ under $\mathrm{ZFS}$.}
+Expand each $A_\chi(t) = \mathrm{pole}\cdot\mathbf 1_{k=1} -
+\sum_\rho h_t(\rho) + E_{\mathrm{triv}}$, with
+$|E_{\mathrm{triv}}| \le 4X^{-1/2}\log 2X$ and the pole disposed of by
+Lemma~\ref{lem:P}. Under $\mathrm{ZFS}$ the window zeros
+($|\gamma| \le (\log Q)^B$) are polylog many by Riemann--von Mangoldt
+at conductor $\le \kappa_+$ and each contributes
+$\ll X^{\beta-1/2} \le X^{1/\lambda-1/2}$, so
+\[
+\Bigl|\sum_\rho h_t(\rho)\Bigr| \le
+\bigl[A_0(\log Q)^B\log(\kappa_+(T+3))\bigr]\cdot
+\bigl[C_\varrho X^{1/\lambda-1/2}\bigr]
+\le C_1 X^{1/\lambda-1/2}(\log Q)^{B+2}
+\]
+(zeros left of $\tfrac12$ only damp). The high tail
+$|\gamma| > (\log Q)^B$, where no hypothesis holds and $\beta \le 1$
+gives only $X^{\beta-1/2} \le X^{1/2}$, is killed by the Gevrey
+envelope $|h_t(\rho)| \le C_\varrho X^{1/2}
+\e^{-\frac23\sqrt{\eta(|\gamma|-2T)}}$ against the Riemann--von
+Mangoldt density: since $B > 2+\varepsilon_0$ strictly,
+$(\log Q)^B - 2T \ge (\log Q)^B/2$ eventually and the exponential is
+$\e^{-c(\log Q)^{B/2}}$, which beats $X^{1/2} = \e^{\lambda\log Q/2}$
+precisely because $B/2 > 1$. \emph{This is where the strict separation
+in Definition~\ref{def:zfs} earns its keep.} The tail is
+$\ll X^{-A}$ for every $A$, so
+$\int_{(T,2T]}|A - \mathrm{pole}|^2 \le
+2T\,C_1^2X^{2/\lambda-1}(\log Q)^{2B+4} + X^{-A}$ and
+\[
+\sum_{k<\kappa_+}\frac{1}{\varphi(k)}\sideset{}{^*}\sum_{\chi}\int
+\;\le\; \kappa_+ T\,C_1^2X^{2/\lambda-1}(\log Q)^{2B+4}
+= C_1^2\,Q^{1+\varepsilon_C-\varepsilon}(\log Q)^{2B+6+\varepsilon_0},
+\]
+inside the budget \emph{precisely when} $\varepsilon_C < \varepsilon$.
+Robustness: any strip margin $\beta \le 1/\lambda - \delta''$ buys a
+further factor $Q^{-2\lambda\delta''}$.
+
+\emph{(5e) The $L$-side entry.} CLLR's $S_{L_E}$ (their Lemma~8, on
+GRH) admits the same pointwise treatment, because of a range
+coincidence: every $L$-side modulus lies inside the $\mathrm{ZFS}$
+conductor range. Since $e \le acX/Q$, the modulus obeys
+$ae \le a^2cX/Q \le C^2X/Q = Q^{\lambda-1+2\varepsilon_C+o(1)}$ (worst
+case $a \asymp ac \asymp C$), so taking $\delta > 2\varepsilon_C$ ---
+free --- all of $L_E$ is conditional territory and there is no
+crossover on the $L$-side at all. CLLR's own factorization of the
+$(p,r)$-double sum is exact up to the diagonal $p = r$, so squaring
+the pointwise bound is legitimate with no Cauchy--Schwarz step; the
+weight mass is $\ll (XC/Q)\cdot\mathrm{polylog}$, and
+\[
+S_{L_E} \ll (XC/Q)\,C_1^2X^{2/\lambda-1}(\log Q)^{2B+O(1)}
+= Q^{1+\varepsilon_C}\cdot\mathrm{polylog},
+\]
+against the budget $Q^{1+\varepsilon-\varepsilon_C}$: this closes for
+$\varepsilon_C < \varepsilon/2$, a tightening of the free-parameter
+discipline that is harmless since both parameters are free. For
+comparison, GRH would give $S_{L_E} \ll X^{1+\varepsilon}
+C^{1+\varepsilon}/Q$, a \emph{power} better --- $\mathrm{ZFS}$ just
+barely suffices, which is the expected shape for a minimal
+hypothesis.
+
+All constants ($C_0 \le 2$, $C_{\mathrm{HLS}} = 16$,
+$C_1 = A_0C_\varrho$, the polylog exponents) are explicit and
+$\lambda$-uniform on compacta, and CLLR's imported error terms check
+out against $Q^{1+\varepsilon-\varepsilon_C}$ for $X = Q^\lambda$,
+$\lambda < 2$, $C = Q^{\varepsilon_C}$ (the largest being
+$XC/Q = Q^{\lambda-1+\varepsilon_C}$, which needs $\lambda < 2 -
+\varepsilon_C$ --- fine on compacta). The free-parameter discipline in
+force is therefore
+\[
+\varepsilon_C < \varepsilon/2, \qquad \delta > 2\varepsilon_C,
+\qquad \varepsilon' \ll (\varepsilon-\varepsilon_C)/(4\lambda),
+\qquad B > 2+\varepsilon_0 ,
+\]
+the last of which is $\mathrm{ZFS}$'s own, and all of which are
+simultaneously satisfiable.
+
+\subsection*{The honest ledger}
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.46\textwidth}p{0.50\textwidth}@{}}
+\hline
+module & status \\
+\hline
+(Z) zero side, certificate, Lean corners & \textsc{proved/written} \\
+(P-tr), $\Delta_0$-cancellation, $\Delta_2$, ledger rows (i)--(ii) &
+\textsc{proved} (CIS / here) \\
+exponent count, $\varepsilon_C < \varepsilon$;
+$\mathrm{ZFS}$-pointwise chain &
+\textsc{verified-in-outline} (arithmetic independently re-derived) \\
+$SS_1$ assembly typesetting (dyadic HLS blocks) & \textsc{written},
+round-5 confirmed \\
+pole matching at $k = 1$ & \textsc{written}, independently confirmed
+(Lemma~\ref{lem:P}) \\
+$\widehat h$-admissibility constants & resolved by citation, given
+the standing Gevrey-$w$ hypothesis \\
+$C_{\mathrm{HLS}}$ & derived, $= 16$; Appendix~\ref{app:hls} \\
+\hline
+\end{tabular}
+\end{center}
+
+What this ledger says, stated plainly: \emph{no open rows remain}, and
+Theorem~\ref{thm:strip} stands as a modular conditional theorem whose
+write-up is internally complete at the stated rigor level, after five
+documented rounds of adversarial review (repository,
+\texttt{strip-theorem.md} v0.5, \S\S6--7a). What it does \emph{not}
+say: that any of it has been read by an external mathematician, or
+that ``verified-in-outline'' is the same as a written proof. It is
+not. Two of the rows above were promoted from outline to written only
+after a round that denied closure, and the review history is part of
+the claim, not decoration.
+
+\section{Lemma D and the four-wall map}\label{sec:frontier}
+
+The single statement separating the family from an \emph{unconditional}
+$11/12$ is:
+
+\begin{lemma}[Lemma D; open]\label{lem:D}
+With $a_p = \log p\,\Phi(p/X)p^{-1/2-i\tau}$, $X = Q^\lambda$,
+$1 < \lambda < 2-\delta$: unconditionally
+$SS_1(\Lambda\times\Lambda) \ll Q^{1-\delta'}$, uniformly in the CLLR
+outer weights, where $SS_1$ is the $\Psi_1$-remainder of the
+asymptotic-large-sieve decomposition.
+\end{lemma}
+
+Everything else in $P(\lambda)$ is closed: the trace by divisor
+counting, the $\Delta_0$-terms by exact cancellation, the
+$\Delta_2$-piece by the free-coefficient large sieve, and the
+auxiliary blocks $d \ge \sqrt X$ by the classical sieve, all
+unconditionally; the saturation main term by the $S_{L_0}$ residue
+identity, whose evaluation is strip-conditional
+(Section~\ref{sec:stripthm}); and the $\tau$-twist costs only powers
+of $\log Q$ throughout.
+
+\subsection*{Why the dependence is structural}
+
+The contour method requires the analytic continuation of the
+coefficient Dirichlet series to the critical line without poles, and
+for prime coefficients that series is $-L'/L$ --- poles at every zero.
+Four routes around this are each blocked at a precisely identified
+wall.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.27\textwidth}p{0.35\textwidth}p{0.32\textwidth}@{}}
+\hline
+route & wall & documented \\
+\hline
+R1: per-block estimates & the large-sieve crossover $E_0 = \sqrt X$ &
+\texttt{gevrey-family.md} \S4g \\
+R2: zero-density with absolute values & power-versus-log at
+$\sigma$ near $1$ ($g(1) = \lambda > 1$) &
+\texttt{gevrey-family.md} \S4n \\
+R3: Cauchy--Schwarz positive envelopes & prime-pair correlation at
+large shifts $h \approx X/T$ & \texttt{part2-dispersion-draft.md}
+\S\S7--8 \\
+R4: $L$-function structure through the contour & the $L'/L$ pole
+field itself & \texttt{gevrey-family.md} \S4i:5 \\
+\hline
+\end{tabular}
+\end{center}
+
+The four are mutually irreducible in current technology, and --- this
+is the point of the map, and the reason it was worth drawing --- they
+form a \emph{closed cycle}: R1 is beaten by aggregation, which runs
+into R3; R3's sign structure is restored by the contour method, which
+runs into R4; R4's poles are counted by density, which is R2; and R2
+sends one back to per-block estimates. Lemma~\ref{lem:D} therefore
+requires a genuinely new idea at one of the four walls.
+
+One correction inside R3 is worth carrying, because it is an instance
+of the discipline this program tries to keep: the wall was first
+labelled ``twin-prime-hard'', which was wrong --- the genuine
+$\Delta_1$-kernel localizes pair gaps to $|p-r| \gtrsim Q^{1-\varepsilon}$,
+so small gaps are structurally excluded. Redoing the count, the
+dominant off-diagonal contribution sits at gaps $h \approx X/T \gg
+Q^{1-\varepsilon}$, comfortably inside the kernel's support. The wall
+stands; only its name changed. The obstruction is unprovable
+cancellation in prime-pair correlations at \emph{large} shifts, which
+is exactly as hard as at small ones.
+
+The one route not excluded by the cycle --- aggregate-level
+Kloosterman dispersion --- was investigated and closed separately:
+Vinogradov completion gains $\sqrt k$ only for $k \le X^{2/5}$, i.e.\
+$\lambda \ge 5/2$, and BFI/Zhang technology requires a fixed residue
+class, whereas our object is of variance type. No known technology
+applies.
+
+\subsection*{The bottom of the well}
+
+The map bottoms out in a single classical statement. For compactly
+supported prime weights no analytic continuation is needed at all ---
+the coefficient series is a finite Dirichlet polynomial --- and
+running the assembly through the $1/\varphi$-weighted hybrid large
+sieve shows that Lemma~\ref{lem:D} \emph{follows} from: for some
+$\eta > 2 - 2/\lambda$,
+\[
+(\lozenge\lozenge)\qquad
+\int_T^{2T}\Bigl|\sum_{m \asymp X}\Lambda(m)w(m)m^{-\frac12-it}
+- (\text{pole term})\Bigr|^2 dt \;\ll\; X^{1-\eta},
+\qquad T = \mathrm{polylog}(X),
+\]
+together with its analogues over the conductor range
+$k \le Q^{\lambda-1+\delta}$ --- a power range, never a bounded set.
+In words: power-saving for the $\psi$-error in $L^2$ over a short
+window.
+
+\emph{Sufficiency only.} The necessity claim of an earlier version was
+an artifact of the absolute-value assembly and has been withdrawn: the
+signed $\mu$-structure of the true assembly --- the same mechanism
+that cancels the pole terms exactly --- may suppress the
+small-conductor zero-fluctuation content without any per-block bound.
+Lemma~\ref{lem:D} and $(\lozenge\lozenge)$ are \emph{not} claimed
+equivalent.
+
+\emph{The pivot is exact.} $\eta = 2 - 2/\lambda$ corresponds, via
+$2\beta - 1 = 1 - \eta$, to the zero-free abscissa $\beta = 1/\lambda$
+--- the very strip of Theorem~\ref{thm:strip}. That is not a
+coincidence but the whole content of the reduction: a fixed $\eta$ for
+all $X$ implies a vertical-strip zero-free region
+$\sigma > 1/\lambda$. Hence the verdict:
+
+\begin{quote}
+\emph{Any route that bounds the small-conductor blocks in absolute
+value is quasi-RH-hard at every $\lambda > 1$.}
+\end{quote}
+
+A scoping analysis closes that frontier negatively rather than
+leaving it hopeful: all unconditional $\mu/\Lambda$-savings are of
+$\exp(-c\sqrt{\log})$ class and cannot close a fixed power gap. The
+obstruction is information about zeros, not structure. The positive
+product of the verdict is Theorem~\ref{thm:strip}.
+
+\subsection*{The numerical shadow}
+
+The truth of $(\lozenge\lozenge)$ has enormous margin, and four
+independent measurements support the program's inputs. None of them
+is evidence for provability, and none is offered as such.
+
+\begin{itemize}
+\item \emph{The one quantitative choke point} --- the conductor-one
+content of the aggregate --- was audited numerically: the danger is
+the PNT main term, which the $\Delta_0$-structure cancels exactly,
+leaving a residual of size $O(1)$ against budgets $17$--$93$, with the
+margin growing in $Q$.
+\item \emph{Family pair correlation} follows the GUE-saturated form
+$1 + 1/(3\alpha^2)$ (Fej\'er statistic on $48$ conductors up to
+$701$); the $|\beta|$-continuation is rejected for $\alpha \ge 1.5$,
+and a synthetic CUE calibration at $\pm 0.0006$ validated the
+methodology before the arithmetic data were used.
+\item \emph{The sub-unity amplitude ratio}, once thought to be a
+constant $0.82$, decomposes fully: a mechanical window--kernel deficit
+of $4.6\%$ (the Fej\'er $1/x^2$-tail against the truncation window,
+reproduced by CUE Monte Carlo at $0.954 \pm 0.001$) plus a genuine
+arithmetic finite-conductor term of size $\kappa/\log$ that drifts
+away as the conductor grows (per-modulus ratio $0.67 \to 0.86$ over
+$q = 29 \to 701$; at kernel bandwidth $1$ the exact
+$\Lambda^2$-diagonal prediction $0.856$ meets the measurement $0.859$
+within one standard error, and the $q = 503, 701$ points were
+predicted before their zero data existed).
+\item \emph{The per-primitive-character variance profile} over moduli
+$d \in [32,1024)$ obeys the Montgomery--Soundararajan law
+$\mathrm{Var} \propto (\log d - 0.9)$ with coefficient $0.977$ and
+residuals $\le 0.4\%$.
+\end{itemize}
+
+The truth is exactly what the certificate wants. Only the provability
+is open --- and, on the evidence of the four-wall map, open beyond
+current technology. A proof of Lemma~\ref{lem:D} would be a headline
+in its own right.
+
+\section{Declared open items}\label{sec:open}
+
+Collected in one place, in decreasing order of how much they matter.
+
+\begin{enumerate}
+\item \textbf{Lemma~\ref{lem:D} is open}, and the obstruction analysis
+says it is open beyond current technology. Nothing in this note proves
+it, and no route to it is claimed.
+\item \textbf{Theorem~\ref{thm:strip} is conditional} on
+$\mathrm{ZFS}(\lambda,\delta,B)$ and on the standing Gevrey-window
+hypothesis (I3). It is unconditional in no direction, and the
+hypothesis --- while far weaker than GRH --- is not verifiable by any
+finite computation (Remark~\ref{rem:zfs}(ii)).
+\item \textbf{Two modules of Theorem~\ref{thm:strip} are
+\textsc{verified-in-outline}, not written}: the small-block exponent
+count and the $\mathrm{ZFS}$-pointwise chain. Their arithmetic has
+been checked by adversarial review; their prose has not been produced
+at the article's standard.
+\item \textbf{Nothing here is refereed} by an external mathematician.
+The review process is internal and adversarial (five rounds on
+Theorem~\ref{thm:strip} alone), which is not the same thing.
+\item \textbf{Part~I's own declared analytic gap} (the Lemma-5.4
+majorant matching, \cite[\S7]{partI}) is a prime-side item and does
+not touch imports (I1)--(I6); but the $\lambda \to 1^+$ degeneration
+of Theorem~\ref{thm:strip} lands on Part~I's theorem and inherits it.
+\item \textbf{$P(\lambda)$ is not proved} for any $\lambda > 1$;
+Theorem~\ref{thm:modular} is stated modulo it, and
+Theorem~\ref{thm:strip} replaces it by $\mathrm{ZFS}$ only at the cost
+of being conditional.
+\end{enumerate}
+
+\emph{No record or priority claim is made anywhere in this note}, in
+particular none against CLLR, \"Ozl\"uk, Conrey--Iwaniec--Soundararajan
+or the fixed-modulus literature. The percentages quoted from those
+works are context for a conditional statement, not competitors to it;
+the honest comparison is Remark~\ref{rem:zfs}(iv), which trades a
+weaker hypothesis for a stronger conclusion on a thinner family, and
+even that comparison is offered only as a description of shape.
+
+\appendix
+\section{The hybrid large sieve constant $C_{\mathrm{HLS}} = 16$}
+\label{app:hls}
+
+\emph{Purpose and placement.} The block assembly of
+Theorem~\ref{thm:strip} (Section~\ref{sec:stripthm}, (5b)) invokes a
+hybrid large sieve with an explicit constant. This appendix is the
+only place in either document where that constant is used: Part~I's
+argument, which lives at bandwidth $\lambda < 1$ and never runs the
+conductor-block assembly, does not consume it. It therefore belongs
+here rather than in \cite{partI}.
+
+The usual citation (Iwaniec--Kowalski Thm.~7.17) states the inequality
+with an unspecified $\ll$, so a number cannot be read off without
+auditing an implied constant through two chapters of reductions; the
+constant is therefore \emph{derived}, from three classical steps ---
+Gallagher-type window smoothing, the Gauss-sum reduction of the
+multiplicative sieve to the additive one, and the \emph{sharp}
+additive large sieve (constant exactly $1$). Full numerics and the
+mismatch ledger against the use site: repository,
+\texttt{chls-resolution.md}. \emph{Status: derived and independently
+recomputed (review record in the repository) --- every constant below
+($15.9191$, $15.6589$, the optimum $15.7103$ at $hT_0 = 0.202733$,
+remark~(ii)'s $7.829 < 8$, the downstream $128$--$16$ and
+$256$--$32$), together with the Gauss-sum reduction, the Farey spacing
+and the edge cases $T_0 = 1$, $K = 1$, small $X$; verdict, the
+constant $16$ is admissible.}
+
+\begin{thmHLS}[explicit hybrid large sieve, dyadic support]
+Let $X \ge 1$, $K \ge 1$, $T_0 \ge 1$, and let $(a_n)$ be arbitrary
+complex numbers supported on $X < n \le 2X$ (any support inside
+$[1,2X]$ works verbatim). Then
+\[
+\sum_{k \le K}\;\sideset{}{^*}\sum_{\chi\,(k)}
+\int_{-T_0}^{T_0}\Bigl|\sum_n a_n\chi(n)n^{-it}\Bigr|^2dt
+\;\le\; 16\,(K^2T_0 + X)\sum_n|a_n|^2 ,
+\]
+where $\sum^*$ runs over primitive characters ($k = 1$ contributing
+the trivial character, i.e.\ the pure mean-value term).
+\end{thmHLS}
+
+The left side is unweighted; since $k/\varphi(k) \ge 1$ the same bound
+holds a fortiori with the classical $k/\varphi(k)$-weights inserted.
+The sign of the exponent is immaterial ($|F(-t)| = |\bar F(t)|$, the
+window is symmetric).
+
+\emph{Proof.} Fix a primitive $\chi \bmod k$, $k \le K$, and write
+$F_\chi(t) = \sum_n a_n\chi(n)n^{-it} = \sum_n c_n\e^{-it\nu_n}$ with
+$c_n = a_n\chi(n)$, $\nu_n = \log n$.
+
+\emph{Step 1 (window smoothing; explicit Gallagher lemma).} For a
+window half-width $h > 0$ put
+$G_\chi(x) := \sum_{|\nu_n - x| \le h}c_n$. This is a finite sum of
+indicator functions, and with the convention
+$\hat g(t) = \int g(x)\e^{ixt}dx$ (Plancherel
+$\int|\hat g|^2 = 2\pi\int|g|^2$),
+\[
+\widehat{G_\chi}(t) = \sum_n c_n\e^{i\nu_nt}\cdot\frac{2\sin(ht)}{t}
+= F_\chi(-t)\cdot 2h\operatorname{sinc}(ht), \qquad
+\operatorname{sinc}(u) = \frac{\sin u}{u},
+\]
+so $\int_{\mathbb R}|F_\chi(-t)|^2\,4h^2\operatorname{sinc}^2(ht)\,dt
+= 2\pi\int_{\mathbb R}|G_\chi(x)|^2dx$. Now $\operatorname{sinc}^2$ is
+decreasing on $[0,\pi]$, so if $hT_0 \le \pi$ then
+$\operatorname{sinc}^2(ht) \ge \operatorname{sinc}^2(hT_0)$ for
+$|t| \le T_0$, and (the integrand being nonnegative)
+\[
+\int_{-T_0}^{T_0}|F_\chi(t)|^2dt \;\le\;
+\frac{\pi}{2h^2\operatorname{sinc}^2(hT_0)}
+\int_{\mathbb R}|G_\chi(x)|^2dx . \tag{A.1}
+\]
+
+\emph{Step 2 (Gauss-sum reduction; multiplicative to additive, with
+constant exactly $1$).} Fix $x$. The coefficients
+$b_n := a_n\mathbf 1_{|\log n - x| \le h}$ are supported on the
+consecutive integers of $[\e^{x-h}, \e^{x+h}]$, which --- when it
+meets the support $(X,2X]$ --- contains
+$N_x \le (\e^{x+h} - \e^{x-h}) + 1 = \e^x\,2\sinh h + 1 \le
+2X(\e^{2h}-1) + 1$ integers. For primitive $\chi \bmod k$ one has
+$\chi(n)\tau(\bar\chi) = \sum_{a\,(k)}\bar\chi(a)e(an/k)$ for
+\emph{all} $n$, and $|\tau(\bar\chi)|^2 = k$, so with
+$S(\alpha) = \sum_n b_ne(n\alpha)$ character orthogonality gives the
+classical identity-then-inequality
+\[
+\sideset{}{^*}\sum_{\chi\,(k)}\frac{k}{\varphi(k)}
+\Bigl|\sum_n b_n\chi(n)\Bigr|^2 \;\le\;
+\sum_{\substack{a\,(k)\\ (a,k)=1}}|S(a/k)|^2 .
+\]
+Summing over $k \le K$, the points $a/k$ are the Farey fractions of
+order $K$, which are $\delta$-well-spaced mod $1$ with
+$\delta = K^{-2}$ (distinct $a/k \ne a'/k'$ differ by
+$\ge 1/(kk') \ge 1/K^2$). The \emph{sharp} additive large sieve ---
+Selberg; Montgomery--Vaughan, \emph{Hilbert's inequality}, J. LMS
+1974: $\sum_r|\sum_{M<n\le M+N}b_ne(nt_r)|^2 \le (N - 1 +
+\delta^{-1})\sum|b_n|^2$, constant exactly $1$ --- gives, since
+$k/\varphi(k) \ge 1$,
+\[
+\sum_{k\le K}\sideset{}{^*}\sum_{\chi\,(k)}
+\Bigl|\sum_n b_n\chi(n)\Bigr|^2 \le (K^2 + N_x - 1)
+\sum_{|\log n - x|\le h}|a_n|^2 \le
+\bigl(K^2 + 2X(\e^{2h}-1)\bigr)\sum_{|\log n - x|\le h}|a_n|^2 .
+\tag{A.2}
+\]
+
+\emph{Step 3 (assemble and optimize).} Sum (A.1) over $k \le K$ and
+primitive $\chi$, insert (A.2) under the $x$-integral, and use
+$\int_{\mathbb R}\sum_{|\log n - x|\le h}|a_n|^2dx = 2h\sum_n|a_n|^2$:
+\[
+\text{LHS} \;\le\; \frac{\pi}{h\operatorname{sinc}^2(hT_0)}
+\bigl(K^2 + 2X(\e^{2h}-1)\bigr)\sum_n|a_n|^2 .
+\]
+Choose $h = 1/(5T_0)$, so that $hT_0 = 1/5 \le \pi$ and --- the fixed
+value being what makes the $K^2$-coefficient exactly linear in $T_0$
+--- the $K^2$-coefficient is
+\[
+\frac{\pi\cdot\frac15}{\sin^2(1/5)}K^2T_0 = 15.9191\ldots\,K^2T_0 ,
+\]
+while, using that $u \mapsto (\e^{cu}-1)/u$ is increasing, so that
+$T_0(\e^{2/(5T_0)} - 1) \le \e^{2/5} - 1$ for $T_0 \ge 1$, the
+$X$-coefficient is
+$2\pi\cdot\frac15(\e^{2/5}-1)/\sin^2(1/5)\cdot X = 15.6589\ldots\,X$.
+Both are $< 16$. $\square$
+
+\emph{Remarks.} (i) The method's optimum is $\approx 15.7103$ (at
+$hT_0 \approx 0.202733$); $16$ is chosen for a clean statement and
+nothing downstream is sensitive to the value. (ii) For coefficients
+supported on $[1,N]$ the same proof gives
+$\le 16(K^2T_0 + N/2)\sum|a_n|^2$, the familiar $(K^2T+N)$-shape with
+room (the $X$-coefficient there is $7.829 < 8$). (iii) All three
+ingredients are classical: Step~1 is Gallagher (Mathematika~14 (1967),
+Lemma~1) with the window optimized instead of his $h = 1/(2T_0)$;
+Step~2 is Iwaniec--Kowalski Thm.~7.13 or Montgomery, \emph{Topics},
+Ch.~3; the sharp additive sieve is Montgomery--Vaughan 1974 and
+Selberg (unpublished; see Montgomery, \emph{The analytic principle of
+the large sieve}, BAMS 1978). The window is a boxcar in $x$ --- the
+$\operatorname{sinc}^2$ Fej\'er shape appears in $t$.
+
+(iv) \emph{The sharp Selberg form is necessary}: the clean constant
+$16$ \emph{requires} $N - 1 + \delta^{-1}$, since with the weaker
+$N + \delta^{-1}$ the bound fails for $K \le 14$. That sharp form is
+available as Iwaniec--Kowalski Thm.~7.7 and Montgomery, BAMS 1978,
+Thm.~3; whether Montgomery--Vaughan 1974 itself yields the $N-1$ is a
+citation nuance, so Selberg should be cited alongside Montgomery's
+survey.
+
+\emph{Instantiation at the use site.} In Section~\ref{sec:stripthm}'s
+dyadic block: $K = K_1 = 2\kappa$, $T_0 = 2T$ (the symmetric window
+$[-2T,2T]$ contains the shifted $(T,2T]$, the $\tau$-twist's effective
+ordinates having been checked to stay inside; $T_0 \ge 1$ with
+enormous room since $T = (\log Q)^{2+\varepsilon_0}$), coefficients
+$a_m = \Lambda(m)w(m)m^{-1/2}$ on $(X,2X]$ so that
+$\sum_m|a_m|^2 = M_2$; the block $\kappa \le k < 2\kappa$ is bounded
+by the full sum $k \le K_1$ (all terms nonnegative), primitivity
+matches $\sum^*_\chi$, and the unweighted statement is the safe
+direction. Hence
+$\sum_{\kappa\le k<2\kappa}\sum^*_\chi\int_{-2T}^{2T}|A_\chi|^2dt \le
+16(8\kappa^2T + X)M_2 = (128\kappa^2T + 16X)M_2$, and with
+Rosser--Schoenfeld $1/\varphi(k) \le (C_0\log\log 4\kappa)/\kappa$,
+$C_0 = \e^\gamma + o(1) \le 2$ in our range (the $\log\log$ is a
+polylog and is carried), the weighted block obeys
+$\le C_0\log\log(4\kappa)(128\kappa T + 16X/\kappa)M_2$ and the dyadic
+summation $\le C_0\log\log(4K)(256KT + 32X/\kappa_+)M_2$. The module
+ledger's placeholder constants $16/32/4$ become $128/256/32$; no
+exponent moves, and its conclusion
+$\ll Q^{1+\varepsilon-\varepsilon_C}(\log Q)^A$ stands verbatim.
+
+\begin{thebibliography}{9}
+\bibitem{partI} F.~Pr\"uzelius, \emph{Two thirds of the low-lying
+zeros of Dirichlet $L$-functions, on average: a draft with declared
+gaps}, version 1.7-draft, August 2026; repository
+\texttt{zeta-explorations}, \texttt{latex/family-theorem.tex}. This
+note's Part~I; all imports of Section~\ref{sec:imports} refer to it.
+\bibitem{paper} Claude (Anthropic), \emph{More than two thirds of the
+zeros of the Riemann zeta function lie on the critical line},
+August 10, 2026 --- \textbf{v1}; version lock:
+\texttt{sha256 6792988e6cd0e176\ldots}, archived copy in the
+repository. All source-paper references and numbering follow v1; the
+silent August 13 revision (v2) is diffed in the repository,
+\texttt{source-paper-v1v2-diff.md}.
+\bibitem{CLLR} V.~Chandee, Y.~Lee, S.-C.~Liu, M.~Radziwi\l\l,
+\emph{Simple zeros of primitive Dirichlet $L$-functions and the
+asymptotic large sieve}, Q. J. Math. 65 (2014), 63--87;
+arXiv:1211.6725.
+\bibitem{Ozluk} A.~E.~\"Ozl\"uk, \emph{On the $q$-analogue of the pair
+correlation conjecture}, J. Number Theory 59 (1996), 319--351.
+\bibitem{CIS} J.~B.~Conrey, H.~Iwaniec, K.~Soundararajan,
+\emph{Asymptotic large sieve}, arXiv:1105.1176.
+\bibitem{CIS2} J.~B.~Conrey, H.~Iwaniec, K.~Soundararajan,
+\emph{Critical zeros of Dirichlet $L$-functions}, J. reine angew.
+Math. 681 (2013), 175--198; arXiv:1105.1177.
+\bibitem{Bom00} E.~Bombieri, \emph{Remarks on Weil's quadratic
+functional in the theory of prime numbers, I}, Atti Accad.\ Naz.\
+Lincei Cl.\ Sci.\ Fis.\ Mat.\ Natur.\ Rend.\ Lincei (9) Mat.\ Appl.\
+\textbf{11} (2000), no.~3, 183--233; \texttt{eudml.org/doc/252338}.
+\end{thebibliography}
+
+\end{document}

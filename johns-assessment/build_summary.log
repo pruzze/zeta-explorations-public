@@ -1,0 +1,11 @@
+Independent rebuild of nic410/dirichlet-critical-zeros at 42c1fda2eedc4a6d4285943135e2f666ffd3506d
+host: macOS 27.0.1, arm64; toolchain: leanprover/lean4:v4.33.0-rc2
+command: LEAN_NUM_THREADS=4 nice -n 19 lake build   (Mathlib 51e6992e reused from lean/ZetaGap; Zeta23 fbdc36bb from source)
+start: Sun Nov 15 12:13:16 CET 2026
+modules built: Zeta23 117, Families/FamiliesH 185
+Build completed successfully (9001 jobs).
+      751.50 real      2222.52 user       692.39 sys
+          9207955456  maximum resident set size
+EXIT 0
+end: Sun Nov 15 12:25:47 CET 2026
+errors: 0

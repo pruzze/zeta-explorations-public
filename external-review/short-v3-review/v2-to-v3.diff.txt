@@ -1,0 +1,90 @@
+diff --git a/after-grh/paper/grh-family-simple-zeros.tex b/after-grh/paper/grh-family-simple-zeros.tex
+index f246a4a..bd3c235 100644
+--- a/after-grh/paper/grh-family-simple-zeros.tex
++++ b/after-grh/paper/grh-family-simple-zeros.tex
+@@ -31,7 +31,8 @@ family of Dirichlet $L$-functions to a prime modulus}
+ under the author's direction; Section~\ref{sec:prov} states what was
+ checked and how. Nothing in this paper has been refereed.}
+ 
+-\date{Working paper, 23 November 2026; version~2, 30 November 2026}
++\date{Working paper, 23 November 2026; version~2, 30 November 2026;
++version~3, 5 December 2026}
+ 
+ \usepackage[hidelinks,pdfusetitle]{hyperref}
+ \raggedbottom
+@@ -230,6 +231,13 @@ degree $n$, de~Laat, Rolen, Tripp and Wagner
+ $N_K^*\le(c_n+o_K(1))N_K$ under GRH, for instance with
+ $c_n=(1+10^{-10})n+0.3243$; there zeros common to several $L(s,\chi)$
+ are multiple zeros.
++
++The forms of the Riemann hypothesis assumed in (a), (b) and~(d), in
++\cite{CGdL} and in \cite{dLRTW} concern $\zeta$ and Dirichlet
++$L$-functions, in \cite{dLRTW} because $\zeta_K$ is a product of
++Dirichlet $L$-functions for abelian $K$; they hold by the Lean theorem
++stated in Section~\ref{sec:prov}, which for the modulus~$1$ is the
++Riemann hypothesis.
+ \end{remark}
+ 
+ \begin{remark}[Where $\GRH(q)$ enters]\label{rem:hyp}
+@@ -877,6 +885,22 @@ $qT\le x\le(qT)^{3/2-\delta}$, by \eqref{eq:orth} a lower bound for
+ the mean square over $t\in I$ of the sums
+ $\sum_{n\equiv c\,(q)}a_nn^{-it}$ over the reduced residue classes
+ $c$. We have not examined whether it can be proved.
++
++Without an input of this kind beyond $|\alpha|\le1$,
++Proposition~\ref{prop:lp} gives no constant below $1.3200964$. For
++$f$ and $r$ as in Proposition~\ref{prop:lp}(b), the function
++$h(x)=\widehat f(x/r)$ is even, continuous, non-negative and
++integrable, $\widehat h(u)=rf(ru)\le0$ for $|u|\ge1$,
++$h(0)=\widehat f(0)>0$, and
++$Z(f)=\big(\widehat h(0)+\int_{-1}^1|u|\,\widehat h(u)\dd u\big)/h(0)$.
++Kim \cite[Corollary~A.2]{Kim} proves that this quotient is at least
++$1.3200964896831$ for every such $h$; this is a lower bound for the
++constant $\mathcal C_1$ of Carneiro, Milinovich and Ramos
++\cite[(2.3)]{CMR}. For $\beta<1$ the bracket in \eqref{eq:lp1} is at
++least $\widehat f(0)$ times $Z(f)$ computed with $r/\beta$ in place
++of $r$, because $f\le0$ on $[r,r/\beta]$, and the last term in
++\eqref{eq:lp2} is non-negative. The constant $c_0$ exceeds Kim's bound
++by less than $6.7\cdot10^{-4}$.
+ \end{remark}
+ 
+ \section{Provenance and verification}\label{sec:prov}
+@@ -928,7 +952,12 @@ The changes of version~2, which concern the status of $\GRH(q)$
+ (the title, the abstract, Theorem~\ref{thm:main} and its proof,
+ Section~\ref{sec:results}, this section and the references), were checked by another
+ instance against the sources they cite; the changes made after that
+-check were checked again.
++check were checked again. The changes of version~3, the last
++paragraphs of Remarks~\ref{rem:known} and~\ref{rem:1.3155} and the
++two references they add, were checked in the same way; the
++inequalities that make up the certificate behind
++\cite[Corollary~A.2]{Kim} were recomputed by a separate
++instance with rigorous enclosures of the cosines involved.
+ No human specialist has checked this paper.
+ 
+ \emph{The computation.} Proposition~\ref{prop:f0} is proved by the
+@@ -1005,6 +1034,11 @@ without a lower bound on $d_n$ and without the condition $b_1=0$, and
+ Lemma~\ref{lem:MV} is the case used here.
+ 
+ \begin{thebibliography}{99}
++\bibitem{CMR} E.~Carneiro, M.~B.~Milinovich, A.~P.~Ramos,
++\emph{Fourier optimization and Montgomery's pair correlation
++conjecture}, Math.\ Comp.\ \textbf{94} (2025), no.~351, 409--424;
++arXiv:2310.01913, version~2.
++
+ \bibitem{CKLL} V.~Chandee, K.~Klinger-Logan, X.~Li, \emph{Pair
+ correlation of zeros of $\Gamma_1(q)$ $L$-functions}, Math.\ Z.\
+ \textbf{302} (2022), 219--258.
+@@ -1043,6 +1077,12 @@ towards the conjectures of Chowla, Elliott--Halberstam and
+ Montgomery}, Math.\ Ann.\ \textbf{394} (2026), no.~2, Paper No.~43;
+ arXiv:2411.19762, version~2.
+ 
++\bibitem{Kim} C.~Kim, \emph{Selected pair energy and simple
++critical-line zeros of finite linear combinations of Dirichlet
++$L$-functions}, version~0.2.7, 3 December 2026,
++doi:10.5281/zenodo.24779863; Hexagon preprint 2612.00309,
++version~1, \url{https://hexagonmath.org/2612.00309v1}.
++
+ \bibitem{LeanRelease} \emph{Lean archive and accompanying note}
+ (no author name; attributed to L.~Alp\"oge in \cite{LeanStatement}),
+ \url{http://alpo.ge/remark.pdf},
