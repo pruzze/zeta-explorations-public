@@ -7,6 +7,8 @@ simple, for T₀ ≤ T ≤ (log q)^A) with no hypothesis. It is `ZetaGap.Paper1.
 `../ZetaGap`) applied to `LFunction_eq_zero_re`, the theorem
 `DirichletLZerosOnLine` of the Lean proof of GRH for Dirichlet L-functions.
 
+Archived on Zenodo as a Software record: doi:10.5281/zenodo.25375796 (version 1.0.0, 18 December 2026; concept DOI 10.5281/zenodo.25375795 for all versions), a snapshot of the public repository https://github.com/pruzze/zeta-explorations-public at commit 4825e3c.
+
 ## Dependencies
 
 | Package | Source | Pin |

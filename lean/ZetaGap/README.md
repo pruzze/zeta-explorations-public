@@ -6,6 +6,8 @@ at least 2/3 − o(1) of the low-lying zeros of Dirichlet *L*-functions are
 simple and on the critical line, on average over the non-principal characters
 mod a prime q.
 
+The Lean formalization of paper 1 is archived on Zenodo as a Software record: doi:10.5281/zenodo.25375796 (version 1.0.0, 18 December 2026; concept DOI 10.5281/zenodo.25375795 for all versions), a snapshot of the public repository https://github.com/pruzze/zeta-explorations-public at commit 4825e3c.
+
 **Scope, stated precisely:** formal verification was used extensively for the
 finite, algebraic and combinatorial components of the proof. *The analytic
 argument as a whole has not been formally verified.* This library does not

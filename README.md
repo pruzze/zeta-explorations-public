@@ -136,6 +136,8 @@ found one real hole, and where an adversarial numerical stress test
 ### Lean 4 formalization
 `lean/ZetaGap/` — 70 theorems, 1 intentional `sorry`.
 
+Theorem 1.1 of paper 1 is proved in `lean/ZetaGap/` under GRH (`ZetaGap.Paper1.theorem11_M8`) and without hypotheses in `lean/Unconditional/` (`Unconditional.theorem11`, composed with the Lean proof of GRH). Archived on Zenodo as a Software record: doi:10.5281/zenodo.25375796 (version 1.0.0, 18 December 2026; concept DOI 10.5281/zenodo.25375795 for all versions), a snapshot of the public repository https://github.com/pruzze/zeta-explorations-public at commit 4825e3c.
+
 | File | Contents |
 | --- | --- |
 | `lean/ZetaGap/ZetaGap/CauchyEnvelope.lean` | The Appendix A core: the exact Leibniz Cauchy bound behind the Gevrey envelope. |
