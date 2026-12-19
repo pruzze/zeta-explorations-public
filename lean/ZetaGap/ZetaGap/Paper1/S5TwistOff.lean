@@ -53,7 +53,7 @@ theorem norm_offCoef_le_two {q : ℕ} (hq : q.Prime) (hq2 : q ≠ 2) (κ a b : �
     rw [Nat.coprime_comm]; exact hq.coprime_iff_not_dvd
   unfold offCoef orthCoef
   by_cases hc : Nat.Coprime (a * b) q
-  · rw [if_pos hc]
+  · rw [ite_eq_left hc]
     by_cases hab : a = b
     · subst hab
       have hqa : ¬ q ∣ a := (hndvd a).1 (Nat.coprime_mul_iff_left.1 hc).1
@@ -63,18 +63,18 @@ theorem norm_offCoef_le_two {q : ℕ} (hq : q.Prime) (hq2 : q ≠ 2) (κ a b : �
         rcases (Nat.Prime.dvd_mul hq).1 h with h | h
         · exact hq2 ((Nat.prime_dvd_prime_iff_eq hq Nat.prime_two).1 h)
         · exact hqa h
-      have e1 : (if a ≡ a [MOD q] then (1 : ℂ) else 0) = 1 := if_pos (Nat.ModEq.refl a)
-      have e2 : (if q ∣ a + a then (1 : ℂ) else 0) = 0 := if_neg h2a
-      have e3 : (if a = a ∧ ¬ q ∣ a then (1 : ℂ) else 0) = 1 := if_pos ⟨rfl, hqa⟩
+      have e1 : (if a ≡ a [MOD q] then (1 : ℂ) else 0) = 1 := ite_eq_left (Nat.ModEq.refl a)
+      have e2 : (if q ∣ a + a then (1 : ℂ) else 0) = 0 := ite_eq_right h2a
+      have e3 : (if a = a ∧ ¬ q ∣ a then (1 : ℂ) else 0) = 1 := ite_eq_left ⟨rfl, hqa⟩
       rw [e1, e2, e3]
       have : ((q : ℂ) - 1) / 2 * (1 + (-1) ^ κ * 0) - (if κ = 0 then 1 else 0) -
           ((q : ℂ) - 1) / 2 * 1 = -(if κ = 0 then (1 : ℂ) else 0) := by ring
       rw [this, norm_neg]
       linarith [hI (κ = 0)]
-    · have e3 : (if a = b ∧ ¬ q ∣ a then (1 : ℂ) else 0) = 0 := if_neg (fun h => hab h.1)
+    · have e3 : (if a = b ∧ ¬ q ∣ a then (1 : ℂ) else 0) = 0 := ite_eq_right (fun h => hab h.1)
       rw [e3, mul_zero, sub_zero]
       by_cases hG : GCond q a b
-      · rw [if_pos hG, mul_one]
+      · rw [ite_eq_left hG, mul_one]
         have hsum : ‖(if a ≡ b [MOD q] then (1 : ℂ) else 0) +
             (-1) ^ κ * (if q ∣ a + b then 1 else 0)‖ ≤ 2 := by
           refine (norm_add_le _ _).trans ?_
@@ -84,21 +84,21 @@ theorem norm_offCoef_le_two {q : ℕ} (hq : q.Prime) (hq2 : q ≠ 2) (κ a b : �
         rw [norm_mul, hQ]
         have := mul_le_mul_of_nonneg_left hsum (by linarith : (0 : ℝ) ≤ ((q : ℝ) - 1) / 2)
         linarith [hI (κ = 0)]
-      · rw [if_neg hG, mul_zero, zero_add]
+      · rw [ite_eq_right hG, mul_zero, zero_add]
         have h1 : ¬ a ≡ b [MOD q] := fun h => hG (Or.inl ⟨h, hab⟩)
         have h2 : ¬ q ∣ a + b := fun h => hG (Or.inr h)
-        have e1 : (if a ≡ b [MOD q] then (1 : ℂ) else 0) = 0 := if_neg h1
-        have e2 : (if q ∣ a + b then (1 : ℂ) else 0) = 0 := if_neg h2
+        have e1 : (if a ≡ b [MOD q] then (1 : ℂ) else 0) = 0 := ite_eq_right h1
+        have e2 : (if q ∣ a + b then (1 : ℂ) else 0) = 0 := ite_eq_right h2
         rw [e1, e2]
         have : ((q : ℂ) - 1) / 2 * (0 + (-1) ^ κ * 0) - (if κ = 0 then 1 else 0) =
             -(if κ = 0 then (1 : ℂ) else 0) := by ring
         rw [this, norm_neg]
         exact hI (κ = 0)
-  · rw [if_neg hc]
+  · rw [ite_eq_right hc]
     have : ¬ (a = b ∧ ¬ q ∣ a) := by
       rintro ⟨rfl, hqa⟩
       exact hc (Nat.Coprime.mul_left ((hndvd a).2 hqa) ((hndvd a).2 hqa))
-    have e3 : (if a = b ∧ ¬ q ∣ a then (1 : ℂ) else 0) = 0 := if_neg this
+    have e3 : (if a = b ∧ ¬ q ∣ a then (1 : ℂ) else 0) = 0 := ite_eq_right this
     rw [e3, mul_zero, sub_zero, norm_zero]
     linarith
 
@@ -227,7 +227,7 @@ theorem rearrange_two (F : ℕ × ℕ → ℝ) (hF0 : ∀ x, 0 ≤ F x)
     · apply tsum_congr
       intro p
       simp only [hf]
-      rw [if_pos ⟨Dvd.intro_left _ rfl, Dvd.intro_left _ rfl⟩]
+      rw [ite_eq_left ⟨Dvd.intro_left _ rfl, Dvd.intro_left _ rfl⟩]
     · intro x hx
       rw [Function.mem_support] at hx
       by_cases hd : h ∣ x.1 ∧ k ∣ x.2
@@ -235,7 +235,7 @@ theorem rearrange_two (F : ℕ × ℕ → ℝ) (hF0 : ∀ x, 0 ≤ F x)
         refine ⟨(a, b), Prod.ext ?_ ?_⟩
         · simp only [ha]; ring
         · simp only [hb]; ring
-      · exact absurd (by simp only [hf]; exact if_neg hd) hx
+      · exact absurd (by simp only [hf]; exact ite_eq_right hd) hx
   calc ∑ h ∈ Icc 1 N, ∑ k ∈ Icc 1 N, ∑' p : ℕ × ℕ, F (p.1 * h, p.2 * k)
       = ∑ h ∈ Icc 1 N, ∑ k ∈ Icc 1 N, ∑' x, f h k x := by
         apply sum_congr rfl; intro h hh; apply sum_congr rfl; intro k hk
@@ -288,18 +288,18 @@ theorem offMaj_nonneg_two {q : ℕ} (hq : 1 ≤ q) (δ : ℝ) {W : ℝ} (hW : 0 
   have hq1 : (1 : ℝ) ≤ q := by exact_mod_cast hq
   have hc : (0 : ℝ) ≤ ((q : ℝ) - 1) * (if GCond q x.1 x.2 then 1 else 0) + 1 := by
     by_cases hG : GCond q x.1 x.2
-    · rw [if_pos hG]; linarith
-    · rw [if_neg hG]; norm_num
+    · rw [ite_eq_left hG]; linarith
+    · rw [ite_eq_right hG]; norm_num
   have h1 : 0 ≤ 1 + (x.1 : ℝ) * x.2 / W := by positivity
   unfold offMaj_two
   by_cases hx : 1 ≤ x.1 ∧ 1 ≤ x.2
-  · rw [if_pos hx]; positivity
-  · rw [if_neg hx]
+  · rw [ite_eq_left hx]; positivity
+  · rw [ite_eq_right hx]
 
 theorem offMaj_zero_two (q : ℕ) (δ W : ℝ) (x : ℕ × ℕ) (hx : x.1 = 0 ∨ x.2 = 0) :
     offMaj_two q δ W x = 0 := by
   unfold offMaj_two
-  rw [if_neg (by omega)]
+  rw [ite_eq_right (by omega)]
 
 /-- τ(a)τ(b) times the majorant is (q−1) times the summand of Lemma lem:G (second clause,
     B = 3) at modulus q plus the same summand at modulus 1, when c/log 2W = δ. -/
@@ -309,11 +309,11 @@ theorem tau_offMaj_two (q : ℕ) {δ W c : ℝ} (hcδ : c / Real.log (2 * W) = �
   unfold offMaj_two lemGTerm
   simp only [GCond_one_two, and_true, hcδ]
   by_cases hx : 1 ≤ x.1 ∧ 1 ≤ x.2
-  · rw [if_pos hx, if_pos hx]
+  · rw [ite_eq_left hx, ite_eq_left hx]
     by_cases hG : GCond q x.1 x.2
-    · rw [if_pos hG, if_pos ⟨hx.1, hx.2, hG⟩]; ring
-    · rw [if_neg hG, if_neg (fun h => hG h.2.2)]; ring
-  · rw [if_neg hx, if_neg hx, if_neg (fun h => hx ⟨h.1, h.2.1⟩)]; ring
+    · rw [ite_eq_left hG, ite_eq_left ⟨hx.1, hx.2, hG⟩]; ring
+    · rw [ite_eq_right hG, ite_eq_right (fun h => hG h.2.2)]; ring
+  · rw [ite_eq_right hx, ite_eq_right hx, ite_eq_right (fun h => hx ⟨h.1, h.2.1⟩)]; ring
 
 /-! ## The off-diagonal bound -/
 
@@ -435,7 +435,7 @@ theorem offSum_bound {θ : ℝ} (hθ : 0 < θ) (hθ2 : θ ≤ 1 / 2) (P : Polyno
     have hmh : 1 ≤ p.1 * h := Nat.one_le_iff_ne_zero.2 (by positivity)
     have hnk : 1 ≤ p.2 * k := Nat.one_le_iff_ne_zero.2 (by positivity)
     unfold offMaj_two
-    rw [if_pos ⟨hmh, hnk⟩, norm_mul]
+    rw [ite_eq_left ⟨hmh, hnk⟩, norm_mul]
     have hc0' : 0 ≤ ((q : ℝ) - 1) * (if GCond q (p.1 * h) (p.2 * k) then 1 else 0) + 1 :=
       (norm_nonneg _).trans hcoef
     calc ‖twTerm θ P q κ α β t h k p‖ * ‖offCoef q κ (p.1 * h) (p.2 * k)‖

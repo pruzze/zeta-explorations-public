@@ -185,7 +185,7 @@ private theorem m7B_shift (hq : q.Prime) {χ : DirichletCharacter ℂ q} (hχ : 
     have hm := hmaj_mul_exp_le (h := 4) (c := wC σ T) (X := |T|) (σ₁ := σ) (a := 2) (by norm_num)
       (wC_nonneg hσ T) (abs_nonneg T) hσ (by norm_num) y
     have hE : Real.exp |y| ^ 2 = Real.exp (2 * |y|) := by
-      rw [← Real.exp_nat_mul]; push_cast; ring_nf
+      rw [← Real.exp_natCast_mul]; push_cast; ring_nf
     rw [norm_mul, norm_pow]
     calc ‖ell (kappa χ) q ((x : ℂ) + y * I)‖ ^ 2 * ‖wtilde σ T ((x : ℂ) + y * I)‖
         ≤ (A * Real.exp |y|) ^ 2 * hmaj 4 (wC σ T) |T| σ y := by gcongr

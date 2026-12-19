@@ -14,6 +14,7 @@
   Canonical text: `after-grh/paper1-arxiv/cgg-family-arxiv.tex` (arXiv edition).
 -/
 import Mathlib
+import ZetaGap.Prelude.RealIrreducible
 
 open Complex MeasureTheory Filter Topology Set Metric
 

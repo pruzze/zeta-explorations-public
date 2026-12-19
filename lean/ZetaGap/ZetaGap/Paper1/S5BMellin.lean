@@ -94,18 +94,18 @@ theorem bcoef_eq_lineInt {θ : ℝ} (hθ : 0 < θ) {q : ℕ} (hq : 2 ≤ q) {P :
   by_cases hlt : 1 < ylen θ q / h
   · have hle : (h : ℝ) ≤ ylen θ q := by
       rw [lt_div_iff₀ hh0, one_mul] at hlt; exact hlt.le
-    rw [if_pos hle, if_pos hlt, eval_eq_sum_Icc hP0]
+    rw [ite_eq_left hle, ite_eq_left hlt, eval_eq_sum_Icc hP0]
     push_cast
     ring
-  · rw [if_neg hlt]
+  · rw [ite_eq_right hlt]
     by_cases hle : (h : ℝ) ≤ ylen θ q
-    · rw [if_pos hle]
+    · rw [ite_eq_left hle]
       have heq : ylen θ q / h = 1 := by
         have : ylen θ q / h ≥ 1 := by rw [ge_iff_le, le_div_iff₀ hh0, one_mul]; exact hle
         linarith [not_lt.1 hlt]
       rw [heq, Real.log_one, zero_div, hP0]
       simp
-    · rw [if_neg hle]
+    · rw [ite_eq_right hle]
       simp
 
 end ZetaGap.Paper1

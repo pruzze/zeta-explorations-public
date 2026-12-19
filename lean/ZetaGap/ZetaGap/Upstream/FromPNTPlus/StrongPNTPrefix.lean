@@ -7,7 +7,7 @@ Apache License 2.0 (http://www.apache.org/licenses/LICENSE-2.0).
 See the NOTICE file at the root of this repository.
 Local modifications: module imports renamed from `Zeta23.*` to `ZetaGap.Upstream.*`;
 no other changes besides this header.
-Modified 2026-12 for Lean v4.35.0 / Mathlib 56a0058 (proof repairs only).
+Modified 2026-12 for Lean v4.35.0 / Mathlib 56a0058 (proof repairs only) and for Lean v4.37.0 / Mathlib b19a33d (proof-level changes only: proof repairs, renames of deprecated names, the import of ZetaGap.Prelude.RealIrreducible; no statement changed).
 -/
 /-
 Ported from https://github.com/AlexKontorovich/PrimeNumberTheoremAnd
@@ -69,7 +69,7 @@ theorem borelCaratheodory' {M r R : ℝ} {f : ℂ → ℂ} {z : ℂ}
   have h_borelCaratheodory : ∀ ε > 0, ‖f z‖ ≤ (2 * (M + ε) * ‖z‖) / (R - ‖z‖) := by
     intro ε εpos;
     apply Complex.borelCaratheodory_zero;
-    exacts [by linarith, analytic.differentiableOn, fun z hz => by rw [Set.mem_setOf_eq]; linarith [realPartBounded z hz], Rpos, by exact Metric.mem_ball.mpr ( lt_of_le_of_lt ( Metric.mem_closedBall.mp hyp_z ) hyp_r ), zeroAtZero]
+    exacts [by linarith, analytic.differentiableOn, fun z hz => by rw [Set.mem_ofPred_eq]; linarith [realPartBounded z hz], Rpos, by exact Metric.mem_ball.mpr ( lt_of_le_of_lt ( Metric.mem_closedBall.mp hyp_z ) hyp_r ), zeroAtZero]
   have h_limit : ‖f z‖ ≤ (2 * M * ‖z‖) / (R - ‖z‖) := by
     have h_limit : Filter.Tendsto (fun ε => (2 * (M + ε) * ‖z‖) / (R - ‖z‖)) (nhdsWithin 0 (Set.Ioi 0)) (nhds ((2 * M * ‖z‖) / (R - ‖z‖))) := by
       refine tendsto_nhdsWithin_of_tendsto_nhds (Continuous.tendsto' ?_ _ _ (by ring_nf))
@@ -180,7 +180,7 @@ theorem LogOfAnalyticFunction {r R : ℝ} {B : ℂ → ℂ}
       simp only [H, sub_self, Complex.exp_zero, one_div] at hc
       rw [div_eq_iff (Bnonzero z (Metric.ball_subset_closedBall hz)), mul_comm] at hc
       rw [← Complex.norm_exp, ← norm_div, div_eq_mul_inv]
-      exact enorm_eq_iff_norm_eq.mp (congrArg enorm hc)
+      exact eNorm_eq_iff_norm_eq.mp (congrArg eNorm hc)
     intro z hz
     have hBz := Bnonzero z (Metric.ball_subset_closedBall hz)
     have hB0 := Bnonzero 0 (by norm_num; linarith)
@@ -216,7 +216,7 @@ lemma finiteSetOfZeros_mono {r : ℝ} {f : ℂ → ℂ}
     (SetOfZeros r f).Finite := by
   apply Set.Finite.subset finiteZeros
   unfold SetOfZeros
-  refine setOf_subset_setOf.mpr ?_
+  refine ofPred_subset_ofPred.mpr ?_
   intro z hz
   exact ⟨by linarith, hz.2⟩
 
@@ -290,7 +290,7 @@ lemma CfAnalytic {r R : ℝ} {f : ℂ → ℂ}
         filter_upwards [ hh_w_eq.2, hh_w_analytic.continuousAt.eventually_ne hh_w_w_ne_zero ] with z hz hz';
         by_cases h : z = w
         · subst h
-          rw [dif_pos w_in_zeros]
+          rw [dite_eq_left w_in_zeros]
           congr 1
           exact hh_w_eq.1
         · have z_not_in : z ∉ SetOfZeros r f := by
@@ -298,7 +298,7 @@ lemma CfAnalytic {r R : ℝ} {f : ℂ → ℂ}
             have hfz : f z = 0 := hmem.2
             rw [hz] at hfz
             exact absurd hfz (mul_ne_zero (pow_ne_zero _ (sub_ne_zero_of_ne h)) hz')
-          rw [dif_neg z_not_in, hz]
+          rw [dite_eq_right z_not_in, hz]
           have hw_mem : w ∈ finite_zeros_mono.toFinset := finite_zeros_mono.mem_toFinset.mpr w_in_zeros
           rw [Finset.prod_eq_prod_sdiff_singleton_mul hw_mem (fun ρ => (z - ρ) ^ analyticOrderNatAt f ρ)]
           rw [mul_comm ((z - w) ^ analyticOrderNatAt f w) (h_w z)]
@@ -357,7 +357,7 @@ lemma BlaschkeOfZero {r R : ℝ} {f : ℂ → ℂ}
     ‖BlaschkeB r R f 0‖ =
       ‖f 0‖ * (∏ ρ ∈ (finiteSetOfZeros_mono r_lt_one finiteZeros).toFinset, (R / ‖ρ‖) ^ (analyticOrderNatAt f ρ)) := by
   have zero_not_zero : ¬(0 ∈ SetOfZeros r f) := by
-    apply notMem_setOf_iff.mpr
+    apply notMem_ofPred_iff.mpr
     simp only [norm_zero, not_and]
     intro r
     exact mem_support.mp hf_neq_zero_at_zero
@@ -382,7 +382,7 @@ lemma norm_fOfZero_le_norm_BlaschkeOfZero {r R : ℝ} {f : ℂ → ℂ}
   · intro ρ hρ
     exact zero_le_one
   · intro ρ hρ
-    simp only [SetOfZeros, Finite.mem_toFinset, mem_setOf_eq] at hρ
+    simp only [SetOfZeros, Finite.mem_toFinset, mem_ofPred_eq] at hρ
     apply one_le_pow₀
     rw[one_le_div]
     · linarith
@@ -404,7 +404,7 @@ lemma DiskBound {B r R : ℝ} {f : ℂ → ℂ} {z : ℂ}
   intro w hw
   rw[mem_sphere_iff_norm, sub_zero] at hw
   have hw_not_in : ¬(w ∈ SetOfZeros r f) := by
-    apply notMem_setOf_iff.mpr
+    apply notMem_ofPred_iff.mpr
     intro le_r
     linarith
   have Bf_eq_f_at_w : ‖BlaschkeB r R f w‖ = ‖f w‖ := by
@@ -446,7 +446,7 @@ lemma BlaschkeNonzero {r R : ℝ} {f : ℂ → ℂ}
     intro ρ hρ
     apply pow_ne_zero
     norm_num [ sub_eq_zero, Complex.ext_iff ];
-    simp only [SetOfZeros, Finite.mem_toFinset, mem_setOf_eq] at hρ
+    simp only [SetOfZeros, Finite.mem_toFinset, mem_ofPred_eq] at hρ
     rw [ eq_div_iff ] <;> norm_num [ Complex.normSq, Complex.norm_def ] at *;
     · rw [Real.sqrt_lt' (by linarith)] at hz_norm_lt_R
       rw [ Real.sqrt_le_iff ] at hρ

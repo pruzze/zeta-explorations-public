@@ -72,7 +72,7 @@ theorem logMul_twist (χ : DirichletCharacter ℂ q) : logMul ↗χ = ↗χ * �
 
 theorem abscissa_twist_lt (χ : DirichletCharacter ℂ q) {s : ℂ} (hs : 1 < s.re) :
     abscissaOfAbsConv ↗χ < s.re := by
-  rw [absicssaOfAbsConv_eq_one (NeZero.ne q)]; exact_mod_cast hs
+  rw [abscissaOfAbsConv_eq_one (NeZero.ne q)]; exact_mod_cast hs
 
 /-- Σ_n χ(n) log n n^{−s} = −L'(s,χ) for Re s > 1. -/
 theorem LSeries_twist_log_eq (χ : DirichletCharacter ℂ q) {s : ℂ} (hs : 1 < s.re) :
@@ -262,7 +262,7 @@ theorem summable_column {σ T : ℝ} (hσ0 : 0 < σ) (hσ1 : σ ≤ 1) (hT : 0 <
   rcases Nat.eq_zero_or_pos n with rfl | hn
   · have : ¬ Nat.Coprime 0 q := by
       rw [Nat.coprime_zero_left]; exact hq.one_lt.ne'
-    simp only [this, if_false, norm_zero]
+    simp only [this, ite_false, norm_zero]
     exact mul_nonneg (by positivity) (SummableCoef.nonneg a 0)
   · have h1 := norm_V_at_le hσ0 hσ1 hT (by simp : |(1 : ℝ)| = 1) hq.pos hk hn
     have h2 := norm_V_at_le hσ0 hσ1 hT (by simp : |(-1 : ℝ)| = 1) hq.pos hk hn

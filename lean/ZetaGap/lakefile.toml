@@ -2,6 +2,9 @@ name = "ZetaGap"
 version = "0.1.0"
 keywords = ["math"]
 defaultTargets = ["ZetaGap"]
+# The files of this project do not use the module system. Mathlib (since v4.37.0) declares that it
+# does, and Lake then warns at every Mathlib import of every file; this opts out of that warning.
+allowNonModules = true
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
@@ -12,7 +15,7 @@ maxSynthPendingDepth = 3
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+rev = "b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
 
 [[lean_lib]]
 name = "ZetaGap"

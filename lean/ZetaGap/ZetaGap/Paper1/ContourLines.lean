@@ -226,7 +226,7 @@ section Bounds
 variable {θ : ℝ} {P : Polynomial ℝ} {χ : DirichletCharacter ℂ q} {σ T : ℝ}
 
 theorem exp_three_pow_three (y : ℝ) : Real.exp (3 * |y|) ^ 3 = Real.exp (9 * |y|) := by
-  rw [← Real.exp_nat_mul]; congr 1; push_cast; ring
+  rw [← Real.exp_natCast_mul]; congr 1; push_cast; ring
 
 /-- ‖G₁(s)‖ ≤ hmaj(Im s) e^{9|Im s|} C⁵ (3 + ‖(L'/L)(s)‖) on −1/2 ≤ Re s ≤ 3/2, |Im s| ≥ 1. -/
 theorem norm_G1_le (hσ : 0 < σ) {C : ℝ} (hSB : StripBound θ P χ C) {s : ℂ} (h1 : -1 / 2 ≤ s.re)

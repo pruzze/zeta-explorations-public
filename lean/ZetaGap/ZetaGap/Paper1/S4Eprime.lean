@@ -147,7 +147,7 @@ theorem summable_Emaj {A B' X : ℝ} (_hA : 0 ≤ A) (hB' : 0 ≤ B') {a : ℕ �
   unfold Emaj
   refine Summable.add ?_ ?_
   · refine summable_of_ne_finset_zero (s := Finset.Icc 0 ⌊X⌋₊) fun n hn => ?_
-    rw [if_neg]
+    rw [ite_eq_right]
     intro h
     exact hn (Finset.mem_Icc.mpr ⟨Nat.zero_le _, Nat.le_floor h⟩)
   · refine ((summable_abs_mul_rpow hB (abs_norm_le ha)).mul_left (2 * B')).of_nonneg_of_le
@@ -166,7 +166,7 @@ theorem tsum_Emaj_le {A B' X : ℝ} (hA : 0 ≤ A) (hB' : 0 ≤ B') {a : ℕ →
   unfold Emaj
   have hs1 : Summable fun n : ℕ => (if (n : ℝ) ≤ X then 2 * A * ‖a n‖ * (n : ℝ) ^ (-(1 / 2 : ℝ)) else 0) := by
     refine summable_of_ne_finset_zero (s := Finset.Icc 0 ⌊X⌋₊) fun n hn => ?_
-    rw [if_neg]; intro h; exact hn (Finset.mem_Icc.mpr ⟨Nat.zero_le _, Nat.le_floor h⟩)
+    rw [ite_eq_right]; intro h; exact hn (Finset.mem_Icc.mpr ⟨Nat.zero_le _, Nat.le_floor h⟩)
   have hs2 : Summable fun n : ℕ => (if X < n then 2 * B' * ‖a n‖ * (n : ℝ) ^ (-(3 / 2 : ℝ)) else 0) := by
     refine ((summable_abs_mul_rpow hB (abs_norm_le ha)).mul_left (2 * B')).of_nonneg_of_le
       (fun n => by split_ifs <;> positivity) fun n => ?_
@@ -182,14 +182,14 @@ theorem tsum_Emaj_le {A B' X : ℝ} (hA : 0 ≤ A) (hB' : 0 ≤ B') {a : ℕ →
             rw [Finset.mul_sum]
             refine Finset.sum_congr rfl fun n hn => ?_
             have := (Finset.mem_Icc.mp hn).2
-            rw [if_pos ((Nat.le_floor_iff hX0).mp this), abs_of_nonneg (norm_nonneg _)]; ring
+            rw [ite_eq_left ((Nat.le_floor_iff hX0).mp this), abs_of_nonneg (norm_nonneg _)]; ring
         _ ≤ 2 * A * (8 * B * Real.sqrt X * (Real.log X) ^ 5) :=
             mul_le_mul_of_nonneg_left (sum_weighted_le hB (abs_norm_le ha) hX) (by positivity)
     · rw [Finset.mem_Icc, not_and_or, not_le, not_le] at hn
       rcases hn with hn | hn
       · have : n = 0 := by omega
         subst this; simp
-      · rw [if_neg]; exact not_le.mpr ((Nat.floor_lt hX0).mp hn)
+      · rw [ite_eq_right]; exact not_le.mpr ((Nat.floor_lt hX0).mp hn)
   · -- the tail
     have := tsum_tail_le hB (abs_norm_le ha) hX
     calc ∑' n : ℕ, (if X < n then 2 * B' * ‖a n‖ * (n : ℝ) ^ (-(3 / 2 : ℝ)) else 0)
@@ -232,7 +232,7 @@ theorem norm_term_le_Emaj {σ T : ℝ} (hσ0 : 0 < σ) (hT : 0 < T) (hadm : Admi
     unfold Emaj
     by_cases hX : (n : ℝ) ≤ (k : ℝ) * q * (1 + T)
     · -- n ≤ X: the first bound
-      rw [if_pos hX, if_neg (not_lt.mpr hX), add_zero]
+      rw [ite_eq_left hX, ite_eq_right (not_lt.mpr hX), add_zero]
       have : ‖V σ T 1 (n / (k * q)) + V σ T (-1) (n / (k * q))‖ ≤
           2 * (3 / Real.sqrt (2 * Real.pi) * T * (2 * Real.pi / (k * q)) ^ (-(1 / 2 : ℝ))) *
             (n : ℝ) ^ (-(1 / 2 : ℝ)) := by linarith
@@ -241,7 +241,7 @@ theorem norm_term_le_Emaj {σ T : ℝ} (hσ0 : 0 < σ) (hT : 0 < T) (hadm : Admi
               (n : ℝ) ^ (-(1 / 2 : ℝ))) := mul_le_mul_of_nonneg_left this (norm_nonneg _)
         _ = _ := by ring
     · -- n > X: the second bound
-      rw [if_neg hX, if_pos (not_le.mp hX), zero_add]
+      rw [ite_eq_right hX, ite_eq_left (not_le.mp hX), zero_add]
       have : ‖V σ T 1 (n / (k * q)) + V σ T (-1) (n / (k * q))‖ ≤
           2 * (VC2 * Real.exp (1 / σ ^ 2) * (1 + T) * T * (2 * Real.pi / (k * q)) ^ (-(3 / 2 : ℝ))) *
             (n : ℝ) ^ (-(3 / 2 : ℝ)) := by linarith

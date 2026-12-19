@@ -6,6 +6,7 @@ Copyright (c) 2026 Anthropic, PBC; Apache License 2.0
 See the NOTICE file at the root of this repository.
 Local modifications: module imports renamed from `Zeta23.*` to `ZetaGap.Upstream.*`;
 no other changes besides this header.
+Modified 2026-12 for Lean v4.37.0 / Mathlib b19a33d (proof-level changes only: proof repairs, renames of deprecated names, the import of ZetaGap.Prelude.RealIrreducible; no statement changed).
 -/
 /-
 Copyright (c) 2026 Anthropic, PBC. All rights reserved.
@@ -32,6 +33,7 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.Algebra.BigOperators.Finprod
 import Mathlib.Data.Set.Card
 import Mathlib.Data.Matrix.Basic
+import ZetaGap.Prelude.RealIrreducible
 
 open scoped BigOperators ArithmeticFunction
 open Complex MeasureTheory Set

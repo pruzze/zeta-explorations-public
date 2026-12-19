@@ -43,6 +43,17 @@ in the paper to provide. Those two are the campaign.
 compact edition, so that `theorem11_M8` can be composed with its GRH theorem
 in one build (proof repairs only; WORKLOG 17 December).
 
+*Correction 19 December 2026:* the pins are now `leanprover/lean4:v4.37.0`
+and Mathlib `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`, those of
+leanprover-community/riemann-hypothesis at commit 7debf309 (the Lean
+community's maintained edition of the GRH proof, which `lean/Unconditional`
+now requires in place of lsernau/grh-lean). At this Mathlib the arithmetic
+of `ℝ` is hidden by the module system rather than by `irreducible_def`, which
+a non-`module` project does not see; `ZetaGap/Prelude/RealIrreducible.lean`
+restores the irreducibility (an elaboration hint only) and is imported by
+every root module. Proof repairs only; no statement changed (WORKLOG
+19 December).
+
 What is already formal, by article location:
 
 | Article | ZetaGap declarations |

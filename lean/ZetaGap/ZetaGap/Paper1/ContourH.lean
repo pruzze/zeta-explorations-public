@@ -91,10 +91,10 @@ theorem PL_mul (hq : 1 < q) (χ : DirichletCharacter ℂ q) {s : ℂ} (hs1 : s �
   unfold PL
   have hκ := kappa_le_one χ
   interval_cases hk : kappa χ
-  · simp only [if_true]
+  · simp only [ite_true]
     rw [dslope_LFunction_eq hq χ hk hs1']
     field_simp
-  · simp only [one_ne_zero, if_false]
+  · simp only [one_ne_zero, ite_false]
     unfold Preg
     rw [hk]
     push_cast
@@ -190,7 +190,7 @@ theorem norm_Hfun_le (hσ : 0 < σ) {C : ℝ} (hSB : StripBound θ P χ C) (hSB'
   set E := Real.exp (3 * |s.im|) with hE
   have hE1 : 1 ≤ E := Real.one_le_exp (by positivity)
   have hE15 : E ^ 5 = Real.exp (15 * |s.im|) := by
-    rw [hE, ← Real.exp_nat_mul]; congr 1; push_cast; ring
+    rw [hE, ← Real.exp_natCast_mul]; congr 1; push_cast; ring
   have hw := norm_wtilde_le hσ T (ρ := s) (by linarith) (by linarith)
   have hMs : ‖M θ P q χ⁻¹ s‖ ≤ C := (norm_M_le2 θ P χ⁻¹ (by linarith)).trans hM
   have hMs' : ‖M θ P q χ (1 - s)‖ ≤ C := (norm_M_le2 θ P χ (by rw [h1s]; linarith)).trans hM
@@ -415,7 +415,7 @@ theorem integrable_M12_integrands (hq : q.Prime) (hχ : χ ≠ 1) (hσ : 0 < σ)
           mul_le_mul_of_nonneg_right this (by positivity)
       _ = _ := by ring
   have hE : ∀ t : ℝ, Real.exp (3 * |t|) ^ 5 = Real.exp (15 * |t|) := by
-    intro t; rw [← Real.exp_nat_mul]; congr 1; push_cast; ring
+    intro t; rw [← Real.exp_natCast_mul]; congr 1; push_cast; ring
   constructor
   · refine integrable_of_tail_real ((hcℓ.pow 3).mul ((hcL.mul hcM).norm.pow 2) |>.mul hcw) hg0
       hgint fun t ht => ?_

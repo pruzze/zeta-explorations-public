@@ -68,7 +68,7 @@ theorem ramanujan_one (M : ℕ) [NeZero M] :
     have hs : ZMod.stdAddChar (j : ZMod M) = ζ ^ j := by
       have := ZMod.stdAddChar_coe (N := M) (j : ℤ)
       rw [Int.cast_natCast] at this
-      rw [this, hζ, ← Complex.exp_nat_mul]; congr 1; push_cast; ring
+      rw [this, hζ, ← Complex.exp_natCast_mul]; congr 1; push_cast; ring
     rw [hs]
     simp only [ZMod.isUnit_iff_coprime]
     rw [← Finset.sum_filter, ← Finset.sum_mul]
@@ -80,8 +80,8 @@ theorem ramanujan_one (M : ℕ) [NeZero M] :
       · rintro ⟨⟨h1, h2⟩, _⟩; exact ⟨⟨h2, hM.ne'⟩, h1⟩
     rw [this, sum_divisors_moebius]
     by_cases hc : Nat.Coprime j M
-    · rw [if_pos hc, if_pos hc]; simp
-    · rw [if_neg hc, if_neg hc]; simp
+    · rw [ite_eq_left hc, ite_eq_left hc]; simp
+    · rw [ite_eq_right hc, ite_eq_right hc]; simp
   rw [Finset.sum_congr rfl h1, Finset.sum_comm]
   have h2 : ∀ d ∈ M.divisors, ∑ j ∈ Finset.range M, (if d ∣ j then (μ d : ℂ) * ζ ^ j else 0) =
       (μ d : ℂ) * (if M / d = 1 then 1 else 0) := by
@@ -104,7 +104,7 @@ theorem ramanujan_one (M : ℕ) [NeZero M] :
         rw [Nat.lt_div_iff_mul_lt' hdM] at hz; linarith
     rw [himg, Finset.sum_image (fun x _ y _ h => Nat.eq_of_mul_eq_mul_left hd0 h)]
     refine Finset.sum_congr rfl fun z _ => ?_
-    rw [pow_mul, hζ, ← Complex.exp_nat_mul, ← Complex.exp_nat_mul, ← Complex.exp_nat_mul]
+    rw [pow_mul, hζ, ← Complex.exp_natCast_mul, ← Complex.exp_natCast_mul, ← Complex.exp_natCast_mul]
     congr 1
     have : ((M / d : ℕ) : ℂ) = (M : ℂ) / d := by
       rw [Nat.cast_div hdM (by exact_mod_cast hd0.ne')]
@@ -170,7 +170,7 @@ theorem changeLevel_cr {K M : ℕ} [NeZero K] [NeZero M] (h : K.Coprime M)
     exact (isUnit_map_iff (ZMod.chineseRemainder h) b).symm
   by_cases hb : IsUnit b
   · have h2 := (hunit.mp hb).2
-    rw [if_pos h2]
+    rw [ite_eq_left h2]
     have := changeLevel_eq_cast_of_dvd ψ (dvd_mul_right K M) hb.unit
     rw [IsUnit.unit_spec] at this
     rw [this, cr_fst, ZMod.cast_eq_val]
@@ -266,7 +266,7 @@ theorem sum_char_mul_gaussSum_inv (N : ℕ) [NeZero N] {a : ZMod N} (ha : IsUnit
       refine Finset.sum_congr rfl fun χ _ => ?_
       rw [inv_apply_unit χ hb]; ring
     · have hba : b ≠ a := fun h => hb (h ▸ ha)
-      rw [if_neg hba, zero_mul]
+      rw [ite_eq_right hba, zero_mul]
       refine Finset.sum_eq_zero fun χ _ => ?_
       rw [MulChar.map_nonunit _ hb]; ring
   simp_rw [this]
@@ -292,7 +292,7 @@ theorem sum_by_conductor (N : ℕ) [NeZero N] (F : DirichletCharacter ℂ N → 
   have hKN := Nat.dvd_of_mem_divisors hK
   have hK0 : K ≠ 0 := (Nat.pos_of_mem_divisors hK).ne'
   unfold primSum
-  rw [dif_pos ⟨hKN, hK0⟩]
+  rw [dite_eq_left ⟨hKN, hK0⟩]
   have : NeZero K := ⟨hK0⟩
   symm
   refine Finset.sum_bij (fun ψ _ => changeLevel hKN ψ) ?_ ?_ ?_ ?_
@@ -305,7 +305,11 @@ theorem sum_by_conductor (N : ℕ) [NeZero N] (F : DirichletCharacter ℂ N → 
     simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hχ
     have hft : χ.FactorsThrough K := hχ ▸ χ.factorsThrough_conductor
     refine ⟨hft.χ₀, ?_, hft.eq_changeLevel.symm⟩
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    -- `rw`, not `simp`: a `simp` here makes Lean generate the auxiliary congruence lemma
+    -- `DirichletCharacter.FactorsThrough.χ₀.congr_simp`, which Tau Ceti also generates, and the
+    -- two cannot be imported together (`../Unconditional`).
+    rw [Finset.mem_filter]
+    refine ⟨Finset.mem_univ _, ?_⟩
     rw [← conductor_changeLevel _ hKN, ← hft.eq_changeLevel, hχ]
   · intro ψ _; rfl
 

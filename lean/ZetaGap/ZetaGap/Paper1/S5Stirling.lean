@@ -118,7 +118,7 @@ theorem norm_Gamma_half_bounds (y : ℝ) :
   rw [abs_mul, abs_of_pos hπ] at hc1 hc2
   have hcosh := Real.cosh_pos (Real.pi * y)
   have hexp : Real.exp (-(Real.pi * |y|) / 2) ^ 2 = Real.exp (-(Real.pi * |y|)) := by
-    rw [← Real.exp_nat_mul]; congr 1; push_cast; ring
+    rw [← Real.exp_natCast_mul]; congr 1; push_cast; ring
   have hE : Real.exp (-(Real.pi * |y|)) = (Real.exp (Real.pi * |y|))⁻¹ := Real.exp_neg _
   constructor
   · rw [← pow_le_pow_iff_left₀ (by positivity) (norm_nonneg _) two_ne_zero, hsq, mul_pow,

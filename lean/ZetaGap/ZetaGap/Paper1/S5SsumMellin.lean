@@ -98,9 +98,9 @@ theorem moebius_mul_eq_muCop (d m : ℕ) :
     (ArithmeticFunction.moebius (d * m) : ℂ) = (ArithmeticFunction.moebius d : ℂ) * muCop d m := by
   unfold muCop
   by_cases hm : m.Coprime d
-  · rw [if_pos hm, ArithmeticFunction.isMultiplicative_moebius.map_mul_of_coprime hm.symm]
+  · rw [ite_eq_left hm, ArithmeticFunction.isMultiplicative_moebius.map_mul_of_coprime hm.symm]
     push_cast; ring
-  · rw [if_neg hm, mul_zero]
+  · rw [ite_eq_right hm, mul_zero]
     have : ¬ Squarefree (d * m) := fun h => hm (Nat.squarefree_mul_iff.1 h).1.symm
     rw [ArithmeticFunction.moebius_eq_zero_of_not_squarefree this]
     simp
@@ -120,21 +120,21 @@ theorem LSeries_muDvd {d : ℕ} (hd : d ≠ 0) (s : ℂ) :
     intro h hh
     rw [Function.mem_support, LSeries.term_def] at hh
     by_cases h0 : h = 0
-    · exact absurd (if_pos h0) hh
-    rw [if_neg h0] at hh
+    · exact absurd (ite_eq_left h0) hh
+    rw [ite_eq_right h0] at hh
     unfold muDvd at hh
     by_cases hdh : d ∣ h
     · obtain ⟨m, rfl⟩ := hdh; exact ⟨m, rfl⟩
-    · rw [if_neg hdh, zero_div] at hh; exact absurd rfl hh
+    · rw [ite_eq_right hdh, zero_div] at hh; exact absurd rfl hh
   rw [← hinj.tsum_eq hsupp]
   refine tsum_congr fun m => ?_
   simp only [LSeries.term_def]
   by_cases hm : m = 0
   · simp [hm]
   have hdm : d * m ≠ 0 := mul_ne_zero hd hm
-  rw [if_neg hdm, if_neg hm]
+  rw [ite_eq_right hdm, ite_eq_right hm]
   unfold muDvd
-  rw [if_pos (dvd_mul_right d m), moebius_mul_eq_muCop, Nat.cast_mul, natCast_mul_natCast_cpow,
+  rw [ite_eq_left (dvd_mul_right d m), moebius_mul_eq_muCop, Nat.cast_mul, natCast_mul_cpow,
     Complex.cpow_neg]
   ring
 
@@ -175,7 +175,7 @@ theorem bcoef_zero (θ : ℝ) (P : Polynomial ℝ) (q : ℕ) : bcoef θ P q 0 = 
 theorem bcoef_eq_zero_of_floor_lt {θ : ℝ} {P : Polynomial ℝ} {q h : ℕ}
     (hh : ⌊ylen θ q⌋₊ < h) : bcoef θ P q h = 0 := by
   unfold bcoef
-  rw [if_neg (not_le.2 (Nat.lt_of_floor_lt hh))]
+  rw [ite_eq_right (not_le.2 (Nat.lt_of_floor_lt hh))]
 
 /-- **U_d(ξ) as a Mellin integral**: for θ > 0, q ≥ 2, P(0) = 0, d ≥ 1 and Re ξ ≥ −1/2,
     U_d(ξ) = (2πi)^{−1}∫_{(1)} Ψ_d(z) dz. -/
@@ -285,8 +285,8 @@ theorem Ud_eq_lineInt {θ : ℝ} (hθ : 0 < θ) {q : ℕ} (hq : 2 ≤ q) {P : Po
       refine tsum_congr fun h => ?_
       rw [LSeries.term_def]
       by_cases h0 : h = 0
-      · subst h0; rw [if_pos rfl, muDvd_zero, zero_mul]
-      · rw [if_neg h0, Complex.cpow_neg, div_eq_mul_inv]
+      · subst h0; rw [ite_eq_left rfl, muDvd_zero, zero_mul]
+      · rw [ite_eq_right h0, Complex.cpow_neg, div_eq_mul_inv]
     rw [hL, LSeries_muDvd hd0, LSeries_muCop hd0 hre]
     unfold PsiD
     ring

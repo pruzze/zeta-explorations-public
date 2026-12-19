@@ -12,6 +12,7 @@
   `ZetaGap.Paper1.Paper1Inputs` (Inputs.lean), which is the trust boundary.
 -/
 import Mathlib
+import ZetaGap.Prelude.RealIrreducible
 
 open DirichletCharacter Complex
 

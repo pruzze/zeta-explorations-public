@@ -20,6 +20,7 @@
   `Paper1Inputs` (Inputs.lean, `simple_form`).
 -/
 import Mathlib
+import ZetaGap.Prelude.RealIrreducible
 
 open Filter Topology
 

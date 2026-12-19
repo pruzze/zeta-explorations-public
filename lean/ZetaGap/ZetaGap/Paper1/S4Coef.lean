@@ -188,7 +188,7 @@ theorem a2_eq (θ : ℝ) (P : Polynomial ℝ) (q : ℕ) :
     |a₂(n)| ≤ B_P τ₃(n) log³ n, with the explicit B_P = Σ_i |coeff_i P| for the paper's ≪_P. -/
 theorem abs_a2_le (θ : ℝ) (P : Polynomial ℝ) (q n : ℕ) :
     |a2 θ P q n| ≤ Pbound P * (tau3 n : ℝ) * (Real.log n) ^ 3 := by
-  rw [a2_eq, ArithmeticFunction.neg_apply, abs_neg]
+  rw [a2_eq, neg_apply, abs_neg]
   refine (abs_mul_apply_le _ _ n).trans ?_
   have hP := Pbound_nonneg P
   have hln := Real.log_natCast_nonneg n

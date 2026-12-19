@@ -6,6 +6,7 @@ Copyright (c) 2026 Anthropic, PBC; Apache License 2.0
 See the NOTICE file at the root of this repository.
 Local modifications: module imports renamed from `Zeta23.*` to `ZetaGap.Upstream.*`;
 no other changes besides this header.
+Modified 2026-12 for Lean v4.37.0 / Mathlib b19a33d (proof-level changes only: proof repairs, renames of deprecated names, the import of ZetaGap.Prelude.RealIrreducible; no statement changed).
 -/
 /-
 Copyright (c) 2026 Anthropic, PBC. All rights reserved.
@@ -95,7 +96,7 @@ private lemma LFunction_conj_of_one_lt_re {s : ℂ} (hs : 1 < s.re) :
             have h2 := congrArg star h
             rw [star_star] at h2
             exact h2.symm
-          simp only [LSeries.term, hn.ne', if_false, star_div₀]
+          simp only [LSeries.term, hn.ne', ite_false, star_div₀]
           rw [hcoef]
           simp only [← starRingEnd_apply]
           rw [hpow]
@@ -343,7 +344,7 @@ theorem LSeam_one_le_mult (hq : 1 < q) (hprim : χ.IsPrimitive) :
   unfold zeroMultL
   obtain ⟨n, hn⟩ := ENat.ne_top_iff_exists.mp hnetop
   rw [← hn] at hne0 ⊢
-  simp only [ENat.toNat_coe, ne_eq, Nat.cast_eq_zero] at hne0 ⊢
+  simp only [ENat.toNat_natCast, ne_eq, Nat.cast_eq_zero] at hne0 ⊢
   omega
 
 /-- local finiteness of the zeros of L(·,χ) in ordinate windows. -/

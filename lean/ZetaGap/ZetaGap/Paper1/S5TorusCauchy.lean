@@ -23,6 +23,7 @@
   a compact subset of the polydisc.
 -/
 import Mathlib
+import ZetaGap.Prelude.RealIrreducible
 
 open Complex Metric Set Filter Topology MeasureTheory Real
 

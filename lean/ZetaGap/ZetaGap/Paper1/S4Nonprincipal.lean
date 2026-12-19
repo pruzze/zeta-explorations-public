@@ -313,7 +313,7 @@ theorem norm_decompTerm_le {σ T : ℝ} {q : ℕ} (hq : 1 ≤ q) (a : ℕ → �
   have hKk : K ∣ k := Nat.dvd_of_mem_divisors hK
   have hφ : (0 : ℝ) < Nat.totient k := by exact_mod_cast Nat.totient_pos.2 hk
   unfold decompTerm primCount
-  rw [dif_pos hK0.ne', dif_pos hK0.ne']
+  rw [dite_eq_left hK0.ne', dite_eq_left hK0.ne']
   have : NeZero K := ⟨hK0.ne'⟩
   set R : ℝ := Real.sqrt ((k : ℝ) / K) / Nat.totient k * ((k : ℝ) * q) ^ c *
     ((k : ℝ) ^ 2 * q) ^ η with hR

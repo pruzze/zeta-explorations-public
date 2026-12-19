@@ -6,6 +6,7 @@ Copyright (c) 2026 Anthropic, PBC; Apache License 2.0
 See the NOTICE file at the root of this repository.
 Local modifications: module imports renamed from `Zeta23.*` to `ZetaGap.Upstream.*`;
 no other changes besides this header.
+Modified 2026-12 for Lean v4.37.0 / Mathlib b19a33d (proof-level changes only: proof repairs, renames of deprecated names, the import of ZetaGap.Prelude.RealIrreducible; no statement changed).
 -/
 /-
 Copyright (c) 2026 Anthropic, PBC. All rights reserved.
@@ -118,7 +119,7 @@ theorem finrank_le_posIndex_of_posDefOn {A : Matrix n n 𝕜} (hA : A.IsHermitia
         apply Submodule.finrank_mono
         rintro y ⟨⟨x, hxW⟩, rfl⟩
         exact ⟨x, rfl⟩
-    _ = (hermPosPart hA).rank := rfl
+    _ = (hermPosPart hA).rank := Matrix.finrank_range_mulVecLin _
     _ = posIndex hA := rank_hermPosPart hA
 
 open Unitary in
@@ -298,8 +299,7 @@ theorem hermForm_gt_on_range_truncPos {A : Matrix n n 𝕜} (hA : A.IsHermitian)
 lemma finrank_range_truncPos {A : Matrix n n 𝕜} (hA : A.IsHermitian) (θ : ℝ) :
     Module.finrank 𝕜 (LinearMap.range (specMap hA (fun t => (t - θ)⁺)).mulVecLin)
       = posIndexAbove hA θ := by
-  show (specMap hA (fun t => (t - θ)⁺)).rank = _
-  rw [rank_specMap]; unfold posIndexAbove
+  rw [Matrix.finrank_range_mulVecLin, rank_specMap]; unfold posIndexAbove
   congr 1; ext i
   simp only [mem_filter, mem_univ, true_and, ne_eq, posPart_eq_zero, not_le,
     sub_pos]
@@ -307,7 +307,7 @@ lemma finrank_range_truncPos {A : Matrix n n 𝕜} (hA : A.IsHermitian) (θ : �
 /-- The dimension of `range A₊` is `posIndex hA`. -/
 lemma finrank_range_hermPosPart {A : Matrix n n 𝕜} (hA : A.IsHermitian) :
     Module.finrank 𝕜 (LinearMap.range (hermPosPart hA).mulVecLin) = posIndex hA := by
-  rw [← rank_hermPosPart hA]; rfl
+  rw [← rank_hermPosPart hA]; exact Matrix.finrank_range_mulVecLin _
 
 /-- **Sylvester's law of inertia (subspace characterization)**. -/
 theorem posIndex_eq_max_finrank_posDefOn {A : Matrix n n 𝕜} (hA : A.IsHermitian) :

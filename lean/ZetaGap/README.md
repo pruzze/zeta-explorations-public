@@ -6,7 +6,7 @@ at least 2/3 − o(1) of the low-lying zeros of Dirichlet *L*-functions are
 simple and on the critical line, on average over the non-principal characters
 mod a prime q.
 
-The Lean formalization of paper 1 is archived on Zenodo as a Software record: doi:10.5281/zenodo.25375796 (version 1.0.0, 18 December 2026; concept DOI 10.5281/zenodo.25375795 for all versions), a snapshot of the public repository https://github.com/pruzze/zeta-explorations-public at commit 4825e3c.
+The Lean formalization of paper 1 is archived on Zenodo as a Software record: version 1.1.0 (19 December 2026, Lean v4.37.0), doi:10.5281/zenodo.25416450, a snapshot of the public repository https://github.com/pruzze/zeta-explorations-public; version 1.0.0 (18 December 2026, Lean v4.35.0), doi:10.5281/zenodo.25375796, the snapshot at commit 4825e3c; concept DOI 10.5281/zenodo.25375795 for all versions.
 
 **Scope, stated precisely:** formal verification was used extensively for the
 finite, algebraic and combinatorial components of the proof. *The analytic
@@ -23,10 +23,15 @@ for the family theorem, 2,676 under `ZetaGap/Paper1/` for paper 1) — plus
 `anthropics/zeta-23-lean` (tag v1.0) and PrimeNumberTheoremAnd, imported and
 not claimed (see `ZetaGap/Upstream.lean` and the NOTICE file). Counted on
 12 December 2026 as `theorem`/`lemma` declarations (including private ones
-and ones with attributes); the build is green at toolchain v4.35.0 with Mathlib
-56a005855ea1 (9347 jobs; bumped on 17 December 2026 from v4.33.0-rc2 /
-51e6992efd06 to grh-compact's exact pins, proof repairs only, no statement
-changed).
+and ones with attributes); the build is green at toolchain v4.37.0 with Mathlib
+b19a33db3379 (19049 jobs, 4 minutes on 18 cores with 12 threads; bumped on 19 December 2026 from v4.35.0 /
+56a005855ea1, grh-compact's pins, to the exact pins of
+leanprover-community/riemann-hypothesis at commit 7debf309, proof repairs
+only, no statement changed; on 17 December 2026 from v4.33.0-rc2 /
+51e6992efd06). Since this Mathlib hides the arithmetic of `ℝ` through the
+module system rather than through `irreducible_def`, which a non-`module`
+project does not see, `ZetaGap/Prelude/RealIrreducible.lean` restores the
+irreducibility (an elaboration hint; it is imported by every root module).
 
 The single `sorry` is the specification of the main theorem itself, in
 `ZetaGap/FamilyTheorem.lean` — it is deliberate and documented in place.
@@ -107,7 +112,8 @@ has no junk-value proof.
 ## Without the GRH hypothesis
 
 `../Unconditional` is a separate lake project that composes `theorem11_M8`
-with the Lean proof of GRH for Dirichlet L-functions (grh-lean, compact
-edition, as a pinned dependency): `Unconditional.theorem11 :
-Theorem11Conclusion`, standard axioms only (18 December 2026). See its
-README for the pins and the trust base.
+with the Lean proof of GRH for Dirichlet L-functions (as a pinned
+dependency: grh-lean's compact edition on 18 December 2026, the Lean
+community's maintained edition leanprover-community/riemann-hypothesis
+since 19 December 2026): `Unconditional.theorem11 : Theorem11Conclusion`,
+standard axioms only. See its README for the pins and the trust base.

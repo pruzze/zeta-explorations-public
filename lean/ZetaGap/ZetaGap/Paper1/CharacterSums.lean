@@ -53,7 +53,7 @@ theorem gaussSum_one_stdAddChar (hq : q.Prime) :
     · subst ha
       rw [MulChar.map_nonunit _ (by simp), AddChar.map_zero_eq_one]
       simp
-    · rw [MulChar.one_apply (isUnit_iff_ne_zero.mpr ha), if_neg ha]
+    · rw [MulChar.one_apply (isUnit_iff_ne_zero.mpr ha), ite_eq_right ha]
       ring
   rw [Finset.sum_congr rfl fun a _ => this a, Finset.sum_sub_distrib, hψ,
     Finset.sum_ite_eq' Finset.univ (0 : ZMod q) (fun _ => (1 : ℂ))]
@@ -80,7 +80,7 @@ theorem sum_gaussSum_mul (hq : q.Prime) {n k : ZMod q} (hn : n ≠ 0) (hk : k �
         have h0 : ∀ χ : DirichletCharacter ℂ q, χ⁻¹ 0 = 0 :=
           fun χ => MulChar.map_nonunit _ (by simp)
         simp only [h0, zero_mul]
-        rw [Finset.sum_const_zero, if_neg (by
+        rw [Finset.sum_const_zero, ite_eq_right (by
           intro h
           exact hn (by
             have := congrArg (· * k) h
@@ -98,8 +98,8 @@ theorem sum_gaussSum_mul (hq : q.Prime) {n k : ZMod q} (hn : n ≠ 0) (hk : k �
         congr 1
         have hiff : a * k = n ↔ a = n * k⁻¹ := (eq_mul_inv_iff_mul_eq₀ hk).symm
         by_cases h : a * k = n
-        · rw [if_pos h, if_pos (hiff.mp h)]
-        · rw [if_neg h, if_neg (fun h' => h (hiff.mpr h'))]
+        · rw [ite_eq_left h, ite_eq_left (hiff.mp h)]
+        · rw [ite_eq_right h, ite_eq_right (fun h' => h (hiff.mpr h'))]
     rw [Finset.sum_congr rfl fun a _ => hterm a]
     simp_rw [mul_ite, mul_zero]
     rw [Finset.sum_ite_eq' Finset.univ (n * k⁻¹)]

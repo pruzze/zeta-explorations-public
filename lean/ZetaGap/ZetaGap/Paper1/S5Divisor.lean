@@ -10,6 +10,7 @@
   for the finitely many smaller primes; and τ_j(n) ≤ τ(n)^{j−1}.
 -/
 import Mathlib
+import ZetaGap.Prelude.RealIrreducible
 
 open Finset
 
@@ -37,7 +38,7 @@ theorem tauJ_two (n : ℕ) : tauJ 2 n = n.divisors.card := by
   rw [tauJ_succ]
   have : ∀ d ∈ n.divisors, tauJ 1 d = 1 := by
     intro d hd
-    rw [tauJ_one, if_neg (Nat.pos_of_mem_divisors hd).ne']
+    rw [tauJ_one, ite_eq_right (Nat.pos_of_mem_divisors hd).ne']
   rw [Finset.sum_congr rfl this, Finset.sum_const, smul_eq_mul, mul_one]
 
 /-- τ_j(n) ≤ τ(n)^{j−1} for j ≥ 1. -/
@@ -105,9 +106,9 @@ theorem exists_card_divisors_le (ε : ℝ) (hε : 0 < ε) :
     have hp2 := hpp.two_le
     push_cast
     by_cases hpN : p < N
-    · simp only [hg, if_pos hpN]
+    · simp only [hg, ite_eq_left hpN]
       exact succ_le_K_mul_rpow hp2 hε _
-    · simp only [hg, if_neg hpN, one_mul]
+    · simp only [hg, ite_eq_right hpN, one_mul]
       apply succ_le_rpow_of_two_le (by positivity)
       have hNp : (N : ℝ) ≤ p := by exact_mod_cast (not_lt.1 hpN)
       have h1 : (2 : ℝ) ^ (1 / ε) ≤ p := (Nat.le_ceil _).trans hNp
@@ -130,9 +131,9 @@ theorem exists_card_divisors_le (ε : ℝ) (hε : 0 < ε) :
     have e1 : ∏ p ∈ n.primeFactors.filter (fun p => p < N), g p
         = K ^ (n.primeFactors.filter (fun p => p < N)).card := by
       rw [Finset.prod_congr rfl (g := fun _ => K)
-        (fun p hp => by simp only [hg, if_pos (Finset.mem_filter.1 hp).2]), Finset.prod_const]
+        (fun p hp => by simp only [hg, ite_eq_left (Finset.mem_filter.1 hp).2]), Finset.prod_const]
     have e2 : ∏ p ∈ n.primeFactors.filter (fun p => ¬ p < N), g p = 1 := by
-      exact Finset.prod_eq_one (fun p hp => by simp only [hg, if_neg (Finset.mem_filter.1 hp).2])
+      exact Finset.prod_eq_one (fun p hp => by simp only [hg, ite_eq_right (Finset.mem_filter.1 hp).2])
     rw [e1, e2, mul_one]
     apply pow_le_pow_right₀ hK1
     calc (n.primeFactors.filter (fun p => p < N)).card ≤ (Finset.range N).card := by

@@ -6,6 +6,7 @@ Copyright (c) 2026 Anthropic, PBC; Apache License 2.0
 See the NOTICE file at the root of this repository.
 Local modifications: module imports renamed from `Zeta23.*` to `ZetaGap.Upstream.*`;
 no other changes besides this header.
+Modified 2026-12 for Lean v4.37.0 / Mathlib b19a33d (proof-level changes only: proof repairs, renames of deprecated names, the import of ZetaGap.Prelude.RealIrreducible; no statement changed).
 -/
 /-
 Copyright (c) 2026 Anthropic, PBC. All rights reserved.
@@ -124,7 +125,7 @@ variable {n : Type*} [Fintype n]
 
 lemma frobSq_eq_sum_norm_sq (A : Matrix n n 𝕜) : frobSq A = ∑ i, ∑ j, ‖A i j‖ ^ 2 := by
   unfold frobSq
-  simp only [trace, diag_apply, mul_apply, conjTranspose_apply, map_sum, RCLike.star_def]
+  simp only [trace, diag_apply, Matrix.mul_apply, conjTranspose_apply, map_sum, RCLike.star_def]
   rw [Finset.sum_comm]
   refine sum_congr rfl fun i _ => sum_congr rfl fun j _ => ?_
   rw [RCLike.conj_mul, ← RCLike.ofReal_pow, RCLike.ofReal_re]
@@ -891,7 +892,7 @@ variable (Z : ZeroConfig)
 lemma window_union {a b c : ℝ} (hab : a ≤ b) (hbc : b ≤ c) :
     Z.window a c = Z.window a b ∪ Z.window b c := by
   ext ρ
-  simp only [ZeroConfig.window, mem_inter_iff, mem_setOf_eq, mem_union]
+  simp only [ZeroConfig.window, mem_inter_iff, mem_ofPred_eq, mem_union]
   constructor
   · rintro ⟨h, h1, h2⟩
     by_cases hb : ρ.im ≤ b
@@ -964,11 +965,11 @@ theorem s1_add_s2_eq : Z.s1 T + Z.s2 T = Z.N0star (T - D0 T) (2 * T + D0 T) := b
   have hdisj : Disjoint (Z.S1 T) (Z.S2 T) := by
     rw [Set.disjoint_left]
     rintro ρ ⟨_, h1⟩ ⟨_, h2⟩
-    simp only [ZeroConfig.simple, mem_setOf_eq] at h1 h2
+    simp only [ZeroConfig.simple, mem_ofPred_eq] at h1 h2
     omega
   have hunion : Z.S1 T ∪ Z.S2 T = Z.ZIprime T ∩ ZeroConfig.onLine := by
     ext ρ
-    simp only [ZeroConfig.S1, ZeroConfig.S2, ZeroConfig.simple, mem_union, mem_inter_iff, mem_setOf_eq]
+    simp only [ZeroConfig.S1, ZeroConfig.S2, ZeroConfig.simple, mem_union, mem_inter_iff, mem_ofPred_eq]
     constructor
     · rintro (⟨h, _⟩ | ⟨h, _⟩) <;> exact h
     · rintro ⟨h1, h2⟩

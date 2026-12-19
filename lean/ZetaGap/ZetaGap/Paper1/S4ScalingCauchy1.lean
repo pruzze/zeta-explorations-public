@@ -115,9 +115,9 @@ theorem scCa_ccSc_tsum {ι : Type*} [Countable ι] {ρ : ℝ} (hρ : 0 < ρ) {F 
 theorem scCa_hasDerivAt_eAFEu (a : ℕ) (α : ℂ) :
     HasDerivAt (fun η => eAFEu η a) (-(Real.log a : ℂ) * eAFEu α a) α := by
   rcases eq_or_ne a 0 with rfl | ha
-  · simp only [nuEu_eAFEu_apply, if_true, mul_zero]
+  · simp only [nuEu_eAFEu_apply, ite_true, mul_zero]
     exact hasDerivAt_const _ _
-  simp only [nuEu_eAFEu_apply, if_neg ha]
+  simp only [nuEu_eAFEu_apply, ite_eq_right ha]
   have h := (hasDerivAt_id' α).neg.const_cpow (c := (a : ℂ)) (Or.inl (by exact_mod_cast ha))
   refine h.congr_deriv ?_
   rw [Complex.natCast_log]
@@ -238,12 +238,12 @@ theorem scCa_GfEu_eq_tsum {f : ℕ → ℂ} {q : ℕ} {s w : ℂ}
     unfold scCa_cT
     dsimp only
     by_cases hm : m ≠ 0 ∧ Nat.Coprime m (k * q)
-    · rw [if_pos hm, if_pos ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2, hm.1, hm.2⟩]
+    · rw [ite_eq_left hm, ite_eq_left ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2, hm.1, hm.2⟩]
       ring
-    · rw [if_neg hm, if_neg (fun h' => hm ⟨h'.2.2.2.2.2.1, h'.2.2.2.2.2.2⟩)]
+    · rw [ite_eq_right hm, ite_eq_right (fun h' => hm ⟨h'.2.2.2.2.2.1, h'.2.2.2.2.2.2⟩)]
       ring
   · have h0 : ∀ m : ℕ, scCa_cT q s w (k, l, m) * f (l * m) = 0 := fun m => by
-      rw [scCa_cT, if_neg (fun h' => h ⟨h'.1, h'.2.1, h'.2.2.1, h'.2.2.2.1, h'.2.2.2.2.1⟩),
+      rw [scCa_cT, ite_eq_right (fun h' => h ⟨h'.1, h'.2.1, h'.2.2.1, h'.2.2.2.1, h'.2.2.2.2.1⟩),
         zero_mul]
     simp only [h0, tsum_zero]
 

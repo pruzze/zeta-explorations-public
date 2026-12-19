@@ -323,7 +323,7 @@ theorem one_add_abs_pow_le_exp (N : ℕ) (y : ℝ) :
   have h1 : 1 + |y| ≤ Real.exp |y| := one_add_abs_le_exp y
   calc (1 + |y|) ^ N ≤ (Real.exp |y|) ^ N :=
         pow_le_pow_left₀ (by positivity) h1 N
-    _ = Real.exp (N * |y|) := by rw [← Real.exp_nat_mul]
+    _ = Real.exp (N * |y|) := by rw [← Real.exp_natCast_mul]
     _ ≤ Real.exp ((N : ℝ) ^ 2 / 2 + y ^ 2 / 2) := by
         apply Real.exp_le_exp.mpr
         have : 0 ≤ ((N : ℝ) - |y|) ^ 2 := sq_nonneg _

@@ -7,6 +7,7 @@ Apache License 2.0 (http://www.apache.org/licenses/LICENSE-2.0).
 See the NOTICE file at the root of this repository.
 Local modifications: module imports renamed from `Zeta23.*` to `ZetaGap.Upstream.*`;
 no other changes besides this header.
+Modified 2026-12 for Lean v4.37.0 / Mathlib b19a33d (proof-level changes only: proof repairs, renames of deprecated names, the import of ZetaGap.Prelude.RealIrreducible; no statement changed).
 -/
 /-
 Ported from https://github.com/AlexKontorovich/PrimeNumberTheoremAnd
@@ -25,6 +26,7 @@ import Mathlib.Analysis.Complex.Convex
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.Normed.Order.Lattice
 import Mathlib.Order.Interval.Set.Monotone
+import ZetaGap.Prelude.RealIrreducible
 
 open Complex Set Topology
 
@@ -175,7 +177,8 @@ lemma rectangle_subset_punctured_rect {z₀ z₁ z₂ z₃ p : ℂ}
     (hp : (p.re < z₁.re ∧ p.re < z₂.re) ∨ (p.im < z₁.im ∧ p.im < z₂.im) ∨
       (z₁.re < p.re ∧ z₂.re < p.re) ∨ (z₁.im < p.im ∧ z₂.im < p.im)) :
     Rectangle z₁ z₂ ⊆ Rectangle z₀ z₃ \ {p} :=
-  Set.subset_sdiff.mpr ⟨by apply RectSubRect' <;> tauto, rectangle_disjoint_singleton hp⟩
+  Set.subset_sdiff.mpr ⟨by obtain ⟨h₁, h₂, h₃, h₄, h₅, h₆⟩ := hz; apply RectSubRect' <;> assumption,
+    rectangle_disjoint_singleton hp⟩
 
 lemma rectangleBorder_subset_punctured_rect {z₀ z₁ z₂ z₃ p : ℂ}
     (hz : z₀.re ≤ z₁.re ∧ z₁.re ≤ z₂.re ∧ z₂.re ≤ z₃.re ∧
@@ -183,7 +186,8 @@ lemma rectangleBorder_subset_punctured_rect {z₀ z₁ z₂ z₃ p : ℂ}
     (hp : p.re ≠ z₁.re ∧ p.re ≠ z₂.re ∧ p.im ≠ z₁.im ∧ p.im ≠ z₂.im) :
     RectangleBorder z₁ z₂ ⊆ Rectangle z₀ z₃ \ {p} :=
   Set.subset_sdiff.mpr ⟨
-    (rectangleBorder_subset_rectangle _ _).trans (by apply RectSubRect' <;> tauto),
+    (rectangleBorder_subset_rectangle _ _).trans
+      (by obtain ⟨h₁, h₂, h₃, h₄, h₅, h₆⟩ := hz; apply RectSubRect' <;> assumption),
     rectangleBorder_disjoint_singleton hp⟩
 
 lemma rectangle_mem_nhds_iff {z w p : ℂ} :

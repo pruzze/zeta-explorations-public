@@ -192,7 +192,7 @@ theorem tendsto_HIntegral_zero_of_bound {G : ℂ → ℂ} {h c X σ₁ a A : ℝ
       refine (hmaj_mul_exp_le hh hc hX hσ ha (V j)).trans ?_
       rw [← hK]
       apply mul_le_mul_of_nonneg_left _ hK0
-      rw [hr, ← Real.exp_nat_mul]
+      rw [hr, ← Real.exp_natCast_mul]
       apply Real.exp_le_exp.mpr
       have hV := hV1 j
       have hsq : ((j : ℝ) + 2) ^ 2 ≤ (V j) ^ 2 := by

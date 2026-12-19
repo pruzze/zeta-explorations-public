@@ -57,6 +57,7 @@
   import, per VERDICT-W1's recommendation for the Lean arm.
 -/
 import Mathlib
+import ZetaGap.Prelude.RealIrreducible
 
 open MeasureTheory
 
@@ -379,7 +380,7 @@ theorem kbox_exp_neg_two_phi (K : ℕ) (hK : 1 ≤ K) {w D : ℝ} (hw : 0 < w)
     rw [Real.log_inv]
     push_cast
     ring
-  rw [h1, Real.exp_nat_mul,
+  rw [h1, Real.exp_natCast_mul,
     Real.exp_log (by positivity : (0 : ℝ) < (w * D / (K : ℝ))⁻¹), inv_div]
 
 /-- **Exact tail integral** (TAIL-REWRITE §5, (E4) first half):
@@ -520,7 +521,7 @@ theorem kbox_doubling (K : ℕ) {w D : ℝ} (hw : 0 < w) (hD : 0 < D)
         ≤ (Real.exp (1 / D)) ^ (2 * K + 2) :=
           pow_le_pow_left₀ (by positivity) hstep _
       _ = Real.exp ((2 * (K : ℝ) + 2) / D) := by
-          rw [← Real.exp_nat_mul]
+          rw [← Real.exp_natCast_mul]
           congr 1
           push_cast
           ring

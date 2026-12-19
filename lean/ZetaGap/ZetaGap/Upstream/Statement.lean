@@ -6,6 +6,7 @@ Copyright (c) 2026 Anthropic, PBC; Apache License 2.0
 See the NOTICE file at the root of this repository.
 Local modifications: module imports renamed from `Zeta23.*` to `ZetaGap.Upstream.*`;
 no other changes besides this header.
+Modified 2026-12 for Lean v4.37.0 / Mathlib b19a33d (proof-level changes only: proof repairs, renames of deprecated names, the import of ZetaGap.Prelude.RealIrreducible; no statement changed).
 -/
 /-
 Copyright (c) 2026 Anthropic, PBC. All rights reserved.
@@ -154,7 +155,7 @@ theorem RH_implies_all_on_line (hRH : RiemannHypothesis) (T₁ T₂ : ℝ) :
     N0 T₁ T₂ = Ncount T₁ T₂ ∧ N0star T₁ T₂ = Ndist T₁ T₂ := by
   have hset : zerosIn T₁ T₂ ∩ {ρ | ρ.re = 1 / 2} = zerosIn T₁ T₂ := by
     ext ρ
-    simp only [mem_inter_iff, mem_setOf_eq, and_iff_left_iff_imp]
+    simp only [mem_inter_iff, mem_ofPred_eq, and_iff_left_iff_imp]
     exact fun hρ => RH_implies_on_line hRH hρ.1
   unfold N0 Ncount N0star Ndist
   rw [hset]

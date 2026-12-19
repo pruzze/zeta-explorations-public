@@ -56,9 +56,9 @@ theorem summable_Main2_column_norm {σ T : ℝ} (hσ0 : 0 < σ) (hσ1 : σ ≤ 1
   refine h.of_nonneg_of_le (fun _ => norm_nonneg _) fun m => ?_
   by_cases hm : Nat.Coprime m (k * q)
   · have hmq : Nat.Coprime m q := (Nat.coprime_mul_iff_right.mp hm).2
-    rw [if_pos hm, if_pos hmq]
+    rw [ite_eq_left hm, ite_eq_left hmq]
     unfold Wsum; simp only [one_mul]; exact le_rfl
-  · rw [if_neg hm, norm_zero]; exact norm_nonneg _
+  · rw [ite_eq_right hm, norm_zero]; exact norm_nonneg _
 
 /-- **The m-columns of (eq:Main2) converge** (needed for the later manipulations of
     Main_ν). -/
@@ -97,9 +97,9 @@ theorem gcd_part_eq (σ T : ℝ) {q : ℕ} (a : ℕ → ℂ) {k l : ℕ} (hl : 0
     rw [Nat.coprime_mul_iff_left]; exact ⟨fun h => h.2, fun h => ⟨hlq, h⟩⟩
   unfold mainTerm main2Term
   by_cases hmk : Nat.Coprime m k
-  · rw [if_pos (hiff.mpr hmk)]
+  · rw [ite_eq_left (hiff.mpr hmk)]
     by_cases hmq : Nat.Coprime m q
-    · rw [if_pos (hlmq.mpr hmq), if_pos (Nat.coprime_mul_iff_right.mpr ⟨hmk, hmq⟩)]
+    · rw [ite_eq_left (hlmq.mpr hmq), ite_eq_left (Nat.coprime_mul_iff_right.mpr ⟨hmk, hmq⟩)]
       have hK : Kn (k * l) (l * m) = k := by
         unfold Kn; rw [hiff.mpr hmk, Nat.mul_div_cancel _ hl]
       have hr : (((l * m : ℕ) : ℝ) / (((k * l : ℕ) : ℝ) * (q : ℝ))) =
@@ -109,10 +109,10 @@ theorem gcd_part_eq (σ T : ℝ) {q : ℕ} (a : ℕ → ℂ) {k l : ℕ} (hl : 0
         rw [show (k : ℝ) * l * q = l * (k * q) by ring, mul_div_mul_left _ _ hl0]
       unfold muPhi
       rw [hK, hr]; ring
-    · rw [if_neg (fun h => hmq (hlmq.mp h)),
-        if_neg (fun h => hmq (Nat.coprime_mul_iff_right.mp h).2), mul_zero]
-  · rw [if_neg (fun h => hmk (hiff.mp h)),
-      if_neg (fun h => hmk (Nat.coprime_mul_iff_right.mp h).1), mul_zero]
+    · rw [ite_eq_right (fun h => hmq (hlmq.mp h)),
+        ite_eq_right (fun h => hmq (Nat.coprime_mul_iff_right.mp h).2), mul_zero]
+  · rw [ite_eq_right (fun h => hmk (hiff.mp h)),
+      ite_eq_right (fun h => hmk (Nat.coprime_mul_iff_right.mp h).1), mul_zero]
 
 /-- For k₀ ≥ 1 the n-series of (eq:Main) converges. -/
 theorem summable_mainTerm {σ T : ℝ} (hσ0 : 0 < σ) (hσ1 : σ ≤ 1) (hT : 0 < T) {q : ℕ}
@@ -141,7 +141,7 @@ theorem tsum_split_gcd {σ T : ℝ} (hσ0 : 0 < σ) (hσ1 : σ ≤ 1) (hT : 0 < 
       (if Nat.gcd n k₀ = l then mainTerm σ T q a k₀ n else 0) := by
     intro n
     rw [Finset.sum_ite_eq k₀.divisors (Nat.gcd n k₀) (fun _ => mainTerm σ T q a k₀ n),
-      if_pos (Nat.mem_divisors.mpr ⟨Nat.gcd_dvd_right n k₀, hk₀.ne'⟩)]
+      ite_eq_left (Nat.mem_divisors.mpr ⟨Nat.gcd_dvd_right n k₀, hk₀.ne'⟩)]
   rw [tsum_congr hdecomp, Summable.tsum_finsetSum]
   · refine Finset.sum_congr rfl fun l hl => ?_
     have hl0 : 0 < l := Nat.pos_of_mem_divisors hl
@@ -157,7 +157,7 @@ theorem tsum_split_gcd {σ T : ℝ} (hσ0 : 0 < σ) (hσ1 : σ ≤ 1) (hT : 0 < 
       exact this
     · intro n hn
       have hgl : Nat.gcd n k₀ = l := by
-        by_contra h; exact hn (if_neg h)
+        by_contra h; exact hn (ite_eq_right h)
       have hln : l ∣ n := hgl ▸ Nat.gcd_dvd_left n k₀
       exact ⟨n / l, Nat.mul_div_cancel' hln⟩
   · intro l _
@@ -260,7 +260,7 @@ theorem MainNu_eq_Main2 {σ T : ℝ} (hσ0 : 0 < σ) (hσ1 : σ ≤ 1) (hT : 0 <
       have hcond : Squarefree (k₀ / l) ∧ Squarefree l ∧ Nat.Coprime (k₀ / l) l := by
         have := hsq; rw [← hk, Nat.squarefree_mul_iff] at this
         exact ⟨this.2.1, this.2.2, this.1⟩
-      simp only [hH, if_pos hcond, hk]
+      simp only [hH, ite_eq_left hcond, hk]
       ring
     · have hb : bcoef θ P q k₀ = 0 := by
         unfold bcoef
@@ -271,7 +271,7 @@ theorem MainNu_eq_Main2 {σ T : ℝ} (hσ0 : 0 < σ) (hσ1 : σ ≤ 1) (hT : 0 <
       have hcond : ¬ (Squarefree (k₀ / l) ∧ Squarefree l ∧ Nat.Coprime (k₀ / l) l) := by
         rintro ⟨h1, h2, h3⟩
         exact hsq (hk ▸ Nat.squarefree_mul_iff.mpr ⟨h3, h1, h2⟩)
-      simp only [hH, if_neg hcond]
+      simp only [hH, ite_eq_right hcond]
   unfold MainNu
   rw [Finset.sum_congr rfl hk₀, sum_reindex]
   congr 1

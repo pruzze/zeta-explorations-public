@@ -1,6 +1,8 @@
 name = "Unconditional"
 version = "0.1.0"
 defaultTargets = ["Unconditional"]
+# The files of this project do not use the module system (see ../ZetaGap/lakefile.toml).
+allowNonModules = true
 
 [leanOptions]
 relaxedAutoImplicit = false
@@ -10,13 +12,21 @@ relaxedAutoImplicit = false
 name = "ZetaGap"
 path = "../ZetaGap"
 
-# The Lean proof of GRH for Dirichlet L-functions (compact edition),
-# Apache-2.0, pinned to one commit.
+# The Lean proof of GRH for Dirichlet L-functions, as maintained by the Lean
+# community (leanprover-community/riemann-hypothesis, Apache-2.0; its `main`
+# branch is the readable edition `grh/` of lsernau/grh-lean commit 72fead10,
+# moved to the repository root), pinned to one commit. Its lakefile also
+# requires TauCeti and literature-links; both are fetched at the revisions
+# pinned in its lake-manifest and built from source (no third-party cache).
 [[require]]
 name = "GRH"
-git = "https://github.com/lsernau/grh-lean"
-rev = "72fead102f663d5c7a407964a13dc0cf9d977207"
-subDir = "grh-compact"
+git = "https://github.com/leanprover-community/riemann-hypothesis"
+rev = "7debf309b516d638efd26ab3da8f8975bae00ac5"
 
 [[lean_lib]]
 name = "Unconditional"
+
+# The Comparator challenge (Challenge.lean at the project root): the capstone statement with
+# `sorry`. Not a default target and imported by nothing; `lake build Challenge` compiles it.
+[[lean_lib]]
+name = "Challenge"

@@ -50,6 +50,7 @@
   explicit `c > 0`, and `2/3` is what the IBP route proves.
 -/
 import Mathlib
+import ZetaGap.Prelude.RealIrreducible
 
 open Real
 
@@ -121,7 +122,7 @@ theorem rounding_pow_le_exp {m : ℝ} (hm : 1 ≤ m) {k : ℕ}
       ≤ Real.exp (((k : ℝ) - m) / m - 1) ^ (2 * k) :=
         pow_le_pow_left₀ hb0 hbase _
     _ = Real.exp (((2 * k : ℕ) : ℝ) * (((k : ℝ) - m) / m - 1)) := by
-        rw [← Real.exp_nat_mul]
+        rw [← Real.exp_natCast_mul]
     _ ≤ Real.exp (2 - 2 * m) := by
         apply Real.exp_le_exp.mpr
         have hc : ((2 * k : ℕ) : ℝ) = 2 * (k : ℝ) := by push_cast; ring

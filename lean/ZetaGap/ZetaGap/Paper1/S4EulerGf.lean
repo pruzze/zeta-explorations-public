@@ -200,11 +200,11 @@ private lemma gfEu_term_eq (f : ℕ → ℂ) (q : ℕ) (s w : ℂ) (k l m : ℕ)
       else 0 := by
   unfold gfEu_term
   by_cases h₁ : 1 ≤ k ∧ 1 ≤ l ∧ Squarefree k ∧ Squarefree l ∧ Nat.Coprime k l
-  · rw [if_pos h₁]
+  · rw [ite_eq_left h₁]
     by_cases h₂ : m ≠ 0 ∧ Nat.Coprime m (k * q)
-    · rw [if_pos h₂, if_pos ⟨h₁, h₂⟩]
-    · rw [if_neg h₂, if_neg (fun h => h₂ h.2), mul_zero]
-  · rw [if_neg h₁, if_neg (fun h => h₁ h.1)]
+    · rw [ite_eq_left h₂, ite_eq_left ⟨h₁, h₂⟩]
+    · rw [ite_eq_right h₂, ite_eq_right (fun h => h₂ h.2), mul_zero]
+  · rw [ite_eq_right h₁, ite_eq_right (fun h => h₁ h.1)]
 
 private lemma gfEu_term_mul {f : ℕ → ℂ} (hmul : ∀ m n : ℕ, Nat.Coprime m n → f (m * n) = f m * f n)
     (q : ℕ) (s w : ℂ) (k₁ l₁ m₁ k₂ l₂ m₂ : ℕ) (h : Nat.Coprime (k₁ * l₁ * m₁) (k₂ * l₂ * m₂)) :
@@ -240,20 +240,20 @@ private lemma gfEu_term_mul {f : ℕ → ℂ} (hmul : ∀ m n : ℕ, Nat.Coprime
     rw [ArithmeticFunction.isMultiplicative_moebius.map_mul_of_coprime hll, Nat.totient_mul hkk,
       show l₁ * l₂ * (m₁ * m₂) = (l₁ * m₁) * (l₂ * m₂) by ring, hmul _ _ hlm]
     push_cast
-    rw [natCast_mul_natCast_cpow, natCast_mul_natCast_cpow, natCast_mul_natCast_cpow]
+    rw [natCast_mul_cpow, natCast_mul_cpow, natCast_mul_cpow]
     ring
   rw [gfEu_term_eq, gfEu_term_eq, gfEu_term_eq]
   by_cases h₁ : (1 ≤ k₁ ∧ 1 ≤ l₁ ∧ Squarefree k₁ ∧ Squarefree l₁ ∧ Nat.Coprime k₁ l₁) ∧
       (m₁ ≠ 0 ∧ Nat.Coprime m₁ (k₁ * q))
   · by_cases h₂ : (1 ≤ k₂ ∧ 1 ≤ l₂ ∧ Squarefree k₂ ∧ Squarefree l₂ ∧ Nat.Coprime k₂ l₂) ∧
         (m₂ ≠ 0 ∧ Nat.Coprime m₂ (k₂ * q))
-    · rw [if_pos (hP.2 ⟨h₁, h₂⟩), if_pos h₁, if_pos h₂, hval]
-    · rw [if_neg (fun h' => h₂ (hP.1 h').2), if_neg h₂, mul_zero]
-  · rw [if_neg (fun h' => h₁ (hP.1 h').1), if_neg h₁, zero_mul]
+    · rw [ite_eq_left (hP.2 ⟨h₁, h₂⟩), ite_eq_left h₁, ite_eq_left h₂, hval]
+    · rw [ite_eq_right (fun h' => h₂ (hP.1 h').2), ite_eq_right h₂, mul_zero]
+  · rw [ite_eq_right (fun h' => h₁ (hP.1 h').1), ite_eq_right h₁, zero_mul]
 
 private lemma gfEu_term_zero (f : ℕ → ℂ) (q : ℕ) (s w : ℂ) (k l m : ℕ) (h : k * l * m = 0) :
     gfEu_term f q s w k l m = 0 := by
-  rw [gfEu_term_eq, if_neg]
+  rw [gfEu_term_eq, ite_eq_right]
   rintro ⟨⟨hk, hl, -⟩, hm, -⟩
   rcases Nat.mul_eq_zero.1 h with h | h
   · rcases Nat.mul_eq_zero.1 h with h | h <;> omega
@@ -308,7 +308,7 @@ private lemma gfEu_summable_V {f : ℕ → ℂ} {σ : ℝ}
     · simp [gfEu_tri]
     unfold gfEu_tri
     rw [Finset.sum_eq_single_of_mem (1, n) (by simp [hn])]
-    · simp only [hU, if_true]
+    · simp only [hU, ite_true]
       rw [Finset.sum_congr rfl (g := fun _ => ‖f n‖ * (n : ℝ) ^ (-σ))]
       · rw [Finset.sum_const, ← Nat.map_div_right_divisors, Finset.card_map, nsmul_eq_mul,
           mul_assoc]
@@ -316,7 +316,7 @@ private lemma gfEu_summable_V {f : ℕ → ℂ} {σ : ℝ}
         rw [Nat.mem_divisorsAntidiagonal] at hy
         have h1 : y.1 ≠ 0 := fun h => hn (by rw [← hy.1, h, zero_mul])
         have h2 : y.2 ≠ 0 := fun h => hn (by rw [← hy.1, h, mul_zero])
-        simp only [gfEu_V, if_pos (And.intro h1 h2), hy.1]
+        simp only [gfEu_V, ite_eq_left (And.intro h1 h2), hy.1]
     · intro x hx hne
       refine Finset.sum_eq_zero fun y _ => ?_
       have : x.1 ≠ 1 := by
@@ -348,7 +348,7 @@ private lemma gfEu_norm_term_le (f : ℕ → ℂ) (q : ℕ) {s w : ℂ} (hw : (s
     have hk0 : k ≠ 0 := by omega
     have hl0 : l ≠ 0 := by omega
     have hl1 : (1 : ℝ) ≤ l := by exact_mod_cast hl
-    rw [gfEu_B, if_neg hk0, gfEu_V, if_pos ⟨hl0, hm⟩]
+    rw [gfEu_B, ite_eq_right hk0, gfEu_V, ite_eq_left ⟨hl0, hm⟩]
     simp only [norm_mul, norm_div, Complex.norm_natCast, norm_intCast,
       norm_natCast_cpow_of_pos (Nat.pos_of_ne_zero hk0),
       norm_natCast_cpow_of_pos (Nat.pos_of_ne_zero hl0),
@@ -449,7 +449,7 @@ private lemma gfEu_sum_range_one {M : Type*} [AddCommMonoid M] (G : ℕ → M)
 private lemma gfEu_term_of_not (f : ℕ → ℂ) (q : ℕ) (s w : ℂ) {k l m : ℕ}
     (h : ¬ ((1 ≤ k ∧ 1 ≤ l ∧ Squarefree k ∧ Squarefree l ∧ Nat.Coprime k l) ∧
       (m ≠ 0 ∧ Nat.Coprime m (k * q)))) : gfEu_term f q s w k l m = 0 := by
-  rw [gfEu_term_eq, if_neg h]
+  rw [gfEu_term_eq, ite_eq_right h]
 
 private lemma gfEu_not_sqf_pow {p : ℕ} (hp : p.Prime) (i : ℕ) : ¬ Squarefree (p ^ (i + 2)) := by
   rw [Nat.squarefree_pow_iff hp.ne_one (by omega)]
@@ -480,21 +480,21 @@ private lemma gfEu_cpow_pow {p : ℕ} (s : ℂ) (e : ℕ) :
 
 private lemma gfEu_term_one_one {f : ℕ → ℂ} (q : ℕ) (s w : ℂ) {m : ℕ} (hm : m ≠ 0)
     (hmq : Nat.Coprime m q) : gfEu_term f q s w 1 1 m = f m * (m : ℂ) ^ (-s) := by
-  rw [gfEu_term_eq, if_pos ⟨⟨le_rfl, le_rfl, squarefree_one, squarefree_one,
+  rw [gfEu_term_eq, ite_eq_left ⟨⟨le_rfl, le_rfl, squarefree_one, squarefree_one,
     Nat.coprime_one_left 1⟩, hm, by rwa [one_mul]⟩]
   simp
 
 private lemma gfEu_term_one_p {f : ℕ → ℂ} (q : ℕ) (s w : ℂ) {p m : ℕ} (hp : p.Prime)
     (hm : m ≠ 0) (hmq : Nat.Coprime m q) :
     gfEu_term f q s w 1 p m = -(p : ℂ) ^ (-1 - w) * (f (p * m) * (m : ℂ) ^ (-s)) := by
-  rw [gfEu_term_eq, if_pos ⟨⟨le_rfl, hp.one_le, squarefree_one, hp.prime.squarefree,
+  rw [gfEu_term_eq, ite_eq_left ⟨⟨le_rfl, hp.one_le, squarefree_one, hp.prime.squarefree,
     Nat.coprime_one_left p⟩, hm, by rwa [one_mul]⟩]
   simp [ArithmeticFunction.moebius_apply_prime hp]
 
 private lemma gfEu_term_p_one_one {f : ℕ → ℂ} (hf1 : f 1 = 1) (q : ℕ) (s w : ℂ) {p : ℕ}
     (hp : p.Prime) :
     gfEu_term f q s w p 1 1 = (p : ℂ) ^ (s - 1 - w) / ((p : ℂ) - 1) := by
-  rw [gfEu_term_eq, if_pos ⟨⟨hp.one_le, le_rfl, hp.prime.squarefree, squarefree_one,
+  rw [gfEu_term_eq, ite_eq_left ⟨⟨hp.one_le, le_rfl, hp.prime.squarefree, squarefree_one,
     Nat.coprime_one_right p⟩, one_ne_zero, Nat.coprime_one_left _⟩]
   simp [hf1, Nat.totient_prime hp, Nat.cast_sub hp.one_le]
 

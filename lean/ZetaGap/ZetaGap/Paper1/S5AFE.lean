@@ -210,7 +210,7 @@ theorem pi_mul_div_cpow_neg (q : ℕ) [NeZero q] {m n : ℕ} (hm : 0 < m) (hn : 
     field_simp
   rw [e, ofReal_mul, mul_cpow_ofReal_nonneg (inv_nonneg.mpr hqπ.le) (by positivity), ofReal_inv,
     inv_cpow _ _ (by rw [arg_ofReal_of_nonneg hqπ.le]; exact Real.pi_ne_zero.symm), cpow_neg,
-    inv_inv, ofReal_mul, ofReal_natCast, ofReal_natCast, natCast_mul_natCast_cpow]
+    inv_inv, ofReal_mul, ofReal_natCast, ofReal_natCast, natCast_mul_cpow]
   push_cast
   ring
 

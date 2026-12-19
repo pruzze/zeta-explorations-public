@@ -91,7 +91,7 @@ theorem logDeriv_BlaschkeB_eq {f : ℂ → ℂ} {r R : ℝ} (hr : 0 < r) (hrR : 
     with hQ
   have hev : BlaschkeB r R f =ᶠ[nhds z] fun w => f w / P w * Q w := by
     filter_upwards [IsOpen.mem_nhds (isOpen_compl_iff.mpr hfinr.isClosed) hzZ] with w hw
-    simp only [BlaschkeB, Cf, dif_pos hfinr, dif_neg (show w ∉ SetOfZeros r f from hw)]
+    simp only [BlaschkeB, Cf, dite_eq_left hfinr, dite_eq_right (show w ∉ SetOfZeros r f from hw)]
     rfl
   have hmemZ : ∀ ρ ∈ Z, ‖ρ‖ ≤ r ∧ f ρ = 0 := fun ρ hρ => hfinr.mem_toFinset.mp hρ
   have hsub_ne : ∀ ρ ∈ Z, z - ρ ≠ 0 := by

@@ -408,7 +408,7 @@ theorem lemG_second (ε : ℝ) (hε : 0 < ε) (c₀ : ℝ) :
       lemGTerm q W B c x ≤ C₁ ^ 2 * Real.exp c₀ * W ^ (1 / 2 + ε) * pairW (ε' / 2) x := by
     intro x ha hb hG
     unfold lemGTerm
-    rw [if_pos ⟨ha, hb, hG⟩]
+    rw [ite_eq_left ⟨ha, hb, hG⟩]
     have ha' : (1 : ℝ) ≤ x.1 := by exact_mod_cast ha
     have hb' : (1 : ℝ) ≤ x.2 := by exact_mod_cast hb
     have hn : (1 : ℝ) ≤ (x.1 : ℝ) * x.2 := by nlinarith
@@ -458,7 +458,7 @@ theorem lemG_second (ε : ℝ) (hε : 0 < ε) (c₀ : ℝ) :
       intro x hx
       rw [mem_filter] at hx
       unfold lemGTerm
-      rw [if_neg hx.2]
+      rw [ite_eq_right hx.2]
     rw [h0, add_zero]
     have hcore := sum_pairW_le (δ := ε' / 2) (by positivity) hq (u.filter P)
       (fun x hx => (mem_filter.1 hx).2)

@@ -97,7 +97,7 @@ theorem abs_beta0M7_le (θ : ℝ) (P : Polynomial ℝ) (q n : ℕ) :
       ≤ ∑ d ∈ n.divisors, Pbound P := by
         refine Finset.sum_le_sum fun d hd => ?_
         have hd0 : d ≠ 0 := (Nat.pos_of_mem_divisors hd).ne'
-        rw [ArithmeticFunction.natCoe_apply, ArithmeticFunction.zeta_apply, if_neg hd0,
+        rw [ArithmeticFunction.natCoe_apply, ArithmeticFunction.zeta_apply, ite_eq_right hd0,
           Nat.cast_one, abs_one, one_mul, bArith_apply]
         exact abs_bcoef_le θ P q _
     _ = Pbound P * (n.divisors.card : ℝ) * 1 := by rw [Finset.sum_const, nsmul_eq_mul]; ring
@@ -108,7 +108,7 @@ omit [NeZero q] in
 theorem abs_beta1M7_le (θ : ℝ) (P : Polynomial ℝ) (q n : ℕ) :
     |beta1M7 θ P q n| ≤ Pbound P * (n.divisors.card : ℝ) * (1 + Real.log n) ^ 2 := by
   have hP := Pbound_nonneg P
-  rw [beta1M7, ArithmeticFunction.neg_apply, abs_neg]
+  rw [beta1M7, neg_apply, abs_neg]
   exact (abs_log_mul_b_le θ P q n).trans
     (mul_le_mul_of_nonneg_left (m7A_log_le_sq n) (by positivity))
 
@@ -219,14 +219,14 @@ theorem norm_paritySumM7_le (hq : q.Prime) (hq3 : 3 ≤ q) {κ : ℕ} (hκ : κ 
         have hle : (q : ℝ) - 1 ≤ n := by
           have : ((q + 1 : ℕ) : ℝ) ≤ n := by exact_mod_cast hge
           push_cast at this; linarith
-        rw [if_pos h1, if_neg h2, if_pos hle]; norm_num
+        rw [ite_eq_left h1, ite_eq_right h2, ite_eq_left hle]; norm_num
       · by_cases h2 : q ∣ n + 1
         · have hge : q ≤ n + 1 := Nat.le_of_dvd (by omega) h2
           have hle : (q : ℝ) - 1 ≤ n := by
             have : (q : ℝ) ≤ ((n + 1 : ℕ) : ℝ) := by exact_mod_cast hge
             push_cast at this; linarith
-          rw [if_neg h1, if_pos h2, if_pos hle]; norm_num
-        · rw [if_neg h1, if_neg h2]; split_ifs <;> norm_num
+          rw [ite_eq_right h1, ite_eq_left h2, ite_eq_left hle]; norm_num
+        · rw [ite_eq_right h1, ite_eq_right h2]; split_ifs <;> norm_num
     calc ‖paritySumM7 q κ n‖ ≤ ((q : ℝ) - 1) / 2 *
         ((if n ≡ 1 [MOD q] then 1 else 0) + (if q ∣ n + 1 then 1 else 0)) + 1 := hkey
       _ ≤ ((q : ℝ) - 1) / 2 * (if (q : ℝ) - 1 ≤ n then 1 else 0) + 1 :=

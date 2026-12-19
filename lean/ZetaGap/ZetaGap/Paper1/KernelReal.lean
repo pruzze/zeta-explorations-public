@@ -312,7 +312,7 @@ theorem norm_Gamma_half_mul_exp_half_le (τ : ℝ) :
     · have := norm_Gamma_half_sq_mul_exp_le τ (-1) (by simp)
       have e : Real.pi * |τ| = -1 * Real.pi * τ := by rw [abs_of_neg h0]; ring
       rw [e]; exact this
-  rw [Real.le_sqrt (by positivity) (by positivity), mul_pow, ← Real.exp_nat_mul]
+  rw [Real.le_sqrt (by positivity) (by positivity), mul_pow, ← Real.exp_natCast_mul]
   convert h using 3
   push_cast; ring
 

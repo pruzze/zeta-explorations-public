@@ -112,9 +112,9 @@ theorem tsum_cG_eq {K : ℕ} [NeZero K] (ψ : DirichletCharacter ℂ K) {h : ℕ
   split_ifs with h0 hc
   · rfl
   · simp only [hχ']
-    rw [changeLevel_apply_nat, if_pos hc, Complex.cpow_neg, div_eq_mul_inv]; ring
+    rw [changeLevel_apply_nat, ite_eq_left hc, Complex.cpow_neg, div_eq_mul_inv]; ring
   · simp only [hχ']
-    rw [changeLevel_apply_nat, if_neg hc]; simp
+    rw [changeLevel_apply_nat, ite_eq_right hc]; simp
 
 /-! ## B as a sum of Perron integrals -/
 
@@ -131,7 +131,7 @@ theorem lineInt_Phat_of_one_le {P : Polynomial ℝ} (hP0 : P.eval 0 = 0) {Ly : �
 
 theorem lineInt_Phat_of_lt_one (P : Polynomial ℝ) {Ly : ℝ} (hLy : 0 < Ly) {x : ℝ} (hx0 : 0 < x)
     (hx : x < 1) : lineInt (fun z => (x : ℂ) ^ z * Phat P Ly z) 1 = 0 := by
-  rw [lineInt_cpow_mul_Phat P hLy one_pos hx0, if_neg (not_lt.2 hx.le)]; simp
+  rw [lineInt_cpow_mul_Phat P hLy one_pos hx0, ite_eq_right (not_lt.2 hx.le)]; simp
 
 /-- The m-th term of the Perron form of B. -/
 noncomputable def BTerm (P : Polynomial ℝ) (y : ℝ) {K : ℕ} (ψ : DirichletCharacter ℂ K)
@@ -162,7 +162,7 @@ theorem Bsum_eq_tsum {P : Polynomial ℝ} (hP0 : P.eval 0 = 0) {y : ℝ} (hy : 2
       have hm0 : (0 : ℝ) < m := by exact_mod_cast Nat.pos_of_ne_zero h0
       rw [lineInt_Phat_of_lt_one P hLy (div_pos hy'0 hm0) ((div_lt_one hm0).2 hlt), mul_zero]
     · unfold cG
-      rw [if_neg (fun h => hm (Nat.Coprime.coprime_mul_right_right h))]; ring
+      rw [ite_eq_right (fun h => hm (Nat.Coprime.coprime_mul_right_right h))]; ring
   rw [tsum_eq_sum (s := S) (fun m hm => hvan m hm), Finset.mul_sum]
   unfold Bsum
   refine Finset.sum_congr rfl fun m hm => ?_
@@ -175,17 +175,17 @@ theorem Bsum_eq_tsum {P : Polynomial ℝ} (hP0 : P.eval 0 = 0) {y : ℝ} (hy : 2
   have hx1 : 1 ≤ y / e / m := by rw [le_div_iff₀ hm0, one_mul]; exact hmy'
   have hdiv : y / ((m * e : ℕ) : ℝ) = y / e / m := by push_cast; rw [div_div, mul_comm]
   unfold BTerm
-  rw [if_neg (by omega), lineInt_Phat_of_one_le hP0 hLy hx1]
+  rw [ite_eq_right (by omega), lineInt_Phat_of_one_le hP0 hLy hx1]
   unfold bY
-  rw [if_pos hme, hdiv]
+  rw [ite_eq_left hme, hdiv]
   unfold cG
   have hcop : Nat.Coprime m (d * e) ↔ Nat.Coprime m e := by
     rw [Nat.coprime_mul_iff_right]; exact ⟨fun h => h.2, fun h => ⟨hmd, h⟩⟩
   push_cast
   rw [moebius_mul_eq]
   by_cases hc : Nat.Coprime m e
-  · rw [if_pos hc, if_pos (hcop.2 hc)]; ring
-  · rw [if_neg hc, if_neg (fun h => hc (hcop.1 h))]; ring
+  · rw [ite_eq_left hc, ite_eq_left (hcop.2 hc)]; ring
+  · rw [ite_eq_right hc, ite_eq_right (fun h => hc (hcop.1 h))]; ring
 
 /-! ## Exchanging the m-sum and the line integral (Fubini) -/
 
@@ -236,8 +236,8 @@ theorem tsum_BTerm_eq_lineInt {P : Polynomial ℝ} {y : ℝ} (hy : 2 ≤ y) {K :
   have hFint : ∀ m, Integrable (F m) := by
     intro m
     by_cases h0 : m = 0
-    · simp only [hF, if_pos h0]; exact integrable_zero _ _ _
-    · simp only [hF, if_neg h0]
+    · simp only [hF, ite_eq_left h0]; exact integrable_zero _ _ _
+    · simp only [hF, ite_eq_right h0]
       have hm0 : (0 : ℝ) < m := by exact_mod_cast Nat.pos_of_ne_zero h0
       exact (integrable_cpow_Phat_line P Ly one_pos (div_pos hy'0 hm0)).const_mul _
   set IP : ℝ := ∫ t : ℝ, ‖Phat P Ly (((1 : ℝ) : ℂ) + t * I)‖
@@ -245,14 +245,14 @@ theorem tsum_BTerm_eq_lineInt {P : Polynomial ℝ} {y : ℝ} (hy : 2 ≤ y) {K :
   have hFnorm : ∀ m, ∫ t, ‖F m t‖ ≤ y / e * IP * (m : ℝ) ^ (-(s.re + 1)) := by
     intro m
     by_cases h0 : m = 0
-    · simp only [hF, if_pos h0, norm_zero, integral_zero]
+    · simp only [hF, ite_eq_left h0, norm_zero, integral_zero]
       subst h0
       rw [Nat.cast_zero, Real.zero_rpow (by linarith)]; simp
     · have hm0 : (0 : ℝ) < m := by exact_mod_cast Nat.pos_of_ne_zero h0
       have hpt : ∀ t : ℝ, ‖F m t‖ ≤ (m : ℝ) ^ (-s.re) * (y / e / m) *
           ‖Phat P Ly (((1 : ℝ) : ℂ) + t * I)‖ := by
         intro t
-        simp only [hF, if_neg h0, norm_mul]
+        simp only [hF, ite_eq_right h0, norm_mul]
         rw [norm_ofReal_cpow_line (div_pos hy'0 hm0), Real.rpow_one,
           Complex.norm_natCast_cpow_of_pos (Nat.pos_of_ne_zero h0), neg_re]
         have := norm_cG_le ψ (d * e) m
@@ -279,7 +279,7 @@ theorem tsum_BTerm_eq_lineInt {P : Polynomial ℝ} {y : ℝ} (hy : 2 ≤ y) {K :
     unfold BTerm lineInt
     by_cases h0 : m = 0
     · simp [hF, h0]
-    · simp only [hF, if_neg h0]
+    · simp only [hF, ite_eq_right h0]
       rw [integral_const_mul]; push_cast; ring
   rw [tsum_congr hterm, tsum_mul_left, integral_tsum_of_summable_integral_norm hFint hsum]
   unfold lineInt

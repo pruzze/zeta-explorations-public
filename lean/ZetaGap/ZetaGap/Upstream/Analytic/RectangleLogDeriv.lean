@@ -6,7 +6,7 @@ Copyright (c) 2026 Anthropic, PBC; Apache License 2.0
 See the NOTICE file at the root of this repository.
 Local modifications: module imports renamed from `Zeta23.*` to `ZetaGap.Upstream.*`;
 no other changes besides this header.
-Modified 2026-12 for Lean v4.35.0 / Mathlib 56a0058 (proof repairs only).
+Modified 2026-12 for Lean v4.35.0 / Mathlib 56a0058 (proof repairs only) and for Lean v4.37.0 / Mathlib b19a33d (proof-level changes only: proof repairs, renames of deprecated names, the import of ZetaGap.Prelude.RealIrreducible; no statement changed).
 -/
 /-
 Copyright (c) 2026 Anthropic, PBC. All rights reserved.
@@ -72,6 +72,7 @@ theorem residueTheorem_finset {f : ℂ → ℂ} {z w : ℂ} (hre : z.re ≤ w.re
       simp [h]
     have hSclosed : IsClosed (S : Set ℂ) := S.finite_toSet.isClosed
     have hRS : Rectangle z w \ (S : Set ℂ) ∈ 𝓝 p := by
+      rw [Set.sdiff_eq]
       apply Filter.inter_mem hp
       exact hSclosed.isOpen_compl.mem_nhds (by simpa using hpS)
     obtain ⟨U, hU, hbdd⟩ := IsBigO_to_BddAbove (near p (Finset.mem_insert_self p S))

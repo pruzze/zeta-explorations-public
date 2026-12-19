@@ -57,7 +57,7 @@ survived expert human attack — and this repository is at the stage just
 | --- | --- |
 | **Part I (2/3)** | Draft complete with declared gaps. Article at v1.5; §§2–5 written out. |
 | **Part II (11/12)** | Zero side done in outline; prime side reduced to one open lemma (Lemma D), which the obstruction analysis argues is beyond current technology. Theorem S is the modular conditional result. |
-| **Lean** | **70 theorems, 1 intentional `sorry`** — the specification of the main theorem itself (`lean/ZetaGap/ZetaGap/FamilyTheorem.lean`). Every engine underneath it is fully proved. Lean 4 `v4.35.0`, Mathlib pinned to `56a005855ea1` (the pins of grh-lean's compact edition; until 17 December 2026 `v4.33.0-rc2`). |
+| **Lean** | **70 theorems, 1 intentional `sorry`** — the specification of the main theorem itself (`lean/ZetaGap/ZetaGap/FamilyTheorem.lean`). Every engine underneath it is fully proved. Lean 4 `v4.37.0`, Mathlib pinned to `b19a33db3379` (the pins of leanprover-community/riemann-hypothesis at commit 7debf309; until 18 December 2026 `v4.35.0` with Mathlib `56a005855ea1`, grh-lean's pins, and until 17 December 2026 `v4.33.0-rc2`). |
 | **Internal review** | **Five adversarial rounds** (4 parallel referees in round 1, then rounds 2–5), all findings addressed. See `referee-notes.md`. |
 | **External review** | **None.** Three critical readings in `external-review/` were produced outside the working session but are *not* human expert review. |
 | **Numerics** | Every quantitative claim in the article has a script and a committed log or dataset in this repo. |
@@ -136,7 +136,7 @@ found one real hole, and where an adversarial numerical stress test
 ### Lean 4 formalization
 `lean/ZetaGap/` — 70 theorems, 1 intentional `sorry`.
 
-Theorem 1.1 of paper 1 is proved in `lean/ZetaGap/` under GRH (`ZetaGap.Paper1.theorem11_M8`) and without hypotheses in `lean/Unconditional/` (`Unconditional.theorem11`, composed with the Lean proof of GRH). Archived on Zenodo as a Software record: doi:10.5281/zenodo.25375796 (version 1.0.0, 18 December 2026; concept DOI 10.5281/zenodo.25375795 for all versions), a snapshot of the public repository https://github.com/pruzze/zeta-explorations-public at commit 4825e3c.
+Theorem 1.1 of paper 1 is proved in `lean/ZetaGap/` under GRH (`ZetaGap.Paper1.theorem11_M8`) and without hypotheses in `lean/Unconditional/` (`Unconditional.theorem11`, composed with the Lean proof of GRH). Archived on Zenodo as a Software record: version 1.1.0 (19 December 2026, Lean v4.37.0), doi:10.5281/zenodo.25416450, a snapshot of the public repository https://github.com/pruzze/zeta-explorations-public; version 1.0.0 (18 December 2026, Lean v4.35.0), doi:10.5281/zenodo.25375796, the snapshot at commit 4825e3c; concept DOI 10.5281/zenodo.25375795 for all versions.
 
 | File | Contents |
 | --- | --- |

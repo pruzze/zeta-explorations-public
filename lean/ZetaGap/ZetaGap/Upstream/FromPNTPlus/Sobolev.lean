@@ -7,6 +7,7 @@ Apache License 2.0 (http://www.apache.org/licenses/LICENSE-2.0).
 See the NOTICE file at the root of this repository.
 Local modifications: module imports renamed from `Zeta23.*` to `ZetaGap.Upstream.*`;
 no other changes besides this header.
+Modified 2026-12 for Lean v4.37.0 / Mathlib b19a33d (proof-level changes only: proof repairs, renames of deprecated names, the import of ZetaGap.Prelude.RealIrreducible; no statement changed).
 -/
 /-
 Ported from https://github.com/AlexKontorovich/PrimeNumberTheoremAnd
@@ -23,6 +24,7 @@ Modified 2026 by Anthropic PBC.
 import Mathlib.Analysis.Calculus.Deriv.Support
 import Mathlib.Analysis.Distribution.SchwartzSpace.Deriv
 import Mathlib.Order.Filter.ZeroAndBoundedAtFilter
+import ZetaGap.Prelude.RealIrreducible
 
 open Real Complex MeasureTheory Filter Topology BoundedContinuousFunction SchwartzMap  BigOperators
 open scoped ContDiff
@@ -236,7 +238,8 @@ instance : HMul (CS 2 ℂ) W21 (CS 2 ℂ) where
 
 instance : HMul (CS 2 ℝ) W21 (CS 2 ℂ) where hMul g f := (g : CS 2 ℂ) * f
 
-lemma hf (f : W21) : Integrable f := f.integrable zero_le_two
+lemma hf (f : W21) : Integrable f := by
+  simpa [iteratedDeriv_zero] using f.integrable zero_le_two
 
 lemma hf' (f : W21) : Integrable (deriv f) := by
   simpa [iteratedDeriv_succ] using f.integrable one_le_two

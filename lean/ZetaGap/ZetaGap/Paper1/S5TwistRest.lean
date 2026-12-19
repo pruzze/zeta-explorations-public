@@ -182,8 +182,8 @@ theorem diagRest_bound {θ : ℝ} (hθ : 0 < θ) (P : Polynomial ℝ) {C₀ : �
           rcases (Nat.Prime.dvd_mul hq).mp this with h1 | h1
           · exact h1
           · exact absurd h1 hkq
-        rw [if_pos hp, if_pos ⟨hp.2, h2⟩]
-      · rw [if_neg hp, norm_zero]
+        rw [ite_eq_left hp, ite_eq_left ⟨hp.2, h2⟩]
+      · rw [ite_eq_right hp, norm_zero]
         split_ifs <;> simp
     have hs1 : Summable fun p : ℕ × ℕ =>
         (if p.1 * h = p.2 * k ∧ q ∣ p.1 then twTerm θ P q κ α β t h k p else 0) :=
@@ -201,14 +201,14 @@ theorem diagRest_bound {θ : ℝ} (hθ : 0 < θ) (P : Polynomial ℝ) {C₀ : �
       by_cases hd : q ∣ p.1 ∧ q ∣ p.2
       · obtain ⟨⟨a, ha⟩, ⟨b, hb⟩⟩ := hd
         exact ⟨(a, b), Prod.ext ha.symm hb.symm⟩
-      · exact absurd (if_neg hd) hp
+      · exact absurd (ite_eq_right hd) hp
     have hreidx : ∑' p, g (ι p) = ∑' p, g p := hinj.tsum_eq hsupp
     have hgι : ∀ p : ℕ × ℕ, g (ι p) ≤ K0 / q *
         (((p.1 : ℝ) ^ (19 / 8 : ℝ))⁻¹ * ((p.2 : ℝ) ^ (19 / 8 : ℝ))⁻¹) := by
       intro p
       have hd : q ∣ (ι p).1 ∧ q ∣ (ι p).2 := ⟨dvd_mul_right q _, dvd_mul_right q _⟩
       simp only [hg]
-      rw [if_pos hd]
+      rw [ite_eq_left hd]
       rcases Nat.eq_zero_or_pos p.1 with h0 | h0
       · have : (ι p).1 = 0 := by simp [hι, h0]
         rw [twTerm_zero_fst θ P q κ hα8 β t h k this, norm_zero]

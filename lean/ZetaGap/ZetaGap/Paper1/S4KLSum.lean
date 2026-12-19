@@ -26,7 +26,7 @@ namespace ZetaGap.Paper1
 theorem two_pow_card_primeFactors_le {n : ℕ} (hn : n ≠ 0) :
     2 ^ n.primeFactors.card ≤ n.divisors.card := by
   rw [Nat.card_divisors hn, ← Finset.prod_const]
-  refine Finset.prod_le_prod' fun p hp => ?_
+  refine Finset.prod_le_prod fun p hp => ?_
   have hpp := Nat.prime_of_mem_primeFactors hp
   have hv : 1 ≤ n.factorization p :=
     hpp.factorization_pos_of_dvd hn (Nat.dvd_of_mem_primeFactors hp)
@@ -39,7 +39,7 @@ theorem le_totient_mul_two_pow (n : ℕ) :
     Finset.prod_pos fun p hp => (Nat.prime_of_mem_primeFactors hp).pos
   refine Nat.le_of_mul_le_mul_right ?_ hP
   calc n * ∏ p ∈ n.primeFactors, p ≤ n * ∏ p ∈ n.primeFactors, (2 * (p - 1)) := by
-        refine Nat.mul_le_mul_left _ (Finset.prod_le_prod' fun p hp => ?_)
+        refine Nat.mul_le_mul_left _ (Finset.prod_le_prod fun p hp => ?_)
         have := (Nat.prime_of_mem_primeFactors hp).two_le
         omega
     _ = (n * ∏ p ∈ n.primeFactors, (p - 1)) * 2 ^ n.primeFactors.card := by
@@ -71,7 +71,7 @@ theorem exists_totient_inv_le {δ : ℝ} (hδ : 0 < δ) :
 
 /-- τ_j(n) ≥ 1 for n ≥ 1 and j ≥ 1 (here j = 4). -/
 theorem one_le_tauJ_four {n : ℕ} (hn : 1 ≤ n) : 1 ≤ tauJ 4 n := by
-  have h1 : tauJ 1 n = 1 := by rw [tauJ_one, if_neg (by omega)]
+  have h1 : tauJ 1 n = 1 := by rw [tauJ_one, ite_eq_right (by omega)]
   calc 1 = tauJ 1 n := h1.symm
     _ ≤ tauJ 2 n := tauJ_le_tauJ_succ 1 n
     _ ≤ tauJ 3 n := tauJ_le_tauJ_succ 2 n

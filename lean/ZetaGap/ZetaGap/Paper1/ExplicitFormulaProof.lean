@@ -85,7 +85,7 @@ theorem tendsto_HIntegral_zero (hq : 1 < q) {χ : DirichletCharacter ℂ q} (hχ
       unfold Bmaj
       rw [← hK]
       apply mul_le_mul_of_nonneg_left _ hK0
-      rw [hr, ← Real.exp_nat_mul]
+      rw [hr, ← Real.exp_natCast_mul]
       apply Real.exp_le_exp.mpr
       have hV := hV1 j
       have hsq : ((j : ℝ) + 2) ^ 2 ≤ (V j) ^ 2 := by

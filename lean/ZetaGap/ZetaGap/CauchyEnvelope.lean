@@ -17,6 +17,7 @@
   is classical complex analysis not yet wired here.
 -/
 import Mathlib
+import ZetaGap.Prelude.RealIrreducible
 
 open Real Finset
 
@@ -68,7 +69,7 @@ theorem pow_mul_exp_neg_le (k : ℕ) (hk : 0 < k) {a s : ℝ}
     pow_le_pow_left₀ hs.le h2 k
   have h4 : (((k : ℝ) / (a * Real.exp 1)) * Real.exp u) ^ k
       = ((k : ℝ) / (a * Real.exp 1)) ^ k * Real.exp (a * s) := by
-    rw [mul_pow, ← Real.exp_nat_mul]
+    rw [mul_pow, ← Real.exp_natCast_mul]
     congr 1
     rw [hu]
     field_simp [hk'.ne']
@@ -112,7 +113,7 @@ theorem cauchy_envelope_bound (k : ℕ) (hk : 0 < k) {t : ℝ} (ht : 0 < t) :
   have h3 : ((k : ℝ) / Real.exp 1) ^ k ≤ (Nat.factorial k : ℝ) := by
     have hker : ((k : ℝ) / Real.exp 1) ^ k
         = (k : ℝ) ^ k / Real.exp k := by
-      rw [div_pow, ← Real.exp_nat_mul]
+      rw [div_pow, ← Real.exp_natCast_mul]
       norm_num
     rw [hker, div_le_iff₀ (Real.exp_pos _)]
     calc (k : ℝ) ^ k ≤ Real.exp k * (Nat.factorial k : ℝ) :=
@@ -255,7 +256,7 @@ theorem ap_rsqrt_sum_le (q X : ℕ) (a : ℕ) (hq : 0 < q) (ha : 0 < a) :
       intro i
       rw [hg]
       dsimp only
-      rw [if_neg (Nat.succ_ne_zero i)]
+      rw [ite_eq_right (Nat.succ_ne_zero i)]
       rw [show ((q : ℝ) * ((i : ℕ) + 1 : ℕ)) = (q : ℝ) * ((i : ℝ) + 1) by
         push_cast; ring]
       rw [Real.sqrt_mul (by positivity)]

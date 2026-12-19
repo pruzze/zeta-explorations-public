@@ -210,7 +210,8 @@ theorem lineInt_inner_split_sp1 {P : Polynomial ℝ} (hP0 : P.eval 0 = 0) {Ly : 
     field_simp [hne t]
   calc lineInt f 1 = lineInt f 1 - c0 * lineInt g2 1 := by rw [hg2z]; ring
     _ = lineInt (fun w => f w - c0 * g2 w) 1 := by
-        rw [lineInt_sub_sp1 hfi (hg2i.const_mul c0), lineInt_const_mul_sp1]
+        rw [lineInt_sub_sp1 (f := f) (g := fun w => c0 * g2 w) hfi (hg2i.const_mul c0),
+          lineInt_const_mul_sp1]
     _ = _ := by
         unfold lineInt
         congr 2

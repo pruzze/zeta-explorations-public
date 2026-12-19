@@ -42,9 +42,9 @@ theorem nuEu_eAFEu_mul (η : ℂ) (m n : ℕ) : eAFEu η (m * n) = eAFEu η m * 
   · simp [nuEu_eAFEu_apply]
   rcases Nat.eq_zero_or_pos n with rfl | hn
   · simp [nuEu_eAFEu_apply]
-  simp only [nuEu_eAFEu_apply, Nat.mul_eq_zero, hm.ne', hn.ne', or_self, if_false]
+  simp only [nuEu_eAFEu_apply, Nat.mul_eq_zero, hm.ne', hn.ne', or_self, ite_false]
   push_cast
-  exact natCast_mul_natCast_cpow m n (-η)
+  exact natCast_mul_cpow m n (-η)
 
 theorem nuEu_eAFEu_pow (η : ℂ) (p a : ℕ) : eAFEu η (p ^ a) = eAFEu η p ^ a := by
   induction a with
@@ -296,7 +296,7 @@ theorem nuEu_norm_eAFEu_le {η : ℂ} (hη : -(1 / 10) ≤ η.re) (n : ℕ) :
       ((ArithmeticFunction.zeta : ArithmeticFunction ℕ) n : ℝ) * (n : ℝ) ^ ((1 : ℝ) / 10) := by
   rcases eq_or_ne n 0 with rfl | hn
   · simp
-  rw [nuEu_eAFEu_apply, if_neg hn, ArithmeticFunction.zeta_apply, if_neg hn, Nat.cast_one,
+  rw [nuEu_eAFEu_apply, ite_eq_right hn, ArithmeticFunction.zeta_apply, ite_eq_right hn, Nat.cast_one,
     one_mul, norm_natCast_cpow_of_pos (Nat.pos_of_ne_zero hn), neg_re]
   exact Real.rpow_le_rpow_of_exponent_le (by exact_mod_cast Nat.one_le_iff_ne_zero.mpr hn)
     (by linarith)
@@ -311,7 +311,7 @@ theorem nuEu_norm_moebius_le (n : ℕ) :
       ((ArithmeticFunction.zeta : ArithmeticFunction ℕ) n : ℝ) * (n : ℝ) ^ ((1 : ℝ) / 10) := by
   rcases eq_or_ne n 0 with rfl | hn
   · simp
-  rw [ArithmeticFunction.zeta_apply, if_neg hn, Nat.cast_one, one_mul]
+  rw [ArithmeticFunction.zeta_apply, ite_eq_right hn, Nat.cast_one, one_mul]
   exact (nuEu_norm_moebius_le_one n).trans (Real.one_le_rpow
     (by exact_mod_cast Nat.one_le_iff_ne_zero.mpr hn) (by norm_num))
 

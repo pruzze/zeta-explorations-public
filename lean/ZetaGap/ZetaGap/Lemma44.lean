@@ -498,7 +498,7 @@ theorem ap_rsqrt_sum_le_of_lb (q X a n₀ : ℕ) (hq : 0 < q) (hn₀ : 0 < n₀)
       intro i
       rw [hg]
       dsimp only
-      rw [if_neg (Nat.succ_ne_zero i)]
+      rw [ite_eq_right (Nat.succ_ne_zero i)]
       rw [show ((q : ℝ) * ((i : ℕ) + 1 : ℕ)) = (q : ℝ) * ((i : ℝ) + 1) by
         push_cast; ring]
       rw [Real.sqrt_mul (by positivity), mul_inv]
@@ -615,7 +615,7 @@ theorem ap_rsqrt_sum_mem_le (q X a n₀ : ℕ) (hq : 0 < q) (hn₀ : 0 < n₀) :
       intro i
       rw [hg]
       dsimp only
-      rw [if_neg (Nat.succ_ne_zero i)]
+      rw [ite_eq_right (Nat.succ_ne_zero i)]
       rw [show ((q : ℝ) * ((i : ℕ) + 1 : ℕ)) = (q : ℝ) * ((i : ℝ) + 1) by
         push_cast; ring]
       rw [Real.sqrt_mul (by positivity), mul_inv]
@@ -819,7 +819,7 @@ theorem ap_inv_sum_le (q n r : ℕ) (hq : 0 < q) (hn : 1 ≤ n) :
       intro i
       rw [hg]
       dsimp only
-      rw [if_neg (Nat.succ_ne_zero i)]
+      rw [ite_eq_right (Nat.succ_ne_zero i)]
       rw [mul_inv]
       congr 1
       push_cast
@@ -1041,7 +1041,7 @@ theorem ap_inv_sum_split (q n r : ℕ) (hq : 0 < q) (hn : 1 ≤ n) :
       intro i
       rw [hg]
       dsimp only
-      rw [if_neg (Nat.succ_ne_zero i)]
+      rw [ite_eq_right (Nat.succ_ne_zero i)]
       rw [mul_inv]
       congr 1
       push_cast

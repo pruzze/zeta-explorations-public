@@ -130,7 +130,7 @@ theorem summable_uEu (C : ℝ) (q : ℕ) : Summable (fun p : Nat.Primes => uEu C
     apply Set.Finite.subset ((Set.finite_singleton q).preimage Subtype.val_injective.injOn)
     intro p hp
     by_contra h
-    exact hp (if_neg h)
+    exact hp (ite_eq_right h)
   exact h1.add h2
 
 theorem uEu_nonneg {C : ℝ} (hC : 0 ≤ C) (q p : ℕ) : 0 ≤ uEu C q p := by
@@ -345,7 +345,7 @@ theorem A1Eu_point {q : ℕ} (hq : q.Prime) : A1Eu q 1 0 0 0 = Aq1Eu q 1 0 0 0 :
   · simp [Aloc1Eu]
   · intro p hp
     have : (p : ℕ) ≠ q := fun h => hp (Subtype.ext h)
-    simp only [Aloc1Eu, if_neg this]
+    simp only [Aloc1Eu, ite_eq_right this]
     exact Ap1Eu_point p.2
 
 theorem A2Eu_point {q : ℕ} (hq : q.Prime) : A2Eu q 1 0 0 0 0 0 = Aq2Eu q 1 0 0 0 0 0 := by
@@ -354,7 +354,7 @@ theorem A2Eu_point {q : ℕ} (hq : q.Prime) : A2Eu q 1 0 0 0 0 0 = Aq2Eu q 1 0 0
   · simp [Aloc2Eu]
   · intro p hp
     have : (p : ℕ) ≠ q := fun h => hp (Subtype.ext h)
-    simp only [Aloc2Eu, if_neg this]
+    simp only [Aloc2Eu, ite_eq_right this]
     exact Ap2Eu_point p.2
 
 theorem exists_norm_A1Eu_point_sub_one_le : ∃ C : ℝ, 0 ≤ C ∧ ∀ q : ℕ, q.Prime →

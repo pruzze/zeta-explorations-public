@@ -183,7 +183,7 @@ theorem differentiable_Efac (d : ℕ) : Differentiable ℂ (Efac d) := by
 theorem two_pow_card_primeFactors_le_card_divisors {d : ℕ} (hd : d ≠ 0) :
     2 ^ d.primeFactors.card ≤ d.divisors.card := by
   rw [Nat.card_divisors hd, ← Finset.prod_const]
-  refine Finset.prod_le_prod' fun p hp => ?_
+  refine Finset.prod_le_prod fun p hp => ?_
   have : 1 ≤ d.factorization p :=
     (Nat.Prime.factorization_pos_of_dvd (Nat.prime_of_mem_primeFactors hp) hd
       (Nat.dvd_of_mem_primeFactors hp))
@@ -204,8 +204,8 @@ theorem LSeries_muCop {d : ℕ} (hd : d ≠ 0) {s : ℂ} (hs : 1 < s.re) :
     funext m
     simp only [Pi.mul_apply, muCop]
     by_cases hm : m.Coprime d
-    · rw [if_pos hm, MulChar.one_apply ((ZMod.isUnit_iff_coprime m d).2 hm), one_mul]
-    · rw [if_neg hm, MulChar.map_nonunit _ (fun h => hm ((ZMod.isUnit_iff_coprime m d).1 h)),
+    · rw [ite_eq_left hm, MulChar.one_apply ((ZMod.isUnit_iff_coprime m d).2 hm), one_mul]
+    · rw [ite_eq_right hm, MulChar.map_nonunit _ (fun h => hm ((ZMod.isUnit_iff_coprime m d).1 h)),
         zero_mul]
   have hmul := DirichletCharacter.LSeries.mul_mu_eq_one χ hs
   rw [hfun] at hmul

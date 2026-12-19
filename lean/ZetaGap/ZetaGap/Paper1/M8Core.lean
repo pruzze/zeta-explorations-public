@@ -26,6 +26,7 @@
   No number theory in this file. Unconditional.
 -/
 import Mathlib
+import ZetaGap.Prelude.RealIrreducible
 
 open Complex Metric Set
 

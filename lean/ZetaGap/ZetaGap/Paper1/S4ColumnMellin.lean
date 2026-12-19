@@ -93,10 +93,10 @@ theorem coprime_part_eq {q : ℕ} (hq : q.Prime) {a : ℕ → ℂ} (ha : Summabl
     simp only [hf]
     rcases Nat.eq_zero_or_pos M with rfl | hM
     · simp
-    · rw [if_neg (Nat.mul_ne_zero hq0.ne' hM.ne'), if_neg hM.ne']
+    · rw [ite_eq_right (Nat.mul_ne_zero hq0.ne' hM.ne'), ite_eq_right hM.ne']
       have hqM : ((q * M : ℕ) : ℂ) ^ (-s) = (q : ℂ) ^ (-s) * (M : ℂ) ^ (-s) := by
         push_cast
-        rw [← Complex.natCast_mul_natCast_cpow]
+        rw [← Complex.natCast_mul_cpow]
       rw [hqM, show d * (q * M) = d * q * M by ring]
       push_cast
       rw [map_mul]; ring
@@ -105,19 +105,19 @@ theorem coprime_part_eq {q : ℕ} (hq : q.Prime) {a : ℕ → ℂ} (ha : Summabl
     intro N
     by_cases hc : Nat.Coprime N q
     · have hnd : ¬ q ∣ N := fun h => (Nat.Prime.coprime_iff_not_dvd hq).mp hc.symm h
-      rw [if_pos hc, if_neg hnd, add_zero]
+      rw [ite_eq_left hc, ite_eq_right hnd, add_zero]
       have hN : N ≠ 0 := by rintro rfl; rw [Nat.coprime_zero_left] at hc; exact hq.one_lt.ne' hc
-      simp only [hf, if_neg hN]
+      simp only [hf, ite_eq_right hN]
     · have hdv : q ∣ N := by
         by_contra h; exact hc ((Nat.Prime.coprime_iff_not_dvd hq).mpr h).symm
-      rw [if_neg hc, if_pos hdv, zero_add]
+      rw [ite_eq_right hc, ite_eq_left hdv, zero_add]
   have hs1 : Summable fun N : ℕ => (if Nat.Coprime N q then a (d * N) * ψ (N : ZMod K) *
       (N : ℂ) ^ (-s) else 0) := by
     refine Summable.of_norm (hfsn.of_nonneg_of_le (fun _ => norm_nonneg _) fun N => ?_)
     by_cases hc : Nat.Coprime N q
     · have hN : N ≠ 0 := by rintro rfl; rw [Nat.coprime_zero_left] at hc; exact hq.one_lt.ne' hc
-      rw [if_pos hc]; simp only [hf, if_neg hN]; exact le_rfl
-    · rw [if_neg hc, norm_zero]; exact norm_nonneg _
+      rw [ite_eq_left hc]; simp only [hf, ite_eq_right hN]; exact le_rfl
+    · rw [ite_eq_right hc, norm_zero]; exact norm_nonneg _
   have hs2 : Summable fun N : ℕ => (if q ∣ N then f N else 0) := by
     refine Summable.of_norm (hfsn.of_nonneg_of_le (fun _ => norm_nonneg _) fun N => ?_)
     split_ifs
@@ -131,7 +131,7 @@ theorem coprime_part_eq {q : ℕ} (hq : q.Prime) {a : ℕ → ℂ} (ha : Summabl
     · intro N hN
       by_contra hr; apply hN
       simp only
-      rw [if_neg]; rintro ⟨M, rfl⟩; exact hr ⟨M, rfl⟩
+      rw [ite_eq_right]; rintro ⟨M, rfl⟩; exact hr ⟨M, rfl⟩
   rw [htot, ← hmul, ← hq2, tsum_congr hsplit, hs1.tsum_add hs2]
   ring
 
@@ -184,16 +184,16 @@ theorem column_aux {σ T : ℝ} (hσ0 : 0 < σ) (hT : 0 < T) (hadm : Admissible 
       have hr : (0 : ℝ) < ((d * N : ℕ) : ℝ) / (k * q) := by
         have : (0 : ℝ) < ((d * N : ℕ) : ℝ) := by exact_mod_cast Nat.mul_pos hd hN
         positivity
-      rw [if_pos hcN, W_eq_lineInt (x := 3 / 2) hσ0 hT hadm hε (by norm_num) (by norm_num) hr]
+      rw [ite_eq_left hcN, W_eq_lineInt (x := 3 / 2) hσ0 hT hadm hε (by norm_num) (by norm_num) hr]
       unfold lineInt
       rw [Complex.ofReal_inv, Complex.ofReal_mul, Complex.ofReal_ofNat, mul_left_comm]
       congr 1
       rw [← integral_const_mul]
       congr 1; funext t
-      simp only [if_pos hcN, hz]
+      simp only [ite_eq_left hcN, hz]
       rw [hpow N hN]
       ring
-    · simp [if_neg hcN]
+    · simp [ite_eq_right hcN]
   -- integrability and the dominating series
   have hWint : Integrable fun t : ℝ => What σ T ε (z t) :=
     verticalIntegrable_What hσ0 hT hadm hε (by norm_num) (by norm_num)

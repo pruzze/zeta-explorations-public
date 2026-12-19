@@ -275,18 +275,18 @@ theorem rectangleIntegral_eq_circleIntegral {F : ℂ → ℂ} {z w c : ℂ} (hzw
         · rw [hG, h']
           simp
         · rw [hG]
-          simp only [if_neg h']
+          simp only [ite_eq_right h']
           rw [hdec s' hs' h']
           ring
       exact (hR.differentiableAt (Metric.ball_mem_nhds c hr0')).congr_of_eventuallyEq hev
     · have hev : G =ᶠ[𝓝 s] fun s' => F s' - P s' := by
         filter_upwards [isOpen_compl_singleton.mem_nhds hsc] with s' hs'
         rw [hG]
-        simp only [if_neg (show s' ≠ c from hs')]
+        simp only [ite_eq_right (show s' ≠ c from hs')]
       exact ((hF s hs hsc).sub (hPd s hsc)).congr_of_eventuallyEq hev
   have hborder : EqOn F (G + P) (RectangleBorder z w) := by
     intro s hs
-    simp only [Pi.add_apply, hG, if_neg (hneB s hs)]
+    simp only [Pi.add_apply, hG, ite_eq_right (hneB s hs)]
     ring
   have heB : ∀ i, RectangleBorderIntegrable (e i) z w := fun i =>
     ContinuousOn.rectangleBorder_integrable fun s hs =>

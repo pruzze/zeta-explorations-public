@@ -198,7 +198,7 @@ theorem ksum_le {s : ℝ} (hs0 : 0 < s) (hs1 : s ≤ 1) (K : ℕ) :
             rw [← Real.exp_zero]; exact Real.exp_lt_exp.mpr (by norm_num)
           have hgeom : ∀ k : ℕ, Real.exp (-((k : ℝ) / 16)) = Real.exp (-(1 / 16 : ℝ)) ^ k := by
             intro k
-            rw [← Real.exp_nat_mul]; congr 1; ring
+            rw [← Real.exp_natCast_mul]; congr 1; ring
           simp_rw [hgeom]
           rw [← Finset.mul_sum]
           apply mul_le_mul_of_nonneg_left _ (by norm_num)
@@ -346,7 +346,7 @@ theorem gTerm_le_of_gt {s : ℝ} {q n : ℕ} (hq : 2 ≤ q) (hsL : 9 ≤ s ^ 2 *
           Real.exp_le_exp.mpr (by linarith)
       _ = 1 / (n : ℝ) ^ 2 := by
           rw [Real.exp_neg, show (2 : ℝ) * Real.log n = (2 : ℕ) * Real.log n by norm_num,
-            Real.exp_nat_mul, Real.exp_log hn0, one_div]
+            Real.exp_natCast_mul, Real.exp_log hn0, one_div]
   have h0 : 0 ≤ ArithmeticFunction.vonMangoldt n / Real.sqrt n := by
     have := ArithmeticFunction.vonMangoldt_nonneg (n := n); positivity
   calc ArithmeticFunction.vonMangoldt n / Real.sqrt n * Real.exp (-(s ^ 2 * Real.log n ^ 2 / 4))

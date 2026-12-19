@@ -6,6 +6,7 @@ Copyright (c) 2026 Anthropic, PBC; Apache License 2.0
 See the NOTICE file at the root of this repository.
 Local modifications: module imports renamed from `Zeta23.*` to `ZetaGap.Upstream.*`;
 no other changes besides this header.
+Modified 2026-12 for Lean v4.37.0 / Mathlib b19a33d (proof-level changes only: proof repairs, renames of deprecated names, the import of ZetaGap.Prelude.RealIrreducible; no statement changed).
 -/
 /-
 Copyright (c) 2026 Anthropic, PBC. All rights reserved.
@@ -58,7 +59,7 @@ lemma kfun_antisymm (freq δ : ι → ℝ) (r s : ι) : kfun freq δ s r = -kfun
   unfold kfun
   by_cases h : r = s
   · subst h; simp
-  · rw [if_neg (Ne.symm h), if_neg h, ← neg_div_neg_eq, neg_sub]; ring
+  · rw [ite_eq_right (Ne.symm h), ite_eq_right h, ← neg_div_neg_eq, neg_sub]; ring
 
 /-- `M := i·K`, a Hermitian complex matrix. -/
 def Mmat (freq δ : ι → ℝ) : Matrix ι ι ℂ := fun r s => (kfun freq δ r s : ℂ) * Complex.I
@@ -138,7 +139,7 @@ lemma abs_eigenvalue_le {C : ℝ} (hb : EigenBound C) {freq δ : ι → ℝ} (h 
         = Complex.I * (((Real.sqrt (δ m) * Real.sqrt (δ s) / (freq m - freq s) : ℝ) : ℂ) * v s) := by
       intro s hs
       have hsm : m ≠ s := fun e => (Finset.mem_erase.mp hs).1 e.symm
-      simp only [kfun, if_neg hsm]; ring
+      simp only [kfun, ite_eq_right hsm]; ring
     rw [Finset.sum_congr rfl hk, ← Finset.mul_sum] at hm
     -- I * X = ν v_m  ⇒  X = (−ν) I v_m
     have hI : Complex.I ≠ 0 := Complex.I_ne_zero
@@ -185,8 +186,8 @@ theorem mvDiag_of_eigenBound {C : ℝ} (hb : EigenBound C) : MVDiag C := by
     intro r s
     by_cases hrs : r = s
     · simp [hrs, kfun]
-    · rw [if_neg hrs]
-      simp only [kfun, if_neg hrs, hxy r, hxy s, map_mul, Complex.conj_ofReal]
+    · rw [ite_eq_right hrs]
+      simp only [kfun, ite_eq_right hrs, hxy r, hxy s, map_mul, Complex.conj_ofReal]
       have hf : ((freq r - freq s : ℝ) : ℂ) ≠ 0 := by
         exact_mod_cast sub_ne_zero.mpr (fun e => hrs (hinj e))
       push_cast

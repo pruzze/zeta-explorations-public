@@ -94,7 +94,7 @@ theorem kernel_collapse (s : Finset ℕ) (a : ℕ → ℂ) (c : ℂ) :
       split_ifs <;> ring
     rw [Finset.sum_congr rfl hterm, Finset.sum_sub_distrib,
       Finset.sum_ite_eq' s m (fun n => c * (a m * conj (a n))),
-      if_pos hm, ← Finset.mul_sum]
+      ite_eq_left hm, ← Finset.mul_sum]
   rw [Finset.sum_congr rfl inner, Finset.sum_sub_distrib, ← Finset.mul_sum,
     ← Finset.sum_mul, map_sum]
 
@@ -114,7 +114,7 @@ theorem kernel_collapse_diag (s : Finset ℕ) (a : ℕ → ℂ) (c : ℂ) :
       intro n _
       split_ifs <;> ring
     rw [Finset.sum_congr rfl hterm,
-      Finset.sum_ite_eq' s m (fun n => c * (a m * conj (a n))), if_pos hm]
+      Finset.sum_ite_eq' s m (fun n => c * (a m * conj (a n))), ite_eq_left hm]
   rw [Finset.sum_congr rfl inner, ← Finset.mul_sum]
 
 /-! ## 3. The parity kernels on the window `2X < q` -/
@@ -199,14 +199,14 @@ theorem even_kernel (hq : q.Prime) (hX2 : 2 * X < q) :
         (fun χ : DirichletCharacter ℂ q => χ (-1) = 1),
           χ (((n : ZMod q))⁻¹ * (m : ZMod q))
         = if n = m then (q : ℂ) - 1 else 0 := by
-      rw [hfull, if_neg hneg, add_zero, htot]
+      rw [hfull, ite_eq_right hneg, add_zero, htot]
       by_cases hnm : n = m
-      · rw [if_pos (hdiag.mpr hnm), if_pos hnm]
-      · rw [if_neg (fun hc => hnm (hdiag.mp hc)), if_neg hnm]
+      · rw [ite_eq_left (hdiag.mpr hnm), ite_eq_left hnm]
+      · rw [ite_eq_right (fun hc => hnm (hdiag.mp hc)), ite_eq_right hnm]
     by_cases hnm : n = m
-    · rw [if_pos hnm] at h2 ⊢
+    · rw [ite_eq_left hnm] at h2 ⊢
       linear_combination h2 / 2
-    · rw [if_neg hnm] at h2 ⊢
+    · rw [ite_eq_right hnm] at h2 ⊢
       linear_combination h2 / 2
   -- subtract the principal character (which is even)
   have hprin_even : (1 : DirichletCharacter ℂ q) (-1) = 1 :=
@@ -284,14 +284,14 @@ theorem odd_kernel (hq : q.Prime) (hX2 : 2 * X < q) :
       (fun χ : DirichletCharacter ℂ q => χ (-1) = -1),
         χ (((n : ZMod q))⁻¹ * (m : ZMod q))
       = if n = m then (q : ℂ) - 1 else 0 := by
-    rw [hfull, if_neg hneg, sub_zero, htot]
+    rw [hfull, ite_eq_right hneg, sub_zero, htot]
     by_cases hnm : n = m
-    · rw [if_pos (hdiag.mpr hnm), if_pos hnm]
-    · rw [if_neg (fun hc => hnm (hdiag.mp hc)), if_neg hnm]
+    · rw [ite_eq_left (hdiag.mpr hnm), ite_eq_left hnm]
+    · rw [ite_eq_right (fun hc => hnm (hdiag.mp hc)), ite_eq_right hnm]
   by_cases hnm : n = m
-  · rw [if_pos hnm] at h2 ⊢
+  · rw [ite_eq_left hnm] at h2 ⊢
     linear_combination h2 / 2
-  · rw [if_neg hnm] at h2 ⊢
+  · rw [ite_eq_right hnm] at h2 ⊢
     linear_combination h2 / 2
 
 /-! ## 4. The parity-block decoupling identities -/

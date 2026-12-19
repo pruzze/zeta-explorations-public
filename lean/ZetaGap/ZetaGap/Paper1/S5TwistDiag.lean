@@ -268,7 +268,7 @@ theorem diag_tsum_twd (θ : ℝ) (P : Polynomial ℝ) {q : ℕ} (hq : 1 ≤ q) (
       calc k' * (h' * l) = p.1 * h' := by rw [hl]; ring
         _ = p.2 * k' := h1
         _ = k' * p.2 := by ring
-    · rw [if_neg hc] at hp
+    · rw [ite_eq_right hc] at hp
       exact absurd rfl hp
   have hterm : ∀ l : ℕ, (fun p : ℕ × ℕ => if p.1 * (g * h') = p.2 * (g * k') then
       twTerm θ P q κ α β t (g * h') (g * k') p else 0) (k' * l, h' * l) =
@@ -276,7 +276,7 @@ theorem diag_tsum_twd (θ : ℝ) (P : Polynomial ℝ) {q : ℕ} (hq : 1 ≤ q) (
         (l : ℂ) ^ (-(1 + α + β + 2 * u))) 1 := by
     intro l
     simp only []
-    rw [if_pos (by ring)]
+    rw [ite_eq_left (by ring)]
     exact twTerm_diag_eq_twd θ P hq κ hα hβ t hg hh' hk' hcop l
   -- the interchange of Σ_l and the integral
   have hFint : ∀ l : ℕ, Integrable (F l) := fun l =>

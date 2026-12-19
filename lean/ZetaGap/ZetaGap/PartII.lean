@@ -131,7 +131,7 @@ theorem family_bilinear_orthogonality [NeZero q] (a b : ZMod q → ℂ)
               a x * b y * (if x = y then (q.totient : ℂ) else 0)
                 = if x = y then a x * b y * (q.totient : ℂ) else 0 := by
             intro y; split <;> simp
-          simp only [hsplit, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+          simp only [hsplit, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
           ring
         · rw [Finset.sum_mul_sum]
 

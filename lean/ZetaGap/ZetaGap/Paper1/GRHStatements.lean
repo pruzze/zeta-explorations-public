@@ -25,9 +25,12 @@
   can prove `ZetaGap.Paper1.DirichletLZerosOnLine` by
   `LFunction_eq_zero_re` without unfolding anything by hand.
 
-  Since 17 December 2026 this project sits on grh-lean's own pins (Lean
-  v4.35.0, Mathlib 56a00585), and `../Unconditional` type-checks this copy
-  against the original (`Unconditional.dirichletLZerosOnLine :=
+  Since 17 December 2026 this project sits on the pins of the Lean proof of
+  GRH (first grh-lean's, Lean v4.35.0 / Mathlib 56a00585; since 19 December
+  2026 those of leanprover-community/riemann-hypothesis at commit 7debf309,
+  Lean v4.37.0 / Mathlib b19a33db, whose `src/Statements.lean` has the same
+  four definitions, byte-identical), and `../Unconditional` type-checks this
+  copy against the original (`Unconditional.dirichletLZerosOnLine :=
   LFunction_eq_zero_re`).
 -/
 import Mathlib

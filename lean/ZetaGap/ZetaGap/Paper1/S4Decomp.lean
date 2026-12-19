@@ -83,21 +83,21 @@ theorem term_eq_sum_decompH (σ T : ℝ) (hq : q.Prime) (a : ℕ → ℂ) {k : �
         ∑ d ∈ k.divisors, decompH σ T q a k ε ψ d n := by
   have : NeZero K := ⟨hK0⟩
   unfold pwTerm decompH
-  rw [dif_pos hK0]
+  rw [dite_eq_left hK0]
   by_cases hc : Nat.Coprime n q
-  · rw [if_pos hc, Finset.mul_sum]
+  · rw [ite_eq_left hc, Finset.mul_sum]
     refine Finset.sum_congr rfl fun ψ _ => ?_
     have hn0 : n ≠ 0 := by
       rintro rfl; rw [Nat.coprime_zero_left] at hc; exact hq.one_lt.ne' hc
     rw [sum_divisors_gcd hk, Finset.mul_sum, Finset.mul_sum]
     refine Finset.sum_congr rfl fun d _ => ?_
     by_cases hd : d ∣ n
-    · rw [if_pos hd, if_pos ⟨hc, hd⟩]; ring
-    · rw [if_neg hd, if_neg (fun h => hd h.2)]; ring
-  · rw [if_neg hc]
+    · rw [ite_eq_left hd, ite_eq_left ⟨hc, hd⟩]; ring
+    · rw [ite_eq_right hd, ite_eq_right (fun h => hd h.2)]; ring
+  · rw [ite_eq_right hc]
     symm
     refine Finset.sum_eq_zero fun ψ _ => Finset.sum_eq_zero fun d _ => ?_
-    rw [if_neg (fun h => hc h.1), mul_zero]
+    rw [ite_eq_right (fun h => hc h.1), mul_zero]
 
 theorem summable_decompH {σ T : ℝ} (hσ0 : 0 < σ) (hσ1 : σ ≤ 1) (hT : 0 < T) (hq : q.Prime)
     {a : ℕ → ℂ} (ha : SummableCoef a) {k : ℕ} (hk : 0 < k) {ε : ℤ} (hε : ε = 1 ∨ ε = -1)
@@ -115,9 +115,9 @@ theorem summable_decompH {σ T : ℝ} (hσ0 : 0 < σ) (hσ1 : σ ≤ 1) (hT : 0 
   unfold decompH
   by_cases hc : Nat.Coprime n q
   · by_cases hd : d ∣ n
-    · rw [if_pos hc, if_pos hd, if_pos (And.intro hc hd)]; congr 1; ring
-    · rw [if_pos hc, if_neg hd, if_neg (fun h : n.Coprime q ∧ d ∣ n => hd h.2)]; simp
-  · rw [if_neg hc, if_neg (fun h : n.Coprime q ∧ d ∣ n => hc h.1)]; simp
+    · rw [ite_eq_left hc, ite_eq_left hd, ite_eq_left (And.intro hc hd)]; congr 1; ring
+    · rw [ite_eq_left hc, ite_eq_right hd, ite_eq_right (fun h : n.Coprime q ∧ d ∣ n => hd h.2)]; simp
+  · rw [ite_eq_right hc, ite_eq_right (fun h : n.Coprime q ∧ d ∣ n => hc h.1)]; simp
 
 /-- **(eq:decomp)** (lines 908-919): for k squarefree with (k,q) = 1 and q q̄ ≡ 1 (mod k), each
     sign ε = ±1 (W_ε, e(−ε n q̄/k)), and Σ|a(n)|n^{−3/2} < ∞,
@@ -158,7 +158,7 @@ theorem decomp {σ T : ℝ} (hσ0 : 0 < σ) (hσ1 : σ ≤ 1) (hT : 0 < T) (hq :
   have hKk : K ∣ k := Nat.dvd_of_mem_divisors (Finset.mem_filter.mp hK).1
   have : NeZero K := ⟨hK0⟩
   unfold decompTerm
-  rw [dif_pos hK0]
+  rw [dite_eq_left hK0]
   simp_rw [term_eq_sum_decompH σ T hq a hk ε hK0]
   rw [Summable.tsum_finsetSum fun ψ _ => summable_sum fun d _ =>
     summable_decompH hσ0 hσ1 hT hq ha hk hε ψ d]
@@ -174,16 +174,16 @@ theorem decomp {σ T : ℝ} (hσ0 : 0 < σ) (hσ1 : σ ≤ 1) (hT : 0 < T) (hq :
   · congr 1; funext N
     unfold decompH
     by_cases hc : Nat.Coprime N q
-    · rw [if_pos ⟨Nat.Coprime.mul_left hdq hc, dvd_mul_right d N⟩, if_pos hc,
+    · rw [ite_eq_left ⟨Nat.Coprime.mul_left hdq hc, dvd_mul_right d N⟩, ite_eq_left hc,
         Nat.mul_div_cancel_left _ hd0]
       push_cast; ring
-    · rw [if_neg (fun h => hc (Nat.Coprime.coprime_mul_left h.1)), if_neg hc]; ring
+    · rw [ite_eq_right (fun h => hc (Nat.Coprime.coprime_mul_left h.1)), ite_eq_right hc]; ring
   · intro n hn
     unfold decompH at hn
     by_contra hr
     apply hn
     beta_reduce
-    rw [if_neg, mul_zero]
+    rw [ite_eq_right, mul_zero]
     rintro ⟨_, N, rfl⟩
     exact hr ⟨N, rfl⟩
 

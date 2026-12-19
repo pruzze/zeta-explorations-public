@@ -113,7 +113,7 @@ theorem PhiE_one_char_eq {k' g : ℕ} (hg : Nat.Coprime g k') (s : ℂ) :
   refine Finset.prod_congr rfl fun p hp => ?_
   have hpk : Nat.Coprime p k' :=
     Nat.Coprime.coprime_dvd_left (Nat.dvd_of_mem_primeFactors hp) hg
-  rw [one_char_apply_nat, if_pos hpk, one_mul]
+  rw [one_char_apply_nat, ite_eq_left hpk, one_mul]
 
 /-- Φ_a Φ_b = Φ_{ab} for (a,b) = 1. -/
 theorem PhiZ_mul {a b : ℕ} (hab : Nat.Coprime a b) (s : ℂ) :
@@ -150,12 +150,12 @@ theorem Bsum_one_char_eq (P : Polynomial ℝ) (y : ℝ) (k' d e : ℕ) (s : ℂ)
       (fun m => ¬ Nat.Coprime m k'),
       (bY P y (m * e) : ℂ) * (1 : DirichletCharacter ℂ k') (m : ZMod k') * (m : ℂ) ^ (-s) = 0 := by
     refine Finset.sum_eq_zero fun m hm => ?_
-    rw [one_char_apply_nat, if_neg (Finset.mem_filter.mp hm).2]; ring
+    rw [one_char_apply_nat, ite_eq_right (Finset.mem_filter.mp hm).2]; ring
   rw [h2, add_zero, Finset.filter_filter]
   refine Finset.sum_congr (Finset.filter_congr fun m _ => ?_) fun m hm => ?_
   · exact Nat.coprime_mul_iff_right.symm
   · rw [one_char_apply_nat,
-      if_pos (Nat.coprime_mul_iff_right.mp (Finset.mem_filter.mp hm).2).2, mul_one]
+      ite_eq_left (Nat.coprime_mul_iff_right.mp (Finset.mem_filter.mp hm).2).2, mul_one]
 
 /-- log-derivative of 1 − p^{−s}: log p/(p^s − 1). -/
 theorem logDeriv_one_sub_cpow {p : ℕ} (hp : 2 ≤ p) {s : ℂ} (hs : 0 < s.re) :
@@ -232,7 +232,7 @@ theorem F1ser_one_char_eq {k' l l1 : ℕ} [NeZero k'] (hl : Squarefree l) (hlk :
   unfold F1z
   by_cases h1 : l1 = 1
   · subst h1
-    rw [if_pos rfl, F1ser_one _ hs]
+    rw [ite_eq_left rfl, F1ser_one _ hs]
     have hev : LFunction (1 : DirichletCharacter ℂ k') =ᶠ[nhds s]
         (fun u => riemannZeta u * PhiZ k' u) := by
       filter_upwards [isOpen_ne.mem_nhds hs1] with u hu
@@ -253,15 +253,15 @@ theorem F1ser_one_char_eq {k' l l1 : ℕ} [NeZero k'] (hl : Squarefree l) (hlk :
         logDeriv_apply]
     rw [hlog, logDeriv_PhiZ k' hs0]
     ring
-  · rw [if_neg h1]
+  · rw [ite_eq_right h1]
     by_cases hp : l1.Prime
     · have hpk : ¬ l1 ∣ k' := fun h =>
         hp.one_lt.ne' (Nat.Coprime.eq_one_of_dvd hc1 h)
-      rw [if_pos ⟨hp, hpk⟩]
+      rw [ite_eq_left ⟨hp, hpk⟩]
       have := F1ser_prime_pow (1 : DirichletCharacter ℂ k') hp (le_refl 1) hs
       rw [pow_one] at this
-      rw [this, one_char_apply_nat, if_pos hc1, one_mul]
-    · rw [if_neg (fun h => hp h.1)]
+      rw [this, one_char_apply_nat, ite_eq_left hc1, one_mul]
+    · rw [ite_eq_right (fun h => hp h.1)]
       exact F1ser_eq_zero _ h1 (fun hpp => hp (prime_of_isPrimePow_of_squarefree hpp hsq1)) s
 
 /-! ## Lemma lem:Dnu on Re s > 1 -/

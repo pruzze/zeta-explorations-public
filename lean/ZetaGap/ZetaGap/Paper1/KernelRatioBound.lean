@@ -330,7 +330,7 @@ theorem cosh_two_pi_le : Real.cosh (2 * Real.pi) ≤ 2187 := by
   have h2 : Real.exp (2 * Real.pi) ≤ Real.exp 7 := Real.exp_le_exp.mpr (by linarith [Real.pi_lt_d2])
   have h3 : Real.exp 7 ≤ 3 ^ 7 := by
     have := Real.exp_one_lt_three
-    calc Real.exp 7 = (Real.exp 1) ^ 7 := by rw [← Real.exp_nat_mul]; norm_num
+    calc Real.exp 7 = (Real.exp 1) ^ 7 := by rw [← Real.exp_natCast_mul]; norm_num
       _ ≤ 3 ^ 7 := pow_le_pow_left₀ (Real.exp_pos 1).le this.le 7
   linarith [show ((3 : ℝ) ^ 7) = 2187 by norm_num]
 

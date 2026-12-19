@@ -186,7 +186,7 @@ theorem LFunction_eq_head_add_tail_lp (hχ : χ ≠ 1) (N : ℕ) {s : ℂ} (hs :
       · refine Finset.sum_congr rfl fun n hn => ?_
         have hn1 := (Finset.mem_Icc.mp hn)
         rw [LSeries.term_of_ne_zero (by omega)]
-        simp only [Pi.sub_apply, tailCoef_lp, if_neg (not_lt.mpr hn1.2), sub_zero]
+        simp only [Pi.sub_apply, tailCoef_lp, ite_eq_right (not_lt.mpr hn1.2), sub_zero]
         rw [div_eq_mul_inv, cpow_neg]
       · intro n hn
         rcases Nat.eq_zero_or_pos n with h0 | hpos

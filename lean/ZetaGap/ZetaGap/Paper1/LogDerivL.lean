@@ -242,9 +242,10 @@ theorem logDeriv_partial_fractions (hq : 1 < q) {χ : DirichletCharacter ℂ q}
   -- logDeriv G z = κ · logDeriv L s
   have hlogG : logDeriv (Gt χ t) z = logDeriv (LFunction χ) s * κ := by
     have hG : Gt χ t = fun w => (LFunction χ ∘ fun w => c₀ + κ * w) w * (LFunction χ c₀)⁻¹ := rfl
+    have hd : DifferentiableAt ℂ (fun w : ℂ => c₀ + κ * w) z :=
+      (differentiableAt_id.const_mul κ).const_add c₀
     rw [hG, logDeriv_mul_const z _ (inv_ne_zero (LFunction_two_add_ne_zero χ t)),
-      logDeriv_comp ((differentiable_LFunction hχ) _) ((differentiableAt_const _).add
-        ((differentiableAt_const _).mul differentiableAt_id)), hsz]
+      logDeriv_comp ((differentiable_LFunction hχ) _) hd, hsz]
     congr 1
     have : HasDerivAt (fun w : ℂ => c₀ + κ * w) κ z := by
       simpa using ((hasDerivAt_id z).const_mul κ).const_add c₀

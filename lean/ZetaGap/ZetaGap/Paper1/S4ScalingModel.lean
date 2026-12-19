@@ -21,6 +21,7 @@
   line numbers refer to that file.
 -/
 import Mathlib
+import ZetaGap.Prelude.RealIrreducible
 
 namespace ZetaGap.Paper1
 

@@ -7,7 +7,7 @@ Apache License 2.0 (http://www.apache.org/licenses/LICENSE-2.0).
 See the NOTICE file at the root of this repository.
 Local modifications: module imports renamed from `Zeta23.*` to `ZetaGap.Upstream.*`;
 no other changes besides this header.
-Modified 2026-12 for Lean v4.35.0 / Mathlib 56a0058 (proof repairs only).
+Modified 2026-12 for Lean v4.35.0 / Mathlib 56a0058 (proof repairs only) and for Lean v4.37.0 / Mathlib b19a33d (proof-level changes only: proof repairs, renames of deprecated names, the import of ZetaGap.Prelude.RealIrreducible; no statement changed).
 -/
 /-
 Ported from https://github.com/AlexKontorovich/PrimeNumberTheoremAnd
@@ -28,6 +28,7 @@ Authors: Abby J. Goldberg, Mario Carneiro, Heather Macbeth
 -/
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Ring
+import ZetaGap.Prelude.RealIrreducible
 
 /-!
 # additive_combination Tactic

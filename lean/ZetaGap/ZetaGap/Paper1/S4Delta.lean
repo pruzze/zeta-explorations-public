@@ -104,7 +104,7 @@ theorem dsum_eq {k n K : ℕ} (hk : 0 < k) (hsq : Squarefree k) (hK : K ∣ k)
       have hcopeK : Nat.Coprime e K := Nat.Coprime.coprime_dvd_left ⟨d, by rw [he]; ring⟩ hcopgK
       have heU : IsUnit (e : ZMod K) := (ZMod.isUnit_iff_coprime e K).mpr hcopeK
       unfold deltaKD
-      rw [if_pos (by rw [hkK]; exact dvd_mul_right _ _), hkdK, hnd, hed,
+      rw [ite_eq_left (by rw [hkK]; exact dvd_mul_right _ _), hkdK, hnd, hed,
         isMultiplicative_moebius.map_mul_of_coprime hcopeM]
       push_cast
       rw [map_mul, map_mul ψ]
@@ -221,7 +221,7 @@ theorem lemDelta_pointwise {k : ℕ} (hk : 0 < k) (hsq : Squarefree k) {qq qbar 
     have hcop : K.Coprime (k' / K) :=
       Nat.coprime_of_squarefree_mul ((Nat.mul_div_cancel' hKk').symm ▸ hsq')
     unfold primSum expTerm
-    rw [dif_pos ⟨hKk', hK0⟩, dif_pos hK0, Finset.mul_sum]
+    rw [dite_eq_left ⟨hKk', hK0⟩, dite_eq_left hK0, Finset.mul_sum]
     refine Finset.sum_congr rfl fun ψ _ => ?_
     beta_reduce
     rw [← map_inv, gaussSum_changeLevel' hKk' hcop,
@@ -232,7 +232,7 @@ theorem lemDelta_pointwise {k : ℕ} (hk : 0 < k) (hsq : Squarefree k) {qq qbar 
   -- (5) the term K = 1
   have h1 : expTerm k' j 1 = (μ k' : ℂ) := by
     unfold expTerm
-    rw [dif_pos one_ne_zero, Nat.div_one]
+    rw [dite_eq_left one_ne_zero, Nat.div_one]
     rw [Finset.sum_eq_single (1 : DirichletCharacter ℂ 1)]
     · have hu : ∀ x : ZMod 1, IsUnit x := fun x => isUnit_of_subsingleton x
       simp only [inv_one, MulChar.one_apply (hu _)]
@@ -268,7 +268,7 @@ theorem lemDelta_pointwise {k : ℕ} (hk : 0 < k) (hsq : Squarefree k) {qq qbar 
     have hK0 : K ≠ 0 := by have := (Finset.mem_filter.mp hK).2; omega
     have : NeZero K := ⟨hK0⟩
     unfold pwTerm expTerm
-    rw [dif_pos hK0, dif_pos hK0]
+    rw [dite_eq_left hK0, dite_eq_left hK0]
     simp_rw [dsum_eq hk hsq hKk]
     simp only [← hg, ← hk', ← hm]
     split_ifs with hKk'
@@ -345,7 +345,7 @@ theorem norm_deltaKD_eq {K : ℕ} [NeZero K] {k d : ℕ} (hk : 0 < k) (hsq : Squ
     (hK : K ∣ k) (hd : d ∣ k / K) (ψ : DirichletCharacter ℂ K) :
     ‖deltaKD K k d ψ‖ = (Nat.gcd d (k / K) : ℝ) / Nat.totient k := by
   unfold deltaKD
-  rw [if_pos hd, Nat.gcd_eq_left hd]
+  rw [ite_eq_left hd, Nat.gcd_eq_left hd]
   obtain ⟨r, hr⟩ := hd
   have hK0 : 0 < K := Nat.pos_of_ne_zero (NeZero.ne K)
   have hkK : k = K * (d * r) := by rw [← hr, Nat.mul_div_cancel' hK]

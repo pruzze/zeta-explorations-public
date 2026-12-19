@@ -151,7 +151,7 @@ theorem scCb_ker_mul_H3 (θ : ℝ) (q : ℕ) (P : Polynomial ℝ) (n : ℕ) (w' 
   rw [Finset.mul_sum]
   refine Finset.sum_congr rfl fun x hx => ?_
   rw [muEEu, ArithmeticFunction.pmul_apply, ArithmeticFunction.intCoe_apply, nuEu_eAFEu_apply,
-    if_neg (by have := scCb_mem_ad_snd hx; omega)]
+    ite_eq_right (by have := scCb_mem_ad_snd hx; omega)]
   ring
 
 /-- K(1+it) ∂_γ∂_β∂_α f^{(2)}(n)|₀ is integrable in t. -/
@@ -169,11 +169,13 @@ theorem scCb_lineInt_H3 {θ : ℝ} (hθ : 0 < θ) {q : ℕ} (hq : 2 ≤ q) {P : 
     lineInt (fun w' => perronKerS4 θ (Lq q) P w' * scCb_H3 w' n) 1 = cplxAF (a2 θ P q) n := by
   have hx2 : ∀ x ∈ n.divisorsAntidiagonal, 1 ≤ x.2 := fun x hx => scCb_mem_ad_snd hx
   simp_rw [scCb_ker_mul_H3]
-  rw [ lineInt_finset_sum _ _ _ (fun x hx =>
+  rw [lineInt_finset_sum n.divisorsAntidiagonal
+    (fun x w' => scCb_G3 x.1 * ((ArithmeticFunction.moebius x.2 : ℤ) : ℂ) *
+      (perronKerS4 θ (Lq q) P w' * (x.2 : ℂ) ^ (-w'))) 1 (fun x hx =>
     (scPer_integrable_ker_mul_cpow hq hP0 (hx2 x hx)).const_mul _)]
   simp_rw [lineInt_const_mul]
   unfold cplxAF
-  rw [a2, ArithmeticFunction.neg_apply, ArithmeticFunction.mul_apply, Complex.ofReal_neg,
+  rw [a2, neg_apply, ArithmeticFunction.mul_apply, Complex.ofReal_neg,
     Complex.ofReal_sum, ← Finset.sum_neg_distrib]
   refine Finset.sum_congr rfl fun x hx => ?_
   rw [mul_assoc, ← bcoef_eq_lineInt_kerS4 hθ hq hP0 (hx2 x hx), scCb_G3_eq,

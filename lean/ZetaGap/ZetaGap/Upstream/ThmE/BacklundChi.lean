@@ -6,6 +6,7 @@ Copyright (c) 2026 Anthropic, PBC; Apache License 2.0
 See the NOTICE file at the root of this repository.
 Local modifications: module imports renamed from `Zeta23.*` to `ZetaGap.Upstream.*`;
 no other changes besides this header.
+Modified 2026-12 for Lean v4.37.0 / Mathlib b19a33d (proof-level changes only: proof repairs, renames of deprecated names, the import of ZetaGap.Prelude.RealIrreducible; no statement changed).
 -/
 /-
 Copyright (c) 2026 Anthropic, PBC. All rights reserved.
@@ -109,7 +110,7 @@ lemma im_integral_le_two_pi (hχ1 : χ ≠ 1)
     by_cases h : 0 < (w m).re
     · simp [hεdef, h]
     · have h' : (w m).re < 0 := lt_of_le_of_ne (not_lt.mp h) (hno m hm)
-      simp only [hεdef, if_neg h]; linarith
+      simp only [hεdef, ite_eq_right h]; linarith
   -- g := ε · Re w is continuous and, by the IVT, positive on all of (u,v)
   set g : ℝ → ℝ := fun x => ε * (w x).re with hgdef
   have hg : Continuous g := continuous_const.mul (Complex.continuous_re.comp hwc)

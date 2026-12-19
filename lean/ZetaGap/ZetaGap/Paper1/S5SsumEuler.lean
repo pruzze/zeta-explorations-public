@@ -351,7 +351,7 @@ theorem isMultiplicative_cpowAF_sea (c : ℂ) : (cpowAF_sea c).IsMultiplicative 
   · simp [cpowAF_sea, hm]
   by_cases hn : n = 0
   · simp [cpowAF_sea, hn]
-  simp [cpowAF_sea, hm, hn, natCast_mul_natCast_cpow]
+  simp [cpowAF_sea, hm, hn, natCast_mul_cpow]
 
 theorem Jfun_eq_mul_sea (c : ℂ) (n : ℕ) :
     Jfun c n = ((ArithmeticFunction.moebius : ArithmeticFunction ℂ) * cpowAF_sea c) n := by
@@ -378,7 +378,7 @@ theorem hterm_mul_sea (ξ η z w : ℂ) {m n : ℕ} (hmn : m.Coprime n) :
   unfold hterm_sea
   rw [Jfun_mul_sea _ hmn, Efac_mul_sea _ hmn, Efac_mul_sea _ hmn,
     ArithmeticFunction.isMultiplicative_moebius.map_mul_of_coprime hmn, Nat.cast_mul,
-    natCast_mul_natCast_cpow, natCast_mul_natCast_cpow, mul_inv, mul_inv]
+    natCast_mul_cpow, natCast_mul_cpow, mul_inv, mul_inv]
   push_cast
   ring
 
@@ -421,7 +421,7 @@ theorem hterm_prime_sea (ξ η z w : ℂ) {p : ℕ} (hp : p.Prime) :
 theorem hterm_prime_pow_sea (ξ η z w : ℂ) {p : ℕ} (hp : p.Prime) {e : ℕ} (he : 2 ≤ e) :
     hterm_sea ξ η z w (p ^ e) = 0 := by
   have hmu : ArithmeticFunction.moebius (p ^ e) = 0 := by
-    rw [ArithmeticFunction.moebius_apply_prime_pow hp (by omega), if_neg (by omega)]
+    rw [ArithmeticFunction.moebius_apply_prime_pow hp (by omega), ite_eq_right (by omega)]
   simp [hterm_sea, hmu]
 
 theorem tsum_hterm_prime_pow_sea (ξ η z w : ℂ) {p : ℕ} (hp : p.Prime) :

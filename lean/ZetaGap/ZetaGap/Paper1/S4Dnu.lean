@@ -150,7 +150,7 @@ theorem differentiableAt_F1z_of_ne_one (k' : ℕ) {l1 : ℕ} (h1 : l1 ≠ 1) {s 
     (hs : 0 < s.re) : DifferentiableAt ℂ (F1z k' l1) s := by
   have : F1z k' l1 = fun u => if l1.Prime ∧ ¬ l1 ∣ k' then
       (Real.log l1 : ℂ) / (1 - (l1 : ℂ) ^ (-u)) else 0 := by
-    funext u; unfold F1z; rw [if_neg h1]
+    funext u; unfold F1z; rw [ite_eq_right h1]
   rw [this]
   split_ifs with hp
   · exact (differentiableAt_const _).div (differentiableAt_one_sub_cpow hp.1.pos s)
@@ -233,7 +233,7 @@ theorem differentiableOn_G1z (hZ : ZetaRHBounds) (k' l1 : ℕ) :
   by_cases h1 : l1 = 1
   · have : G1z k' l1 = fun u => -((deriv zetaReg u * (u - 1) - zetaReg u) / zetaReg u) -
         (u - 1) * ∑ p ∈ k'.primeFactors, (Real.log p : ℂ) / ((p : ℂ) ^ u - 1) := by
-      funext u; unfold G1z; rw [if_pos h1]
+      funext u; unfold G1z; rw [ite_eq_left h1]
     rw [this]
     have hdz : DifferentiableAt ℂ (deriv zetaReg) s :=
       differentiable_deriv_of_entire differentiable_zetaReg s
@@ -241,7 +241,7 @@ theorem differentiableOn_G1z (hZ : ZetaRHBounds) (k' l1 : ℕ) :
       (differentiable_zetaReg s) (zetaReg_ne_zero hZ hs')).neg).sub
       ((differentiableAt_id.sub_const 1).mul (differentiableAt_sum_log_div (by linarith)))
   · have : G1z k' l1 = fun u => (u - 1) * F1z k' l1 u := by
-      funext u; unfold G1z; rw [if_neg h1]
+      funext u; unfold G1z; rw [ite_eq_right h1]
     rw [this]
     exact (differentiableAt_id.sub_const 1).mul
       (differentiableAt_F1z_of_ne_one k' h1 (by linarith))
@@ -252,7 +252,7 @@ theorem G1z_eq (hZ : ZetaRHBounds) (k' l1 : ℕ) {s : ℂ} (hs : 1 / 2 < s.re) (
   split_ifs with h1
   · subst h1
     unfold F1z
-    rw [if_pos rfl, deriv_riemannZeta_eq hs1, zetaReg_of_ne hs1]
+    rw [ite_eq_left rfl, deriv_riemannZeta_eq hs1, zetaReg_of_ne hs1]
     have hζ := hZ.riemannZeta_ne_zero hs hs1
     have hs1' : s - 1 ≠ 0 := sub_ne_zero.mpr hs1
     field_simp

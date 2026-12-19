@@ -91,8 +91,8 @@ theorem sum_nonprincipal_normSq (X : ℕ) (hq : q.Prime) (hX : X < q)
       ring
     rw [hF, h, htot]
     by_cases hnm : n = m
-    · rw [if_pos hnm, if_pos (congrArg (fun k : ℕ => (k : ZMod q)) hnm)]
-    · rw [if_neg hnm, if_neg (fun hc => hnm ((hdiag m hm n hn).mp hc))]
+    · rw [ite_eq_left hnm, ite_eq_left (congrArg (fun k : ℕ => (k : ZMod q)) hnm)]
+    · rw [ite_eq_right hnm, ite_eq_right (fun hc => hnm ((hdiag m hm n hn).mp hc))]
   -- per-character expansion of `|S_χ|²` as a finite double sum
   have hchi : ∀ χ ∈ F,
       ((‖∑ n ∈ s, a n * χ (n : ZMod q)‖ : ℝ) : ℂ) ^ 2
@@ -129,7 +129,7 @@ theorem sum_nonprincipal_normSq (X : ℕ) (hq : q.Prime) (hX : X < q)
         split_ifs <;> ring
       rw [Finset.sum_congr rfl hterm, Finset.sum_sub_distrib,
         Finset.sum_ite_eq' s m (fun n => ((q : ℂ) - 1) * (a m * conj (a n))),
-        if_pos hm, ← Finset.mul_sum]
+        ite_eq_left hm, ← Finset.mul_sum]
     rw [Finset.sum_congr rfl inner, Finset.sum_sub_distrib, ← Finset.mul_sum,
       ← Finset.sum_mul, map_sum]
   -- assemble over ℂ, then descend to ℝ

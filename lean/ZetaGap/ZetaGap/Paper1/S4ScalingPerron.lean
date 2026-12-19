@@ -97,20 +97,20 @@ theorem lineInt_perronKerS4_cpow {θ : ℝ} (hθ : 0 < θ) {q : ℕ} (hq : 2 ≤
     by_cases h1 : 1 < ylen θ q / n
     · have hle : (n : ℝ) ≤ ylen θ q := by
         rw [lt_div_iff₀ hn0, one_mul] at h1; exact h1.le
-      rw [if_pos h1, if_pos hle, hu, log_ylen hq]
+      rw [ite_eq_left h1, ite_eq_left hle, hu, log_ylen hq]
       have hf : (j.factorial : ℝ) ≠ 0 := by exact_mod_cast (Nat.factorial_pos j).ne'
       rw [← Complex.ofReal_mul]
       congr 1
       rw [div_pow]
       field_simp
-    · rw [if_neg h1]
+    · rw [ite_eq_right h1]
       by_cases hle : (n : ℝ) ≤ ylen θ q
       · have heq : ylen θ q / n = 1 := by
           rw [not_lt, div_le_one hn0] at h1
           rw [div_eq_one_iff_eq hn0.ne']; linarith
-        rw [if_pos hle, hu, heq, Real.log_one, zero_div, zero_pow hj.ne']
+        rw [ite_eq_left hle, hu, heq, Real.log_one, zero_div, zero_pow hj.ne']
         simp
-      · rw [if_neg hle]; simp
+      · rw [ite_eq_right hle]; simp
   -- the integral of the finite sum
   have hint : ∀ j ∈ Finset.range (P.natDegree + 1), Integrable (fun t : ℝ =>
       ((P.coeff j * (j.factorial : ℝ) / (θ * Lq q) ^ j : ℝ) : ℂ) *
@@ -166,7 +166,7 @@ private theorem gfeu_term_eq (a : ℕ → ℂ) (q : ℕ) (s w : ℂ) (k l : ℕ)
     have hl : (l : ℂ) ≠ 0 := by exact_mod_cast (show l ≠ 0 by omega)
     rw [show s - 1 - w = (s - 1) + (-w) by ring, Complex.cpow_add _ _ hk,
       show (-1 - w) = (-1 : ℂ) + (-w) by ring, Complex.cpow_add _ _ hl, Nat.cast_mul,
-      Complex.natCast_mul_natCast_cpow]
+      Complex.natCast_mul_cpow]
     ring
   · simp
 
@@ -263,7 +263,7 @@ private theorem norm_gCo_line (a : ℕ → ℂ) (q : ℕ) (s : ℂ) (t : ℝ) (p
     simp
   · have h0 : gCo a q s p = 0 := by
       unfold gCo
-      rw [if_neg]
+      rw [ite_eq_right]
       rintro ⟨h1, h2, -⟩
       exact hp (Nat.one_le_iff_ne_zero.2 (Nat.mul_ne_zero (by omega) (by omega)))
     simp [h0]
@@ -284,14 +284,14 @@ private theorem gCo_mul_lineInt {θ : ℝ} (hθ : 0 < θ) {q : ℕ} (hq : 2 ≤ 
   dsimp only
   by_cases h : 1 ≤ k ∧ 1 ≤ l ∧ Squarefree k ∧ Squarefree l ∧ Nat.Coprime k l
   swap
-  · rw [if_neg h, zero_mul]
+  · rw [ite_eq_right h, zero_mul]
     split_ifs with h1 h2
     · exfalso; apply h
       simp only [Finset.mem_product, Finset.mem_Icc] at h1
       exact ⟨h1.1.1, h1.2.1, h2.2⟩
     · rfl
     · rfl
-  rw [if_pos h]
+  rw [ite_eq_left h]
   obtain ⟨hk, hl, hsk, hsl, hcop⟩ := h
   have hkl : 1 ≤ k * l := Nat.one_le_iff_ne_zero.2 (Nat.mul_ne_zero (by omega) (by omega))
   have hL := lineInt_perronKerS4_cpow hθ hq hP0 hkl
@@ -301,7 +301,7 @@ private theorem gCo_mul_lineInt {θ : ℝ} (hθ : 0 < θ) {q : ℕ} (hq : 2 ≤ 
     have hlY : l ≤ ⌊ylen θ q⌋₊ := le_trans (Nat.le_mul_of_pos_left l (by omega)) hY
     have hmem : (k, l) ∈ Finset.Icc 1 ⌊ylen θ q⌋₊ ×ˢ Finset.Icc 1 ⌊ylen θ q⌋₊ := by
       simp only [Finset.mem_product, Finset.mem_Icc]; exact ⟨⟨hk, hkY⟩, hl, hlY⟩
-    rw [if_pos hmem, if_pos ⟨hY, hsk, hsl, hcop⟩, bcoef_eq_lineInt_kerS4 hθ hq hP0 hkl]
+    rw [ite_eq_left hmem, ite_eq_left ⟨hY, hsk, hsl, hcop⟩, bcoef_eq_lineInt_kerS4 hθ hq hP0 hkl]
     have hmul : ArithmeticFunction.moebius (k * l) =
         ArithmeticFunction.moebius k * ArithmeticFunction.moebius l :=
       ArithmeticFunction.isMultiplicative_moebius.map_mul_of_coprime hcop
@@ -314,7 +314,7 @@ private theorem gCo_mul_lineInt {θ : ℝ} (hθ : 0 < θ) {q : ℕ} (hq : 2 ≤ 
     push_cast
     linear_combination (-(((ArithmeticFunction.moebius l : ℤ) : ℂ) * (k : ℂ) ^ (s - 1) /
       ((Nat.totient k : ℕ) : ℂ) * (l : ℂ)⁻¹ * Dser a l (k * q) s * L)) * hsqC
-  · rw [hL, if_neg hle]
+  · rw [hL, ite_eq_right hle]
     simp only [Complex.ofReal_zero, mul_zero]
     split_ifs with h1 h2
     · exfalso; apply hle
@@ -364,7 +364,7 @@ theorem calD_Dser_eq_lineInt {θ : ℝ} (hθ : 0 < θ) {q : ℕ} (hq : q.Prime) 
     · exact (scPer_integrable_ker_mul_cpow hq2 hP0 hp).const_mul _
     · have h0 : gCo a q s p = 0 := by
         unfold gCo
-        rw [if_neg]
+        rw [ite_eq_right]
         rintro ⟨h1, h2, -⟩
         exact hp (Nat.one_le_iff_ne_zero.2 (Nat.mul_ne_zero (by omega) (by omega)))
       simp only [hhdef, h0, zero_mul]
@@ -414,12 +414,12 @@ theorem calD_Dser_eq_lineInt {θ : ℝ} (hθ : 0 < θ) {q : ℕ} (hq : q.Prime) 
       gCo a q s p * lineInt (fun w => perronKerS4 θ (Lq q) P w *
         ((p.1 * p.2 : ℕ) : ℂ) ^ (-w)) 1 = 0 := by
     rintro ⟨k, l⟩ hp
-    exact (gCo_mul_lineInt hθ hq2 hP0 a s k l).trans (if_neg hp)
+    exact (gCo_mul_lineInt hθ hq2 hP0 a s k l).trans (ite_eq_right hp)
   rw [tsum_eq_sum hS, Finset.sum_product]
   unfold calD
   refine Finset.sum_congr rfl fun k hk => Finset.sum_congr rfl fun l hl => ?_
   exact ((gCo_mul_lineInt hθ hq2 hP0 a s k l).trans
-    (if_pos (Finset.mem_product.2 ⟨hk, hl⟩))).symm
+    (ite_eq_left (Finset.mem_product.2 ⟨hk, hl⟩))).symm
 
 
 /-- (log n)^k ≤ ε^{−k} n^{εk}, from log n ≤ ε⁻¹ n^ε. -/

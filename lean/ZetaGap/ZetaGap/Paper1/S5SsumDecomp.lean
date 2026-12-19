@@ -120,7 +120,7 @@ theorem Ssum_eq_sum_Ud (θ : ℝ) (P : Polynomial ℝ) (q : ℕ) (ξ η : ℂ) :
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun k _ => ?_
     by_cases h1 : d ∣ h <;> by_cases h2 : d ∣ k <;> simp only [h1, h2, and_self, and_true,
-      and_false, if_true, if_false, mul_zero, zero_mul]
+      and_false, ite_true, ite_false, mul_zero, zero_mul]
     ring
   rw [Finset.sum_congr rfl hR]
   have hswap : ∀ h ∈ I, (∑ k ∈ I, ∑ d ∈ I,

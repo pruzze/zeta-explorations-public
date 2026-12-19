@@ -94,7 +94,7 @@ theorem sum_gcd_div_le (N : ℕ) :
       rw [Finset.mul_sum]
       refine Finset.sum_congr rfl fun k _ => ?_
       by_cases h1 : d ∣ h <;> by_cases h2 : d ∣ k <;> simp only [h1, h2, and_self, and_true,
-        and_false, if_true, if_false, mul_zero, zero_mul]
+        and_false, ite_true, ite_false, mul_zero, zero_mul]
       ring
     rw [hfac]
     have h1 := sum_dvd_inv_le (N := N) hd1

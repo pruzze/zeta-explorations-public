@@ -27,7 +27,7 @@ theorem hmaj_le_geom {h c X σ₁ : ℝ} (hh : 0 ≤ h) (hc : 0 ≤ c) (hX : 0 �
         Real.exp (-(1 / (2 * σ₁ ^ 2))) ^ k.natAbs := by
   have hσ2 : 0 < σ₁ ^ 2 := by positivity
   refine (hmaj_le hh hc hX hσ y).trans ?_
-  rw [mul_assoc (c * Real.exp _), ← Real.exp_nat_mul, ← Real.exp_add]
+  rw [mul_assoc (c * Real.exp _), ← Real.exp_natCast_mul, ← Real.exp_add]
   apply mul_le_mul_of_nonneg_left _ (by positivity)
   apply Real.exp_le_exp.mpr
   -- −y²/(4σ²) ≤ 3/(4σ²) − |k|/(2σ²): from y² ≥ 2|y| − 1 and |y| ≥ |k| − 1

@@ -14,6 +14,7 @@
   absorbs any exponential (`hmaj_mul_poly_exp_le`, WeightStrip.lean).
 -/
 import Mathlib
+import ZetaGap.Prelude.RealIrreducible
 
 open Complex
 

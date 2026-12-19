@@ -40,7 +40,7 @@ noncomputable def calD (θ : ℝ) (P : Polynomial ℝ) (q : ℕ) (D : ℕ → �
 /-- The principal character modulo kq at q is 0 (q > 1). -/
 theorem one_char_q_eq_zero {k q : ℕ} (hq : 1 < q) :
     (1 : DirichletCharacter ℂ (k * q)) (q : ZMod (k * q)) = 0 := by
-  rw [one_char_apply_nat, if_neg]
+  rw [one_char_apply_nat, ite_eq_right]
   intro h
   have := Nat.Coprime.coprime_dvd_right (Dvd.intro_left k rfl) h
   rw [Nat.coprime_self] at this
@@ -79,11 +79,11 @@ theorem main2_column_sign {σ T : ℝ} (hσ0 : 0 < σ) (hT : 0 < T) (hadm : Admi
   rw [one_char_apply_nat]
   by_cases hc : Nat.Coprime m (k * q)
   · have hmq : Nat.Coprime m q := Nat.Coprime.coprime_dvd_right (Dvd.intro_left k rfl) hc
-    rw [if_pos hc, if_pos hmq, if_pos hc, mul_one]
+    rw [ite_eq_left hc, ite_eq_left hmq, ite_eq_left hc, mul_one]
     congr 2
     push_cast
     field_simp
-  · rw [if_neg hc]
+  · rw [ite_eq_right hc]
     split_ifs <;> simp
 
 /-- **The Mellin step of prop:reduction** (lines 1148-1152): Σ_{(m,kq)=1} a(ml) W(m/kq)
@@ -121,13 +121,13 @@ theorem main2_column_eq_lineInt {σ T : ℝ} (hσ0 : 0 < σ) (hT : 0 < T) (hadm 
     by_cases hc : Nat.Coprime m (k * q)
     · have hmq : Nat.Coprime m q := Nat.Coprime.coprime_dvd_right (Dvd.intro_left k rfl) hc
       have hmk : Nat.Coprime m k := Nat.Coprime.coprime_dvd_right (Dvd.intro q rfl) hc
-      rw [if_pos hmq, if_pos hmk, if_pos hc]
+      rw [ite_eq_left hmq, ite_eq_left hmk, ite_eq_left hc]
       rcases hε' with rfl | rfl <;> norm_num
-    · rw [if_neg hc]
+    · rw [ite_eq_right hc]
       by_cases hmq : Nat.Coprime m q
       · have hmk : ¬ Nat.Coprime m k := fun h => hc (Nat.Coprime.mul_right h hmq)
-        rw [if_pos hmq, if_neg hmk, zero_mul]
-      · rw [if_neg hmq]
+        rw [ite_eq_left hmq, ite_eq_right hmk, zero_mul]
+      · rw [ite_eq_right hmq]
   have e : (fun m : ℕ => (if Nat.Coprime m (k * q) then
       a (l * m) * Wsum σ T ((m : ℝ) / ((k : ℝ) * (q : ℝ))) else 0)) =
       fun m => (if Nat.Coprime m (k * q) then
@@ -231,9 +231,10 @@ theorem MainNu_eq_lineInt {σ T : ℝ} (hσ0 : 0 < σ) (hT : 0 < T) (hadm : Admi
     congr 1
     have hfun : (fun s => Whatsum σ T s * (q : ℂ) ^ s * calD θ P q (Dser a) s) =
         fun s => ∑ k ∈ Finset.Icc 1 Y, ∑ l ∈ Finset.Icc 1 Y, g k l s := funext hpt
-    rw [hfun, lineInt_finset_sum _ _ _ hint2]
+    rw [hfun, lineInt_finset_sum (Finset.Icc 1 Y) (fun k s => ∑ l ∈ Finset.Icc 1 Y, g k l s)
+      (3 / 2) hint2]
     refine Finset.sum_congr rfl fun k hk => ?_
-    rw [lineInt_finset_sum _ _ _ (hint k hk)]
+    rw [lineInt_finset_sum (Finset.Icc 1 Y) (g k) (3 / 2) (hint k hk)]
     refine Finset.sum_congr rfl fun l hl => ?_
     have hk0 : 0 < k := (Finset.mem_Icc.mp hk).1
     have hl0 : 0 < l := (Finset.mem_Icc.mp hl).1

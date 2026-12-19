@@ -48,7 +48,7 @@ theorem bcoef_one_M7 {θ : ℝ} (hθ : 0 < θ) {P : Polynomial ℝ} (hP1 : P.eva
     rw [Real.log_rpow (by linarith)]
     exact mul_ne_zero hθ.ne' (Real.log_pos hq1).ne'
   unfold bcoef
-  rw [if_pos (by exact_mod_cast hy1)]
+  rw [ite_eq_left (by exact_mod_cast hy1)]
   simp [div_self hlog, hP1]
 
 /-! ## Summability of the coefficients -/
@@ -158,7 +158,7 @@ theorem paritySumM7_one (hq : q.Prime) (hq3 : 3 ≤ q) {κ : ℕ} (hκ : κ ≤ 
     have := Nat.le_of_dvd (by norm_num) hd
     omega
   have hmod : (1 : ℕ) ≡ 1 [MOD q] := Nat.ModEq.refl 1
-  rw [if_pos hmod, if_neg hnd] at h
+  rw [ite_eq_left hmod, ite_eq_right hnd] at h
   have e : ∀ χ : DirichletCharacter ℂ q,
       χ ((1 : ℕ) : ZMod q) * χ⁻¹ ((1 : ℕ) : ZMod q) = χ ((1 : ℕ) : ZMod q) := by
     intro χ; simp
@@ -372,7 +372,7 @@ theorem sum_lineInt_ell_sq_M7 (hq : q.Prime) (hq3 : 3 ≤ q) {σ T : ℝ} (hσ :
     refine Finset.sum_congr rfl fun χ _ => ?_
     simp
   rw [hpar 0 (by norm_num), hpar 1 le_rfl, paritySumM7_one hq hq3 (by norm_num),
-    paritySumM7_one hq hq3 le_rfl, if_pos rfl, if_neg one_ne_zero, sub_zero]
+    paritySumM7_one hq hq3 le_rfl, ite_eq_left rfl, ite_eq_right one_ne_zero, sub_zero]
 
 theorem mw_nonneg_M7 {σ T : ℝ} (hσ : 0 < σ) (hT : 0 < T) : 0 ≤ mw σ T := by
   unfold mw

@@ -10,6 +10,7 @@ polynomial `psi`-decay envelope in Taper/Decay.lean and Taper/Fourier.lean)
 replaced by `import ZetaGap.Upstream.Taper.Params` — the decay envelope is
 deliberately NOT vendored (see the note in ZetaGap/Upstream.lean); no other
 changes besides this header.
+Modified 2026-12 for Lean v4.37.0 / Mathlib b19a33d (proof-level changes only: proof repairs, renames of deprecated names, the import of ZetaGap.Prelude.RealIrreducible; no statement changed).
 -/
 /-
 Copyright (c) 2026 Anthropic, PBC. All rights reserved.
@@ -51,13 +52,13 @@ lemma GevreyProfile.iteratedDeriv_eq_zero (hϱ : GevreyProfile s A B ϱ) {i : �
     have hev : ϱ =ᶠ[𝓝 y] (fun _ => (0:ℝ)) :=
       Filter.eventually_of_mem (Iio_mem_nhds hy) (fun z hz => hϱ.taper.eq_zero z (le_of_lt hz))
     show iteratedDeriv i ϱ y = 0
-    rw [hev.iteratedDeriv_eq i, iteratedDeriv_const, if_neg hi0]
+    rw [hev.iteratedDeriv_eq i, iteratedDeriv_const, ite_eq_right hi0]
   have h2 : Set.Ioi (1:ℝ) ⊆ {y | iteratedDeriv i ϱ y = 0} := by
     intro y hy
     have hev : ϱ =ᶠ[𝓝 y] (fun _ => (1:ℝ)) :=
       Filter.eventually_of_mem (Ioi_mem_nhds hy) (fun z hz => hϱ.taper.eq_one z (le_of_lt hz))
     show iteratedDeriv i ϱ y = 0
-    rw [hev.iteratedDeriv_eq i, iteratedDeriv_const, if_neg hi0]
+    rw [hev.iteratedDeriv_eq i, iteratedDeriv_const, ite_eq_right hi0]
   -- hence on their closures
   have h1' : Set.Iic (0:ℝ) ⊆ {y | iteratedDeriv i ϱ y = 0} := by
     rw [← closure_Iio]; exact hcl.closure_subset_iff.mpr h1
@@ -83,7 +84,7 @@ lemma iteratedDeriv_ofReal_comp {f : ℝ → ℝ} (hf : ContDiff ℝ ((⊤ : ℕ
   | zero => simp
   | succ k ih =>
     rw [iteratedDeriv_succ, ih, iteratedDeriv_succ]
-    exact deriv_ofReal_comp (hf.differentiable_iteratedDeriv k (WithTop.coe_lt_coe.mpr (ENat.coe_lt_top k)))
+    exact deriv_ofReal_comp (hf.differentiable_iteratedDeriv k (WithTop.coe_lt_coe.mpr (ENat.natCast_lt_top k)))
 
 section Ramps
 variable {L w : ℝ}

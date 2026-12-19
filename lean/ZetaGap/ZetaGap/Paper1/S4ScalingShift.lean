@@ -254,9 +254,11 @@ private lemma scSh_rect_swap {c : ℂ} {R : ℝ} (hR : 0 < R) {F : ℂ → ℂ}
   rw [h1.1, h2.1, h3.1, h4.1]
   simp only [sub_mul, add_mul, mul_assoc]
   have i3 : CircleIntegrable (fun ζ => I *
-      ((∫ (y : ℝ) in z.im..w.im, (ζ - (↑w.re + ↑y * I))⁻¹) * F ζ)) c R := h3.2.const_fun_smul
+      ((∫ (y : ℝ) in z.im..w.im, (ζ - (↑w.re + ↑y * I))⁻¹) * F ζ)) c R := by
+    simpa only [smul_eq_mul] using h3.2.const_fun_smul (a := I)
   have i4 : CircleIntegrable (fun ζ => I *
-      ((∫ (y : ℝ) in z.im..w.im, (ζ - (↑z.re + ↑y * I))⁻¹) * F ζ)) c R := h4.2.const_fun_smul
+      ((∫ (y : ℝ) in z.im..w.im, (ζ - (↑z.re + ↑y * I))⁻¹) * F ζ)) c R := by
+    simpa only [smul_eq_mul] using h4.2.const_fun_smul (a := I)
   rw [circleIntegral.integral_sub ((h1.2.fun_sub h2.2).fun_add i3) i4,
     circleIntegral.integral_add (h1.2.fun_sub h2.2) i3,
     circleIntegral.integral_sub h1.2 h2.2, circleIntegral.integral_const_mul,
@@ -340,7 +342,7 @@ theorem rectangleIntegral_eq_circleIntegral_annulusSc {F : ℂ → ℂ} {z w c :
       have hev : G =ᶠ[𝓝 s] fun t => (2 * Real.pi * I)⁻¹ * Kin t := by
         filter_upwards [(isOpen_lt (continuous_id.sub continuous_const).norm
           continuous_const).mem_nhds (show ‖s - c‖ < R₂ by linarith)] with t ht
-        simp only [hG, if_pos (show ‖t - c‖ < R₂ from ht)]
+        simp only [hG, ite_eq_left (show ‖t - c‖ < R₂ from ht)]
       exact ((scSh_cauchyTransform_differentiableAt hR₂ hsph2
         (by linarith : ‖s - c‖ ≠ R₂)).const_mul _).congr_of_eventuallyEq hev
   have hborder : EqOn F (G + fun s => (-(2 * Real.pi * I)⁻¹) • Kout s) (RectangleBorder z w) := by

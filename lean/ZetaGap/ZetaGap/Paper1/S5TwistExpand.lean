@@ -31,7 +31,7 @@ theorem kappa_eq_of_parity {κ : ℕ} (hκ : κ ≤ 1) {χ : DirichletCharacter 
   interval_cases κ
   · simp only [pow_zero] at h; simp [h]
   · simp only [pow_one] at h
-    rw [h, if_neg (by norm_num)]
+    rw [h, ite_eq_right (by norm_num)]
 
 /-- M(1/2+it,χ)M(1/2−it,χ̄) = Σ_{h,k≤y} b(h)b(k)h^{−1/2−it}k^{−1/2+it}χ(h)χ̄(k) (line 1663). -/
 theorem M_mul_M_eq (θ : ℝ) (P : Polynomial ℝ) (χ : DirichletCharacter ℂ q) (t : ℝ) :
@@ -51,8 +51,8 @@ theorem sum_char_eq_orthCoef (hq : q.Prime) {κ : ℕ} (hκ : κ ≤ 1) (a b : �
       orthCoef q κ a b := by
   unfold orthCoef
   by_cases hab : Nat.Coprime (a * b) q
-  · rw [if_pos hab]; exact orth_nat hq hκ hab
-  · rw [if_neg hab]
+  · rw [ite_eq_left hab]; exact orth_nat hq hκ hab
+  · rw [ite_eq_right hab]
     have hq1 := hq.one_lt
     have hdvd : q ∣ a * b := by
       by_contra hn
@@ -134,7 +134,7 @@ theorem norm_orthCoef_le (hq : 1 ≤ q) (κ a b : ℕ) : ‖orthCoef q κ a b‖
     simp
   unfold orthCoef
   by_cases h : Nat.Coprime (a * b) q
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     calc ‖((q : ℂ) - 1) / 2 * ((if a ≡ b [MOD q] then 1 else 0) +
           (-1) ^ κ * (if q ∣ a + b then 1 else 0)) - (if κ = 0 then 1 else 0)‖
         ≤ ‖((q : ℂ) - 1) / 2‖ * (‖(if a ≡ b [MOD q] then (1 : ℂ) else 0)‖ +
@@ -153,7 +153,7 @@ theorem norm_orthCoef_le (hq : 1 ≤ q) (κ a b : ℕ) : ‖orthCoef q κ a b‖
           have : 0 ≤ ((q : ℝ) - 1) / 2 := by linarith
           gcongr
       _ = q := by ring
-  · rw [if_neg h, norm_zero]; positivity
+  · rw [ite_eq_right h, norm_zero]; positivity
 
 omit [NeZero q] in
 /-- The split of the coefficient (lines 1670, 1687): for h ≥ 1 prime to q,
@@ -175,15 +175,15 @@ theorem twTerm_mul_orthCoef_eq (θ : ℝ) (P : Polynomial ℝ) (hq : q.Prime) (�
   by_cases he : p.1 * h = p.2 * k
   · by_cases hd : q ∣ p.1
     · have : ¬ (p.1 * h = p.2 * k ∧ ¬ q ∣ p.1 * h) := fun hh => hh.2 (hiff.mpr hd)
-      rw [if_pos he, if_pos ⟨he, hd⟩, if_neg this]
+      rw [ite_eq_left he, ite_eq_left ⟨he, hd⟩, ite_eq_right this]
       ring
     · have : p.1 * h = p.2 * k ∧ ¬ q ∣ p.1 * h := ⟨he, fun hh => hd (hiff.mp hh)⟩
       have hn : ¬ (p.1 * h = p.2 * k ∧ q ∣ p.1) := fun hh => hd hh.2
-      rw [if_pos he, if_neg hn, if_pos this]
+      rw [ite_eq_left he, ite_eq_right hn, ite_eq_left this]
       ring
   · have h1 : ¬ (p.1 * h = p.2 * k ∧ q ∣ p.1) := fun hh => he hh.1
     have h2 : ¬ (p.1 * h = p.2 * k ∧ ¬ q ∣ p.1 * h) := fun hh => he hh.1
-    rw [if_neg he, if_neg h1, if_neg h2]
+    rw [ite_eq_right he, ite_eq_right h1, ite_eq_right h2]
     ring
 
 /-- **The diagonal and the rest** (lines 1670-1705): for q prime with ⌊y⌋ < q, κ ≤ 1 and

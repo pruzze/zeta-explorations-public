@@ -278,7 +278,7 @@ theorem norm_Gamma_le_decay {a : ℝ} (ha : 0 < a) (ha' : a ≤ 3 / 2) (u : ℝ)
   have hsq2 : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
   have hsqπ2 : Real.sqrt Real.pi ^ 2 = Real.pi := Real.sq_sqrt Real.pi_pos.le
   have hexp2 : Real.exp (-(Real.pi * |u|) / 2) ^ 2 = Real.exp (-(Real.pi * |u|)) := by
-    rw [← Real.exp_nat_mul]; congr 1; push_cast; ring
+    rw [← Real.exp_natCast_mul]; congr 1; push_cast; ring
   have hpoly : 1 / 4 + u ^ 2 ≤ (1 + 2 * |u|) ^ 2 / 4 := by
     have : u ^ 2 = |u| ^ 2 := (sq_abs u).symm
     nlinarith [abs_nonneg u]
@@ -403,7 +403,7 @@ theorem norm_Gamma_half_mul_phase_sq_le {ε : ℝ} (hε : |ε| = 1) (τ : ℝ) :
   have him : (1 / 2 + (τ : ℂ) * I).im = τ := by simp
   rw [him]
   have hexp : Real.exp (-(ε * Real.pi * τ) / 2) ^ 2 = Real.exp ((-ε) * Real.pi * τ) := by
-    rw [← Real.exp_nat_mul]; congr 1; push_cast; ring
+    rw [← Real.exp_natCast_mul]; congr 1; push_cast; ring
   rw [hexp]
   exact norm_Gamma_half_sq_mul_exp_le τ (-ε) (by rw [abs_neg, hε])
 

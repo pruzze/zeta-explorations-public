@@ -7,6 +7,7 @@ Apache License 2.0 (http://www.apache.org/licenses/LICENSE-2.0).
 See the NOTICE file at the root of this repository.
 Local modifications: module imports renamed from `Zeta23.*` to `ZetaGap.Upstream.*`;
 no other changes besides this header.
+Modified 2026-12 for Lean v4.37.0 / Mathlib b19a33d: proof repairs, renames of deprecated names, the import of ZetaGap.Prelude.RealIrreducible; DifferentiableAt.ofReal_comp made private (name clash with Tau Ceti's generalisation, imported via leanprover-community/riemann-hypothesis). No statement changed.
 -/
 /-
 Ported from https://github.com/AlexKontorovich/PrimeNumberTheoremAnd
@@ -28,6 +29,7 @@ Authors: Michael Stoll
 -/
 import Mathlib.Analysis.Complex.RealDeriv
 import Mathlib.Analysis.InnerProductSpace.Basic
+import ZetaGap.Prelude.RealIrreducible
 
 /-!
 ### Auxiliary lemmas
@@ -59,7 +61,10 @@ lemma Differentiable.comp_ofReal {e : ℂ → ℂ} (h : Differentiable ℂ e) :
     Differentiable ℝ (fun x : ℝ ↦ e x) :=
   fun _ ↦ h.differentiableAt.comp_ofReal
 
-lemma DifferentiableAt.ofReal_comp {z : ℝ} {f : ℝ → ℝ} (hf : DifferentiableAt ℝ f z) :
+-- `private` since 2026-12-19: Tau Ceti (TauCeti.Analysis.Calculus.FDeriv.OfReal, imported via
+-- leanprover-community/riemann-hypothesis) declares a generalisation under the same name, and the
+-- two cannot be imported together. Statement and proof unchanged; used only in this file.
+private lemma DifferentiableAt.ofReal_comp {z : ℝ} {f : ℝ → ℝ} (hf : DifferentiableAt ℝ f z) :
     DifferentiableAt ℝ (fun (y : ℝ) ↦ (f y : ℂ)) z :=
   hf.hasDerivAt.ofReal_comp.differentiableAt
 

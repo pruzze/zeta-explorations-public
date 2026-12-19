@@ -598,7 +598,7 @@ theorem Wout_main_bound {σ T : ℝ} (hσ0 : 0 < σ) (hσ1 : σ ≤ 1 / 4) (hT :
       have h2 : Real.exp (-4) ≤ 1 / 16 := by
         rw [Real.exp_neg, inv_le_comm₀ (Real.exp_pos _) (by norm_num)]
         norm_num
-        have h4 : Real.exp 4 = Real.exp 1 ^ 4 := by rw [← Real.exp_nat_mul]; norm_num
+        have h4 : Real.exp 4 = Real.exp 1 ^ 4 := by rw [← Real.exp_natCast_mul]; norm_num
         rw [h4]
         have := Real.exp_one_gt_d9
         have h2e : (2 : ℝ) ≤ Real.exp 1 := by linarith

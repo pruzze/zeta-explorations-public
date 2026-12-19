@@ -106,10 +106,10 @@ theorem sum_cKN_mul (hq : q.Prime) (θ : ℝ) (P : Polynomial ℝ) (a : ℕ → 
   rw [Finset.sum_congr rfl fun χ _ => h χ, ← Finset.mul_sum, Finset.sum_add_distrib,
     ← Finset.sum_mul, ← Finset.sum_mul]
   by_cases hn : (n : ZMod q) = 0
-  · rw [if_pos hn]
+  · rw [ite_eq_left hn]
     have h0 := sum_gaussSum_mul_zero hq (k : ZMod q)
     rw [hn, h0.1, h0.2]; ring
-  · rw [if_neg hn, sum_gaussSum_mul hq hn hk, sum_gaussSum_mul_neg hq hn hk]
+  · rw [ite_eq_right hn, sum_gaussSum_mul hq hn hk, sum_gaussSum_mul_neg hq hn hk]
 
 /-! ## Summability of the columns -/
 
@@ -298,7 +298,7 @@ theorem exact_formula {σ T : ℝ} (hσ0 : 0 < σ) (hσ1 : σ ≤ 1) (hT : 0 < T
     · have hnc : ¬ Nat.Coprime n q := by rw [coprime_iff_natCast_ne_zero hq]; exact not_not.mpr hn
       simp [hn, hnc]
     · have hnc : Nat.Coprime n q := (coprime_iff_natCast_ne_zero hq n).mpr hn
-      rw [if_neg hn, if_pos hnc, if_pos hnc]
+      rw [ite_eq_right hn, ite_eq_left hnc, ite_eq_left hnc]
       exact term_identity hq θ P a σ T hk1 hkq hkcop (hqb k hk) hn
   simp_rw [hpt]
   have hW := summable_W_column hσ0 hσ1 hT hq ha hk1 (fun n => -((n : ℝ) * (qb k : ℝ)) / k)

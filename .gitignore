@@ -55,3 +55,6 @@ latex/*.log
 #   the documented run order assumes they exist. Low-stakes either way.
 
 # (Experiment 5.4 seal lifted 17/8 after the blind comparison)
+
+# Claude Code worktrees (agent checkouts)
+.claude/worktrees/

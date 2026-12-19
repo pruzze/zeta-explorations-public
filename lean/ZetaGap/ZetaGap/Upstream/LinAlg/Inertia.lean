@@ -6,6 +6,7 @@ Copyright (c) 2026 Anthropic, PBC; Apache License 2.0
 See the NOTICE file at the root of this repository.
 Local modifications: module imports renamed from `Zeta23.*` to `ZetaGap.Upstream.*`;
 no other changes besides this header.
+Modified 2026-12 for Lean v4.37.0 / Mathlib b19a33d (proof-level changes only: proof repairs, renames of deprecated names, the import of ZetaGap.Prelude.RealIrreducible; no statement changed).
 -/
 /-
 Copyright (c) 2026 Anthropic, PBC. All rights reserved.
@@ -133,10 +134,11 @@ theorem posIndex_add_le {Q₁ Q₂ : Matrix m m 𝕜}
     _ ≤ Module.finrank 𝕜 (LinearMap.range L) := by
         apply Submodule.finrank_mono
         rintro y ⟨⟨x, hxV⟩, rfl⟩; exact ⟨x, rfl⟩
-    _ = P.rank := rfl
+    _ = P.rank := Matrix.finrank_range_mulVecLin _
     _ ≤ (hermPosPart hQ₁).rank + (hermPosPart hQ₂).rank := by
         -- `rank(A+B) ≤ rank A + rank B` via `range(A+B) ⊆ range A ⊔ range B`.
-        unfold Matrix.rank
+        rw [← Matrix.finrank_range_mulVecLin, ← Matrix.finrank_range_mulVecLin,
+          ← Matrix.finrank_range_mulVecLin]
         refine le_trans (Submodule.finrank_mono ?_)
           (Submodule.finrank_add_le_finrank_add_finrank _ _)
         rintro _ ⟨x, rfl⟩

@@ -163,10 +163,10 @@ theorem twShift_conv {K : ℕ} (ψ : DirichletCharacter ℂ K) (g : ℕ) {d : �
     have h2 : Nat.Coprime y.2 g := Nat.Coprime.coprime_dvd_left ⟨y.1, by rw [← hy']; ring⟩ hmg
     have hψ : ψ (m : ZMod K) = ψ (y.1 : ZMod K) * ψ (y.2 : ZMod K) := by
       rw [← map_mul, ← Nat.cast_mul, hy']
-    rw [if_pos h1, hψ]
+    rw [ite_eq_left h1, hψ]
     by_cases h3 : Nat.Coprime y.2 x.1
-    · rw [if_pos h3, if_pos (Nat.Coprime.mul_right h2 h3)]; ring
-    · rw [if_neg h3, if_neg (fun h => h3 (Nat.coprime_mul_iff_right.mp h).2)]; ring
+    · rw [ite_eq_left h3, ite_eq_left (Nat.Coprime.mul_right h2 h3)]; ring
+    · rw [ite_eq_right h3, ite_eq_right (fun h => h3 (Nat.coprime_mul_iff_right.mp h).2)]; ring
   · symm
     unfold twShift
     refine Finset.sum_eq_zero fun x _ => Finset.sum_eq_zero fun y hy => ?_
@@ -175,8 +175,8 @@ theorem twShift_conv {K : ℕ} (ψ : DirichletCharacter ℂ K) (g : ℕ) {d : �
     · have h2 : ¬ Nat.Coprime y.2 (g * x.1) := by
         intro h2
         exact hmg (hy' ▸ Nat.Coprime.mul_left h1 (Nat.coprime_mul_iff_right.mp h2).1)
-      rw [if_neg h2, mul_zero]
-    · rw [if_neg h1, zero_mul]
+      rw [ite_eq_right h2, mul_zero]
+    · rw [ite_eq_right h1, zero_mul]
 
 theorem twShift_neg {K : ℕ} (ψ : DirichletCharacter ℂ K) (g d : ℕ) (f : ℕ → ℂ) :
     twShift ψ g d (-f) = -twShift ψ g d f := by
@@ -195,7 +195,7 @@ theorem LSeriesSummable_twShift {K : ℕ} (ψ : DirichletCharacter ℂ K) (g : �
   rcases Nat.eq_zero_or_pos m with rfl | hm
   · simp
   have hmR : (0 : ℝ) < m := by exact_mod_cast hm
-  rw [if_neg hm.ne', if_neg (Nat.mul_pos hm hd).ne']
+  rw [ite_eq_right hm.ne', ite_eq_right (Nat.mul_pos hm hd).ne']
   have hmσ : 0 < (m : ℝ) ^ s.re := Real.rpow_pos_of_pos hmR _
   have hdσ : 0 < (d : ℝ) ^ s.re := Real.rpow_pos_of_pos hdR _
   have e : ((m * d : ℕ) : ℝ) ^ s.re = (m : ℝ) ^ s.re * (d : ℝ) ^ s.re := by
@@ -232,8 +232,8 @@ theorem Apsi_eq_LSeries (a : ℕ → ℂ) {K : ℕ} (ψ : DirichletCharacter ℂ
   refine tsum_congr fun m => ?_
   rcases eq_or_ne m 0 with rfl | hm
   · simp
-  · rw [term_of_ne_zero hm, if_neg hm]
-    simp only [twShift, if_pos (Nat.coprime_one_right m)]
+  · rw [term_of_ne_zero hm, ite_eq_right hm]
+    simp only [twShift, ite_eq_left (Nat.coprime_one_right m)]
     rw [Complex.cpow_neg, div_eq_mul_inv, mul_comm d m]; ring
 
 /-- The terms of F₁(s;d₁) are the terms of the L-series of m ↦ ψ(m)Λ(md₁). -/
@@ -244,7 +244,7 @@ theorem F1ser_term_eq {K : ℕ} (ψ : DirichletCharacter ℂ K) (d1 : ℕ) (s : 
   rcases eq_or_ne m 0 with rfl | hm
   · simp
   · rw [term_of_ne_zero hm]
-    simp only [twShift, if_pos (Nat.coprime_one_right m), cplxAF]
+    simp only [twShift, ite_eq_left (Nat.coprime_one_right m), cplxAF]
     rw [Complex.cpow_neg, div_eq_mul_inv]; ring
 
 theorem F1ser_eq_LSeries {K : ℕ} (ψ : DirichletCharacter ℂ K) (d1 : ℕ) (s : ℂ) :
@@ -281,7 +281,7 @@ theorem bArith_mul_eq_zero (θ : ℝ) (P : Polynomial ℝ) (q : ℕ) {e m : ℕ}
   have h1 : ylen θ q / e < m := (Nat.floor_lt (div_nonneg (ylen_nonneg θ q) heR.le)).mp hm
   have h2 : ylen θ q < ((m * e : ℕ) : ℝ) := by
     rw [Nat.cast_mul]; exact (div_lt_iff₀ heR).mp h1
-  rw [bArith_apply, bcoef, if_neg (not_le.mpr h2)]
+  rw [bArith_apply, bcoef, ite_eq_right (not_le.mpr h2)]
 
 /-- B(s,ψ,d,e) = Σ_{(m,d)=1} b(me)ψ(m)m^{−s} over all m ≥ 1 (line 957), as an L-series. -/
 theorem Bsum_eq_LSeries (θ : ℝ) (P : Polynomial ℝ) (q : ℕ) {K : ℕ}
@@ -293,7 +293,7 @@ theorem Bsum_eq_LSeries (θ : ℝ) (P : Polynomial ℝ) (q : ℕ) {K : ℕ}
     rw [Finset.mem_filter, Finset.mem_Icc] at hm
     have hm0 : m ≠ 0 := by omega
     rw [term_of_ne_zero hm0]
-    simp only [twShift, if_pos hm.2, cplxAF, bArith_apply, bcoef_eq_bY]
+    simp only [twShift, ite_eq_left hm.2, cplxAF, bArith_apply, bcoef_eq_bY]
     rw [Complex.cpow_neg, div_eq_mul_inv]; ring
   · intro m hm
     rw [Finset.mem_filter, Finset.mem_Icc] at hm
@@ -407,7 +407,7 @@ theorem F1ser_one {K : ℕ} [NeZero K] (ψ : DirichletCharacter ℂ K) {s : ℂ}
 theorem natCast_pow_cpow (p j : ℕ) (s : ℂ) : (((p ^ j : ℕ) : ℂ)) ^ s = ((p : ℂ) ^ s) ^ j := by
   induction j with
   | zero => simp
-  | succ j ih => rw [pow_succ, Nat.cast_mul, Complex.natCast_mul_natCast_cpow, ih, pow_succ]
+  | succ j ih => rw [pow_succ, Nat.cast_mul, Complex.natCast_mul_cpow, ih, pow_succ]
 
 /-- **F₁(s;p^a) = log p/(1 − ψ(p)p^{−s})** for a ≥ 1 and Re s > 1 (line 1017): Λ(mp^a) ≠ 0 only
     for m = p^j, where it is log p, and the geometric series converges. -/
@@ -488,7 +488,7 @@ theorem changeLevel_apply_nat {K : ℕ} (ψ : DirichletCharacter ℂ K) (g : ℕ
       if Nat.Coprime m g then ψ (m : ZMod K) else 0 := by
   by_cases hc : Nat.Coprime m (K * g)
   · have hcg : Nat.Coprime m g := Nat.Coprime.coprime_dvd_right (Dvd.intro_left K rfl) hc
-    rw [if_pos hcg]
+    rw [ite_eq_left hcg]
     have := changeLevel_eq_cast_of_dvd' ψ (Dvd.intro g rfl : K ∣ K * g) (a := (m : ℤ))
       (Nat.isCoprime_iff_coprime.mpr hc)
     simpa using this

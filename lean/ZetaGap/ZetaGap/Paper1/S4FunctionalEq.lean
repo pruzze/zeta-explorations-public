@@ -206,7 +206,7 @@ theorem Xbar_eq_gauss (χ : DirichletCharacter ℂ q) {s : ℂ} (hs : 0 < s.re) 
   rw [mul_div_assoc, rootNumber_inv_mul_qpow]
   unfold kappa
   by_cases h : χ (-1) = 1
-  · simp only [h, if_true, pow_zero, div_one, Nat.cast_zero, add_zero]
+  · simp only [h, ite_true, pow_zero, div_one, Nat.cast_zero, add_zero]
     rw [Gammaℝ_div_Gammaℝ_one_sub hs]
     have hcos := Complex.two_cos (Real.pi * s / 2)
     rw [show -(Real.pi * s / 2) * I = -(Real.pi * I * s) / 2 by ring,
@@ -214,7 +214,7 @@ theorem Xbar_eq_gauss (χ : DirichletCharacter ℂ q) {s : ℂ} (hs : 0 < s.re) 
     have hcos' : Complex.exp (-(Real.pi * I * s) / 2) + Complex.exp (Real.pi * I * s / 2) =
         2 * Complex.cos (Real.pi * s / 2) := by rw [hcos]; ring
     rw [one_mul, hcos']; ring
-  · simp only [h, if_false, pow_one, Nat.cast_one]
+  · simp only [h, ite_false, pow_one, Nat.cast_one]
     rw [show (1 : ℂ) - s + 1 = 2 - s by ring, Gammaℝ_add_one_div_Gammaℝ_two_sub hs]
     have hodd : χ (-1) = -1 := by
       rcases χ.even_or_odd with he | ho

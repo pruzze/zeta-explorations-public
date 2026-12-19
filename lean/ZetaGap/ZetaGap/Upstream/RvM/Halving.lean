@@ -6,6 +6,7 @@ Copyright (c) 2026 Anthropic, PBC; Apache License 2.0
 See the NOTICE file at the root of this repository.
 Local modifications: module imports renamed from `Zeta23.*` to `ZetaGap.Upstream.*`;
 no other changes besides this header.
+Modified 2026-12 for Lean v4.37.0 / Mathlib b19a33d (proof-level changes only: proof repairs, renames of deprecated names, the import of ZetaGap.Prelude.RealIrreducible; no statement changed).
 -/
 /-
 Copyright (c) 2026 Anthropic, PBC. All rights reserved.
@@ -58,7 +59,7 @@ theorem N_le_two_mul_half :
   have hB : B.Finite := hW.subset inter_subset_left
   have hWAB : Z.window T₁ T₂ = A ∪ B := by
     ext ρ
-    simp only [hAdef, hBdef, mem_union, mem_inter_iff, mem_setOf_eq]
+    simp only [hAdef, hBdef, mem_union, mem_inter_iff, mem_ofPred_eq]
     constructor
     · intro h
       rcases lt_or_ge ρ.re (1 / 2) with h' | h'
@@ -68,7 +69,7 @@ theorem N_le_two_mul_half :
   have hdisj : Disjoint A B := by
     rw [Set.disjoint_left]
     rintro ρ ⟨_, h1⟩ ⟨_, h2⟩
-    simp only [mem_setOf_eq] at h1 h2
+    simp only [mem_ofPred_eq] at h1 h2
     linarith
   have hN : Z.N T₁ T₂ = ∑ᶠ ρ ∈ A, Z.mult ρ + ∑ᶠ ρ ∈ B, Z.mult ρ := by
     unfold ZeroConfig.N
@@ -76,7 +77,7 @@ theorem N_le_two_mul_half :
   have himage : reflect '' A ⊆ B := by
     rintro _ ⟨ρ, ⟨hρW, hlt⟩, rfl⟩
     refine ⟨Z.reflect_mem_window T₁ T₂ hρW, ?_⟩
-    simp only [mem_setOf_eq, reflect_re] at hlt ⊢
+    simp only [mem_ofPred_eq, reflect_re] at hlt ⊢
     linarith
   have hAB : ∑ᶠ ρ ∈ A, Z.mult ρ ≤ ∑ᶠ ρ ∈ B, Z.mult ρ := by
     calc ∑ᶠ ρ ∈ A, Z.mult ρ = ∑ᶠ ρ ∈ A, Z.mult (reflect ρ) :=

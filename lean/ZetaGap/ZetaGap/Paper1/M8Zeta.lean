@@ -239,7 +239,9 @@ def compactRegion_M8 (ε : ℝ) : Set ℂ :=
 omit hRH in
 theorem isCompact_compactRegion_M8 {ε : ℝ} (hε : 0 ≤ ε) : IsCompact (compactRegion_M8 ε) := by
   apply Metric.isCompact_of_isClosed_isBounded
-  · apply IsClosed.inter (isClosed_le continuous_const Complex.continuous_re)
+  · unfold compactRegion_M8
+    simp only [Set.ofPred_and]
+    apply IsClosed.inter (isClosed_le continuous_const Complex.continuous_re)
     apply IsClosed.inter (isClosed_le Complex.continuous_re continuous_const)
     apply IsClosed.inter (isClosed_le (continuous_abs.comp Complex.continuous_im) continuous_const)
     exact isClosed_le continuous_const (continuous_norm.comp (continuous_id.sub continuous_const))
@@ -329,7 +331,8 @@ theorem inv_bounded_low_M8 {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 16) :
   set Kl : Set ℂ := {z | 1 / 2 + ε ≤ z.re ∧ z.re ≤ 5 / 4 ∧ |z.im| ≤ 2} with hKl
   have hK : IsCompact Kl := by
     apply Metric.isCompact_of_isClosed_isBounded
-    · apply IsClosed.inter (isClosed_le continuous_const Complex.continuous_re)
+    · rw [hKl, Set.ofPred_and, Set.ofPred_and]
+      apply IsClosed.inter (isClosed_le continuous_const Complex.continuous_re)
       apply IsClosed.inter (isClosed_le Complex.continuous_re continuous_const)
       exact isClosed_le (continuous_abs.comp Complex.continuous_im) continuous_const
     · refine (Metric.isBounded_closedBall (x := (0 : ℂ)) (r := 4)).subset ?_

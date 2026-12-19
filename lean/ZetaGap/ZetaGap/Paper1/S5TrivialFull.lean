@@ -134,7 +134,7 @@ theorem lemTrivial_bounded_q_trf (θ : ℝ) (P : Polynomial ℝ) {q : ℕ} [NeZe
   have hMc : ∀ χ : DirichletCharacter ℂ q, Continuous (fun t : ℝ => M θ P q χ (1 / 2 + t * I)) := by
     intro χ
     unfold M
-    refine continuous_finset_sum _ fun n hn => ?_
+    refine continuous_finsetSum _ fun n hn => ?_
     have hn0 : (n : ℂ) ≠ 0 := by
       have := (Finset.mem_Icc.mp hn).1
       exact_mod_cast (show n ≠ 0 by omega)
@@ -143,7 +143,7 @@ theorem lemTrivial_bounded_q_trf (θ : ℝ) (P : Polynomial ℝ) {q : ℕ} [NeZe
       (∑ χ ∈ nonprincipal q, ‖LFunction χ (1 / 2 + t * I) * M θ P q χ (1 / 2 + t * I)‖ ^ 2) +
       ∑ χ ∈ nonprincipal q,
           ‖deriv (LFunction χ) (1 / 2 + t * I) * M θ P q χ (1 / 2 + t * I)‖ ^ 2) := by
-    refine (continuous_finset_sum _ fun χ hχ => ?_).add (continuous_finset_sum _ fun χ hχ => ?_)
+    refine (continuous_finsetSum _ fun χ hχ => ?_).add (continuous_finsetSum _ fun χ hχ => ?_)
     · exact ((((differentiable_LFunction (hmem χ hχ)).continuous.comp hline).mul
         (hMc χ)).norm).pow 2
     · have hd : Continuous (deriv (LFunction χ)) :=

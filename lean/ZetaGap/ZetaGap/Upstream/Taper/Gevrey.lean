@@ -6,6 +6,7 @@ Copyright (c) 2026 Anthropic, PBC; Apache License 2.0
 See the NOTICE file at the root of this repository.
 Local modifications: module imports renamed from `Zeta23.*` to `ZetaGap.Upstream.*`;
 no other changes besides this header.
+Modified 2026-12 for Lean v4.37.0 / Mathlib b19a33d (proof-level changes only: proof repairs, renames of deprecated names, the import of ZetaGap.Prelude.RealIrreducible; no statement changed).
 -/
 /-
 Copyright (c) 2026 Anthropic, PBC. All rights reserved.
@@ -116,7 +117,7 @@ lemma gR_iteratedDeriv (n : ℕ) : ∀ t : ℝ, 0 < t → iteratedDeriv n gR t =
 lemma expNegInvGlue_eventuallyEq_gR {x : ℝ} (hx : 0 < x) : expNegInvGlue =ᶠ[𝓝 x] gR := by
   filter_upwards [Ioi_mem_nhds hx] with t ht
   have ht' : ¬ t ≤ 0 := not_le.mpr ht
-  simp only [expNegInvGlue, ht', if_false, gR, G]
+  simp only [expNegInvGlue, ht', ite_false, gR, G]
   rw [show -(t : ℂ)⁻¹ = ((-t⁻¹ : ℝ) : ℂ) by push_cast; ring, Complex.exp_ofReal_re]
 
 /-- Cauchy's estimate for G on the circle |z − x| = x/2. -/
@@ -158,7 +159,7 @@ lemma pow_mul_exp_neg_le (k : ℕ) (hk : 1 ≤ k) {u : ℝ} (hu : 0 ≤ u) :
   have h1 : u / k ≤ Real.exp (u / k - 1) := by
     have := Real.add_one_le_exp (u / k - 1); linarith
   have h2 : (u / k) ^ k ≤ Real.exp (u / k - 1) ^ k := pow_le_pow_left₀ (by positivity) h1 k
-  rw [← Real.exp_nat_mul, show (k : ℝ) * (u / k - 1) = u - k by field_simp] at h2
+  rw [← Real.exp_natCast_mul, show (k : ℝ) * (u / k - 1) = u - k by field_simp] at h2
   rw [div_pow, div_le_iff₀ (by positivity)] at h2
   rw [div_pow, le_div_iff₀ (by positivity), Real.exp_one_pow]
   calc u ^ k * Real.exp (-u) * Real.exp k
@@ -358,12 +359,12 @@ lemma Theta_one_ge : Real.exp (-8) / 2 ≤ Theta 1 := by
     intro x hx
     have h1 : Real.exp (-4) ≤ expNegInvGlue x := by
       have hx0 : 0 < x := by linarith [hx.1]
-      simp only [expNegInvGlue, not_le.mpr hx0, if_false]
+      simp only [expNegInvGlue, not_le.mpr hx0, ite_false]
       apply Real.exp_le_exp.mpr
       rw [neg_le_neg_iff, inv_le_comm₀ hx0 (by norm_num)]; linarith [hx.1]
     have h2 : Real.exp (-4) ≤ expNegInvGlue (1 - x) := by
       have hx0 : 0 < 1 - x := by linarith [hx.2]
-      simp only [expNegInvGlue, not_le.mpr hx0, if_false]
+      simp only [expNegInvGlue, not_le.mpr hx0, ite_false]
       apply Real.exp_le_exp.mpr
       rw [neg_le_neg_iff, inv_le_comm₀ hx0 (by norm_num)]; linarith [hx.2]
     calc Real.exp (-8) = Real.exp (-4) * Real.exp (-4) := by rw [← Real.exp_add]; norm_num

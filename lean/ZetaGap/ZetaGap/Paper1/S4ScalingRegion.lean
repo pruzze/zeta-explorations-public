@@ -59,7 +59,7 @@ theorem isPreconnected_VSc {ρ : ℝ} (hρ : 0 < ρ) (hρ1 : ρ < 1 / 20) :
   have cBo : IsPreconnected Bo := (convex_piece _ hnim _).isPreconnected
   have eV : VSc ρ = ((Le ∪ To) ∪ Ri) ∪ Bo := by
     ext s
-    simp only [VSc, Ri, Le, To, Bo, mem_setOf_eq, mem_union]
+    simp only [VSc, Ri, Le, To, Bo, mem_ofPred_eq, mem_union]
     constructor
     · rintro ⟨h1, h2, h3 | h3⟩
       · rcases lt_abs.mp h3 with h | h

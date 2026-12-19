@@ -307,7 +307,10 @@ theorem scaling_nu2 (hZ : ZetaRHBounds) {θ : ℝ} (hθ : 0 < θ) {P : Polynomia
           K w * resCirc (fun w' => K w' * Phi2Sc q ρ (1 + x) w w') 0 (2 * ρ)) 1 := by
       refine lineInt_congr_line fun t => ?_
       rw [lineInt_Phi2Sc_shift_w' hZ hθ hq hL40 hP0 hxρ (by simp), mul_add]
-    rw [lineInt_addSc (integrable_TASc hZ hθ hq hL40 hP0 hxρ)
+    rw [lineInt_addSc
+      (f := fun w => K w * lineInt (fun w' => K w' * Phi2Sc q ρ (1 + x) w w') (-(1 / 20)))
+      (g := fun w => K w * resCirc (fun w' => K w' * Phi2Sc q ρ (1 + x) w w') 0 (2 * ρ))
+      (c := 1) (integrable_TASc hZ hθ hq hL40 hP0 hxρ)
       (integrable_TBSc hZ hθ hq hL40 hP0 hxρ)] at h1
     rw [lineInt_TASc_swap hZ hθ hq hL40 hP0 hxρ, lineInt_GBSc_shift hZ hθ hq hL40 hP0 hxρ] at h1
     have h2 : lineInt (fun w' => K w' * lineInt (fun w => K w * Phi2Sc q ρ (1 + x) w w') 1)
@@ -318,9 +321,16 @@ theorem scaling_nu2 (hZ : ZetaRHBounds) {θ : ℝ} (hθ : 0 < θ) {P : Polynomia
       refine lineInt_congr_line fun t => ?_
       rw [lineInt_Phi2Sc_shift_w_pole hZ hθ hq hL40 hP0 hxρ (by simp)]
       ring
-    rw [lineInt_addSc ((integrable_TAaSc hZ hθ hq hL40 hP0 hxρ).add
+    rw [lineInt_addSc
+      (f := fun w' => K w' * lineInt (fun w => K w * Phi2Sc q ρ (1 + x) w w') (-(1 / 20)) +
+        K w' * resCirc (fun w => K w * Phi2Sc q ρ (1 + x) w w') 0 (4 * ρ))
+      (g := fun w' => K w' * (K (-w') * Psi2Sc q ρ (1 + x) (-w') w')) (c := -(1 / 20))
+      ((integrable_TAaSc hZ hθ hq hL40 hP0 hxρ).add
       (integrable_TAbSc hZ hθ hq hL40 hP0 hxρ)) (integrable_TAcSc hZ hθ hq hL40 hP0 hxρ),
-      lineInt_addSc (integrable_TAaSc hZ hθ hq hL40 hP0 hxρ)
+      lineInt_addSc
+      (f := fun w' => K w' * lineInt (fun w => K w * Phi2Sc q ρ (1 + x) w w') (-(1 / 20)))
+      (g := fun w' => K w' * resCirc (fun w => K w * Phi2Sc q ρ (1 + x) w w') 0 (4 * ρ))
+      (c := -(1 / 20)) (integrable_TAaSc hZ hθ hq hL40 hP0 hxρ)
       (integrable_TAbSc hZ hθ hq hL40 hP0 hxρ)] at h2
     rw [hcalD, h1, h2]
     set Bc := resCirc (fun w => K w * resCirc (fun w' => K w' * Phi2Sc q ρ (1 + x) w w') 0

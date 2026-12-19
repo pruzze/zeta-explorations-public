@@ -33,9 +33,9 @@ theorem orth (hq : q.Prime) {κ : ℕ} (hκ : κ ≤ 1) {a b : ZMod q} (ha : a �
       = ((q : ℂ) - 1) / 2 * ((if a = b then 1 else 0) + (-1) ^ κ * (if a = -b then 1 else 0))
         - (if κ = 0 then 1 else 0) := by
   interval_cases κ
-  · simp only [pow_zero, one_mul, if_true]
+  · simp only [pow_zero, one_mul, ite_true]
     rw [sum_even_nonprincipal_char_pairs hq ha hb]
-  · simp only [pow_one, Nat.one_ne_zero, if_false, sub_zero]
+  · simp only [pow_one, Nat.one_ne_zero, ite_false, sub_zero]
     rw [sum_odd_nonprincipal_char_pairs hq (a := a) hb]
     ring
 

@@ -1,0 +1,88 @@
+# DRAFT, NOT ACTIVATED. A GitHub Actions workflow for the Comparator challenge of this project,
+# modelled on .github/workflows/comparator.yml of leanprover-community/riemann-hypothesis
+# (commit 7debf309). To activate it, move it to .github/workflows/comparator.yml of the
+# repository that holds lean/ (the public repository, not this private one) and review the
+# `paths` and `working-directory` entries.
+#
+# What it does: compiles Challenge.lean (the capstone statement with `sorry`) against
+# ZetaGap.Paper1.Statement, with Mathlib from its official cache. It does not build the GRH proof,
+# does not build the solution, and does not run Comparator, so it is not a verdict on the proof:
+# the solution side (Unconditional.theorem11, whose dependencies include the GRH proof, built from
+# source) takes hours on a large machine and is run by hand (see README.md, "Comparator").
+# What it checks is that the challenge file states the theorem Comparator will compare against,
+# and that a change to the statement, to the pins or to the toolchain keeps it compiling.
+name: comparator-challenge
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - lean/Unconditional/Challenge.lean
+      - lean/Unconditional/comparator.json
+      - lean/Unconditional/lakefile.toml
+      - lean/Unconditional/lake-manifest.json
+      - lean/Unconditional/lean-toolchain
+      - lean/ZetaGap/ZetaGap/Paper1/Statement.lean
+      - lean/ZetaGap/ZetaGap/Paper1/Defs.lean
+      - lean/ZetaGap/ZetaGap/Paper1/GRHStatements.lean
+      - lean/ZetaGap/lakefile.toml
+      - lean/ZetaGap/lake-manifest.json
+      - lean/ZetaGap/lean-toolchain
+      - .github/workflows/comparator.yml
+  pull_request:
+    branches: [main]
+    paths:
+      - lean/Unconditional/Challenge.lean
+      - lean/Unconditional/comparator.json
+      - lean/Unconditional/lakefile.toml
+      - lean/Unconditional/lake-manifest.json
+      - lean/Unconditional/lean-toolchain
+      - lean/ZetaGap/ZetaGap/Paper1/Statement.lean
+      - lean/ZetaGap/ZetaGap/Paper1/Defs.lean
+      - lean/ZetaGap/ZetaGap/Paper1/GRHStatements.lean
+      - lean/ZetaGap/lakefile.toml
+      - lean/ZetaGap/lake-manifest.json
+      - lean/ZetaGap/lean-toolchain
+      - .github/workflows/comparator.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: comparator-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  compile-challenge:
+    name: Challenge.lean compiles against the statement
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      # The challenge needs only ZetaGap's statement modules, so it is compiled in the ZetaGap
+      # workspace (Mathlib from its official cache; no third-party cache is used anywhere).
+      - name: Fetch Mathlib's official build cache
+        working-directory: lean/ZetaGap
+        run: lake exe cache get
+      - name: Build the statement modules
+        working-directory: lean/ZetaGap
+        run: lake build --no-cache +ZetaGap.Paper1.Statement
+      - name: Compile the challenge
+        working-directory: lean/ZetaGap
+        run: |
+          mkdir -p .lake/comparator
+          lake env lean --root=../Unconditional -o .lake/comparator/Challenge.olean ../Unconditional/Challenge.lean
+      # The challenge is the only permitted `sorry` here; the build log must name exactly one.
+      - name: Exactly one sorry, in the challenge
+        working-directory: lean/ZetaGap
+        run: |
+          n=$(lake env lean --root=../Unconditional ../Unconditional/Challenge.lean 2>&1 | grep -c "declaration uses .sorry." || true)
+          test "$n" = "1"

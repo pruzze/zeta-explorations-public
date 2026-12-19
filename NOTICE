@@ -51,7 +51,13 @@ namespace and comments).  Nothing else is copied from grh-lean.
 grh-lean's own NOTICE states: "This product is a rewriting of Levent
 Alpöge's Lean proof (see README.md). src/Statements.lean and the names
 and types of the five theorems in src/Main.lean are taken from that proof
-unchanged; lakefile.toml is adapted from it."
+unchanged; lakefile.toml is adapted from it."  The same four definitions,
+byte-identical, are src/Statements.lean of the Lean community's
+maintained edition of that proof
+(https://github.com/leanprover-community/riemann-hypothesis, whose main
+branch is grh-lean's readable edition at the same commit, Apache License,
+Version 2.0, Copyright 2026 Anthropic, PBC), which lean/Unconditional
+requires as a dependency (commit 7debf309) since 19 December 2026.
 
 The Lean development under lean/ZetaGap depends on, but does not include,
 Lean 4 (https://github.com/leanprover/lean4) and mathlib4
